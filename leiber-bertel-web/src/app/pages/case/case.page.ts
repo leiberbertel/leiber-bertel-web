@@ -192,6 +192,9 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
       display: grid;
       align-content: end;
       gap: var(--space-4);
+    }
+    /* Next to the yellow proof tile the head gets weight; the drawn stage takes its own row below. */
+    .top:has(.t-proof) .t-head {
       min-height: clamp(14rem, 30vw, 22rem);
     }
     .org {
@@ -357,7 +360,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     }
 
     @media (min-width: 768px) {
-      .top:has(.t-proof, .t-visual) {
+      .top:has(.t-proof) {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       }
       .side {
@@ -375,7 +378,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     }
 
     @media (min-width: 1100px) {
-      .top:has(.t-proof, .t-visual),
+      .top:has(.t-proof),
       .body {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       }
