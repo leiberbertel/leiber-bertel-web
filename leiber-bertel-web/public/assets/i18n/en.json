@@ -69,25 +69,29 @@
     }
   },
   "CONTACT": {
-    "TITLE": "Let's talk!",
-    "SUBTITLE": "My inbox is always open. <br />If you have any questions about my services or just want to say hi,<br />feel free to reach out.",
-    "LOCATION": {
-      "TITLE": "Location",
-      "SUBTITLE": "Colombia - Medellín"
-    },
+    "TITLE": "Let's talk",
+    "INTRO": "Have a role, a project or a question? Message me on LinkedIn or leave me a note here.",
+    "LINKEDIN": "Message me on LinkedIn",
     "FORM": {
+      "TITLE": "Send me a message",
+      "REQUIRED_NOTE": "Fields marked * are required.",
       "NAME": "Name",
-      "EMAIL": "Email",
-      "REASON": "Project",
+      "EMAIL": "Your email",
+      "REASON": "Subject",
       "MESSAGE": "Message",
-      "SUBMIT": "Send message"
+      "SUBMIT": "Send message",
+      "SUBMITTING": "Sending…",
+      "TRAP": "Do not fill in this field"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Warning",
-      "WARNING_TEXT": "Please complete all fields.",
-      "SUCCESS_TITLE": "I'll write back soon!",
-      "SUCCESS_TEXT": "Thanks for your interest in contacting me."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Enter your name.",
+      "EMAIL_REQUIRED": "Enter your email so I can reply.",
+      "EMAIL_INVALID": "Check your email: it looks incomplete.",
+      "REASON_REQUIRED": "Tell me the subject in a few words.",
+      "MESSAGE_REQUIRED": "Write your message.",
+      "TOO_LONG": "Use at most {{max}} characters."
+    },
+    "SEND_ERROR": "The message could not be sent. What you wrote is still here: try again or message me on LinkedIn."
   },
   "FOOTER": {
     "COPY": "Made with⚡"

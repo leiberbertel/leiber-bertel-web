@@ -5,6 +5,8 @@
  * rects, lines and polylines are converted to subpaths.
  */
 export const ICONS = {
+  'alert-circle':
+    'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 8v4M12 16h.01',
   'arrow-right':
     'M5 12h14M12 5l7 7-7 7',
   'arrow-up':
