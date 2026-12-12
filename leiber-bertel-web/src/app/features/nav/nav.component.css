@@ -78,6 +78,7 @@
   display: flex;
   align-items: center;
   min-block-size: 44px;
+  min-inline-size: 44px;
   font-size: var(--step-1);
   font-weight: 600;
   text-decoration: none;
