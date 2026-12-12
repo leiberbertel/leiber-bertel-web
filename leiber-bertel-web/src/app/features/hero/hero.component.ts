@@ -227,11 +227,11 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--chip-gap);
       font-size: var(--step--1);
     }
     .chips li {
-      padding: var(--space-1) var(--space-3);
+      padding: var(--chip-pad);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       font-weight: 500;

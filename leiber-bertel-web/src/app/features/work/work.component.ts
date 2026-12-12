@@ -143,14 +143,14 @@ import { PhoneStageComponent } from './phone-stage.component';
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--chip-gap);
       margin: var(--space-3) 0 0;
       padding: 0;
       list-style: none;
       font-size: var(--step--1);
     }
     .chips li {
-      padding: var(--space-1) var(--space-3);
+      padding: var(--chip-pad);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       font-weight: 500;

@@ -102,6 +102,8 @@
   --tile-pad: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   --section-space: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
   --control-h: 44px;
+  --chip-gap: 0.625rem 0.5rem;   /* rows 10px, chips 8px */
+  --chip-pad: 0.3125rem 0.75rem; /* 5px 12px */
   --max: 70rem;
 
   /* Radii */
@@ -677,11 +679,11 @@ h2[data-hero] {
 .chips[data-hero] {
   display:flex;
   flex-wrap:wrap;
-  gap:var(--space-2);
+  gap:var(--chip-gap);
   font-size:var(--step--1)
 }
 .chips[data-hero]   li[data-hero] {
-  padding:var(--space-1) var(--space-3);
+  padding:var(--chip-pad);
   border:1px solid var(--border);
   border-radius:var(--radius-pill);
   font-weight:500
@@ -797,14 +799,14 @@ h3[data-work] {
 .chips[data-work] {
   display:flex;
   flex-wrap:wrap;
-  gap:var(--space-2);
+  gap:var(--chip-gap);
   margin:var(--space-3) 0 0;
   padding:0;
   list-style:none;
   font-size:var(--step--1)
 }
 .chips[data-work]   li[data-work] {
-  padding:var(--space-1) var(--space-3);
+  padding:var(--chip-pad);
   border:1px solid var(--border);
   border-radius:var(--radius-pill);
   font-weight:500
@@ -1037,11 +1039,11 @@ h3[data-stack] {
 .chips[data-stack] {
   display:flex;
   flex-wrap:wrap;
-  gap:var(--space-2);
+  gap:var(--chip-gap);
   font-size:var(--step--1)
 }
 .chips[data-stack]   li[data-stack] {
-  padding:var(--space-1) var(--space-3);
+  padding:var(--chip-pad);
   border:1px solid var(--border);
   border-radius:var(--radius-pill);
   font-weight:500
@@ -1645,11 +1647,11 @@ h2[data-case-page] {
 .chips[data-case-page] {
   display:flex;
   flex-wrap:wrap;
-  gap:var(--space-2);
+  gap:var(--chip-gap);
   font-size:var(--step--1)
 }
 .chips[data-case-page]   li[data-case-page] {
-  padding:var(--space-1) var(--space-3);
+  padding:var(--chip-pad);
   border:1px solid var(--border);
   border-radius:var(--radius-pill);
   font-weight:500

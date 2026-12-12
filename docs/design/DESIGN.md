@@ -125,6 +125,8 @@ Fluid layout spacing:
 | `--tile-pad` | `clamp(1rem, 0.85rem + 0.6vw, 1.5rem)` | Padding of hero, experience, stack, contact and case page tiles (16 to 24 px) |
 | `--section-space` | `clamp(2.5rem, 1.8rem + 2.4vw, 4rem)` | Space above each home section title, and below the last section (40 to 64 px) |
 | `--control-h` | `44px` | Height of buttons, inputs and text links (the touch target minimum) |
+| `--chip-gap` | `0.625rem 0.5rem` | Gap in every wrapping chip list: 10 px between rows, 8 px between chips |
+| `--chip-pad` | `0.3125rem 0.75rem` | Inner padding of a chip (5 px by 12 px) |
 | `--max` | `70rem` | Page max width, gutters included (1120 px; content 1056 px at 1440) |
 
 Sections are separated by `--section-space` only (one space, not a top plus a bottom padding). Inside a tile, the heading sits `--space-2` to `--space-3` above its content.
@@ -267,7 +269,7 @@ Below `lg` the three stack in that order; at `lg` the stage takes the left 7fr a
 | **Button, primary** | `--ink` fill, `--on-ink` text, `--radius-m`, min height `--control-h` (44px), 600 weight; hover underlines the label. One per tile at most. |
 | **Button, secondary** | Transparent, 1px `--border`, `--text`; hover fills `--surface` over `--dur-fast`. Optional trailing 20px icon (download, LinkedIn, GitHub), `aria-hidden`. |
 | **Text link** | Inherits `--text`, underlined, offset 0.2em, 600 weight in case tiles, min height 44px. No arrow glyph. |
-| **Chip** | Static list item (not a control): 1px `--border`, `--radius-pill`, `--step--1`, 500 weight. Max 4 in the hero. |
+| **Chip** | Static list item (not a control): 1px `--border`, `--radius-pill`, `--step--1`, 500 weight, `--chip-pad`; lists wrap with `--chip-gap`. Max 4 in the hero. |
 | **Facts list** | `dl` in the ink tile: `dt` at `--step--1` in `--on-ink-muted`, `dd` at `--step-0` 600. |
 | **Theme toggle** | Native `button`, pill, 1px `--border`, min height 44px, moon icon plus a constant label ("Tema oscuro"); `aria-pressed="true"` when dark is on. The label never changes, so the state is announced once, by `aria-pressed`. |
 | **Skip link** | First focusable element, `--ink` fill, visible on focus, targets `#main`. |
