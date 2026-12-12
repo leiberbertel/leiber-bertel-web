@@ -1,9 +1,18 @@
+import EN_I18N from '../../../public/assets/i18n/en.json';
 import ES_I18N from '../../../public/assets/i18n/es.json';
+import FR_I18N from '../../../public/assets/i18n/fr.json';
+import PT_I18N from '../../../public/assets/i18n/pt.json';
+import { CONTENT_EN } from './content.en';
 import { CONTENT_ES } from './content.es';
+import { CONTENT_FR } from './content.fr';
+import { CONTENT_PT } from './content.pt';
 import { LINK_LABEL_KEYS, Metric, OWN_PROJECT_LABEL_KEY, PortfolioContent } from './content.model';
 
 const CONTENTS: Record<string, { content: PortfolioContent; i18n: unknown }> = {
   es: { content: CONTENT_ES, i18n: ES_I18N },
+  en: { content: CONTENT_EN, i18n: EN_I18N },
+  pt: { content: CONTENT_PT, i18n: PT_I18N },
+  fr: { content: CONTENT_FR, i18n: FR_I18N },
 };
 const URL_SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const UI_LABEL_KEYS = [...Object.values(LINK_LABEL_KEYS), OWN_PROJECT_LABEL_KEY];
@@ -28,6 +37,50 @@ function allMetrics(content: PortfolioContent): Metric[] {
     ...content.cases.flatMap((c) => (c.metric ? [c.metric] : [])),
     ...content.experience.flatMap((e) => (e.metric ? [e.metric] : [])),
   ];
+}
+
+/** The figures of a metric value, so "3 → 1 semanas" and "3 → 1 weeks" compare equal. */
+function figures(value: string): string[] {
+  return value.match(/[−<]?\d+/g) ?? [];
+}
+
+/** Everything a translation must keep from the Spanish content: only prose may differ. */
+function invariants(content: PortfolioContent) {
+  const metric = (m: Metric | undefined) => m && { figures: figures(m.value), source: m.source };
+  return {
+    profile: {
+      name: content.profile.name,
+      fullName: content.profile.fullName,
+      role: content.profile.role,
+      heroStack: content.profile.heroStack,
+      currentCompany: content.profile.currentCompany,
+      location: content.profile.location,
+      links: content.profile.links,
+      contactChannels: content.profile.contactChannels,
+    },
+    heroMetrics: content.heroMetrics.map(metric),
+    cases: content.cases.map((c) => ({
+      slug: c.slug,
+      company: c.company,
+      origin: c.origin,
+      featured: c.featured,
+      public: c.public,
+      decisions: c.decisions.length,
+      hasResult: c.result !== null,
+      metric: metric(c.metric),
+      links: c.links,
+      screenshotsAllowed: c.screenshotsAllowed,
+      screenshots: c.screenshots.map((s) => s.src),
+    })),
+    experience: content.experience.map((e) => ({
+      start: e.start,
+      end: e.end,
+      highlights: e.highlights.length,
+      metric: metric(e.metric),
+    })),
+    stack: content.stack.map((g) => g.items.length),
+    teaching: content.teaching.map((t) => t.organization),
+  };
 }
 
 for (const [lang, { content, i18n }] of Object.entries(CONTENTS)) {
@@ -81,6 +134,23 @@ for (const [lang, { content, i18n }] of Object.entries(CONTENTS)) {
       for (const text of allStrings(content)) {
         expect(labels).withContext(`UI label in content: "${text}"`).not.toContain(text);
       }
+    });
+  });
+}
+
+for (const [lang, { content }] of Object.entries(CONTENTS).filter(([lang]) => lang !== 'es')) {
+  describe(`content (${lang}) parity with es`, () => {
+    it('keeps slugs, featured cases, links, metric figures and sources; only prose differs', () => {
+      expect(invariants(content)).toEqual(invariants(CONTENT_ES));
+    });
+
+    it('translates the prose', () => {
+      expect(content.profile.valuePhrase).not.toBe(CONTENT_ES.profile.valuePhrase);
+      expect(content.profile.availability).not.toBe(CONTENT_ES.profile.availability);
+      content.cases.forEach((c, i) => {
+        expect(c.context).withContext(`${c.slug} context`).not.toBe(CONTENT_ES.cases[i].context);
+        expect(c.role).withContext(`${c.slug} role`).not.toBe(CONTENT_ES.cases[i].role);
+      });
     });
   });
 }

@@ -1,7 +1,7 @@
 import { PortfolioContent } from './content.model';
 
 /**
- * Spanish content (source of truth, spec §6). EN, PT and FR are generated from this file.
+ * Spanish content (source of truth, spec §6). `content.{en,pt,fr}.ts` translate its prose.
  * Sources: the owner's 2026 CV (`source: 'cv'`) and facts given by the owner (`source: 'owner'`).
  * Missing data is omitted or `null`, never invented.
  */
