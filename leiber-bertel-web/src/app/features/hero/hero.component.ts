@@ -87,7 +87,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
         }
       </div>
 
-      <div class="tile t-cta t-cta-wide">
+      <div class="tile t-profiles">
         <h2>{{ 'HERO.PROFILES' | translate }}</h2>
         <ul class="btn-row">
           @for (link of profiles(); track link.kind) {
@@ -235,7 +235,8 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
       border-radius: var(--radius-pill);
       font-weight: 500;
     }
-    .t-cta {
+    .t-cta,
+    .t-profiles {
       display: grid;
       align-content: start;
       gap: var(--space-2);
@@ -283,7 +284,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
         grid-column: span 3;
       }
       .t-name,
-      .t-cta-wide {
+      .t-profiles {
         grid-column: span 6;
       }
     }
@@ -298,7 +299,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
       }
       .t-proof,
       .t-facts,
-      .t-cta-wide {
+      .t-profiles {
         grid-column: 9 / span 4;
       }
       .t-stack {
