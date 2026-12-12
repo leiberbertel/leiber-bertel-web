@@ -7,12 +7,6 @@
 export const ICONS = {
   'alert-circle':
     'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 8v4M12 16h.01',
-  'arrow-right':
-    'M5 12h14M12 5l7 7-7 7',
-  'chevron-left':
-    'M15 18l-6-6 6-6',
-  'chevron-right':
-    'M9 18l6-6-6-6',
   download:
     'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10L12 15 17 10M12 15L12 3',
   github:

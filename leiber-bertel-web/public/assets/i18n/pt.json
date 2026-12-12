@@ -41,31 +41,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projetos",
-    "SUBTITLE": "Ao longo da minha trajetória como desenvolvedor de software, tive a oportunidade de trabalhar em projetos incríveis e desafiadores. <br />Estes são alguns que quero compartilhar",
-    "CTA": "Github",
-    "EMPTY": "Nenhum projeto para exibir no momento.",
-    "NAV": {
-      "PREV": "Mostrar projeto anterior",
-      "NEXT": "Mostrar proximo projeto",
-      "GOTO": "Ir para o projeto {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Aplicativo de lista de tarefas com cadastro, login, busca e CRUD completo em Django.",
-        "ALT": "Aplicativo de tarefas em Django"
-      },
-      "1": {
-        "DESCRIPTION": "Dashboard financeiro configurável com Plotly Dash em Python para carregar, filtrar e visualizar dados.",
-        "ALT": "Dashboard financeiro interativo"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsivo com criação de posts, suporte a imagens e testes automatizados. Construído com Django e Bootstrap.",
-        "ALT": "Blog responsivo em Django"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Vamos conversar",
     "INTRO": "Tem uma vaga, um projeto ou uma pergunta? Fale comigo no LinkedIn ou deixe uma mensagem aqui.",
@@ -120,15 +95,27 @@
       "12": "dez."
     }
   },
+  "WORK": {
+    "TITLE": "Trabalhos selecionados",
+    "READ_CASE": "Ler o caso",
+    "OWN_PROJECT": "Projeto próprio"
+  },
   "CASE": {
-    "BACK": "Voltar ao início",
-    "CONTEXT": "Contexto",
+    "BACK": "Voltar aos trabalhos selecionados",
     "PROBLEM": "Problema",
     "ROLE": "Meu papel",
     "DECISIONS": "Decisões técnicas",
     "STACK": "Stack",
     "RESULT": "Resultado",
-    "LINKS": "Links"
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Fonte: CV",
+      "OWNER": "Fonte: dado próprio"
+    },
+    "SCREENSHOTS": "Capturas de tela",
+    "MORE": "Mais casos",
+    "PREVIOUS": "Caso anterior",
+    "NEXT": "Próximo caso"
   },
   "CONTACT_SENT": {
     "TITLE": "Mensagem enviada",

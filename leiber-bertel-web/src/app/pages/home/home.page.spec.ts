@@ -30,6 +30,6 @@ describe('HomePage', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
     const hrefs = Array.from(fixture.nativeElement.querySelectorAll('a')).map((a) => (a as HTMLAnchorElement).getAttribute('href'));
-    expect(hrefs).toContain('/es#portfolio');
+    expect(hrefs).toContain('/es#work');
   });
 });

@@ -41,31 +41,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projects",
-    "SUBTITLE": "Throughout my journey as a software developer, I've had the chance to work on incredible and challenging projects. <br />Here are a few I would like to share",
-    "CTA": "Github",
-    "EMPTY": "No projects to show right now.",
-    "NAV": {
-      "PREV": "Show previous project",
-      "NEXT": "Show next project",
-      "GOTO": "Go to project {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "To-do list app with user signup, login, search, and full CRUD built with Django.",
-        "ALT": "Django to-do application"
-      },
-      "1": {
-        "DESCRIPTION": "Configurable financial dashboard with Plotly Dash in Python to load, filter, and visualize data.",
-        "ALT": "Interactive financial dashboard"
-      },
-      "2": {
-        "DESCRIPTION": "Responsive blog with post creation, image support, and automated tests. Built with Django and Bootstrap.",
-        "ALT": "Responsive blog in Django"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Let's talk",
     "INTRO": "Have a role, a project or a question? Message me on LinkedIn or leave me a note here.",
@@ -120,15 +95,27 @@
       "12": "Dec"
     }
   },
+  "WORK": {
+    "TITLE": "Selected work",
+    "READ_CASE": "Read the case study",
+    "OWN_PROJECT": "Own project"
+  },
   "CASE": {
-    "BACK": "Back to home",
-    "CONTEXT": "Context",
+    "BACK": "Back to selected work",
     "PROBLEM": "Problem",
     "ROLE": "My role",
     "DECISIONS": "Technical decisions",
     "STACK": "Stack",
     "RESULT": "Result",
-    "LINKS": "Links"
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Source: CV",
+      "OWNER": "Source: own data"
+    },
+    "SCREENSHOTS": "Screenshots",
+    "MORE": "More case studies",
+    "PREVIOUS": "Previous case",
+    "NEXT": "Next case"
   },
   "CONTACT_SENT": {
     "TITLE": "Message sent",

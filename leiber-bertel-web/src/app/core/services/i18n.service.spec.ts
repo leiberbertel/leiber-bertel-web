@@ -30,6 +30,6 @@ describe('I18nService', () => {
     expect(i18n.lang()).toBe('fr');
     expect(root.getAttribute('lang')).toBe('fr');
     expect(translate.getCurrentLang()).toBe('fr');
-    expect(translate.instant('CASE.CONTEXT')).toBe('Contexte');
+    expect(translate.instant('CASE.PROBLEM')).toBe('Problème');
   });
 });
