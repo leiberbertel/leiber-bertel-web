@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface QualificationItem {
   title: string;
@@ -36,7 +36,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
 @Component({
   selector: 'app-qualification',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <section class="qualification section" id="qualification">
       <h2 class="section__title">{{ 'QUALIFICATION.TITLE' | translate }}</h2>
@@ -44,95 +44,95 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
 
       <div class="qualification__container container">
         <div class="qualification__tabs">
-          <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'education'"
-            (click)="setTab('education')">
-            <i class="uil uil-graduation-cap qualification__icom"></i>
+          <button type="button" class="qualification__button button--flex" [class.qualification__active]="activeTab === 'education'"
+            [attr.aria-pressed]="activeTab === 'education'" (click)="setTab('education')">
+            <app-icon class="qualification__icom" name="graduation-cap" />
             {{ 'QUALIFICATION.TABS.EDUCATION' | translate }}
-          </div>
+          </button>
 
-          <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'work'"
-            (click)="setTab('work')">
-            <i class="uil uil-briefcase-alt qualification__icom"></i>
+          <button type="button" class="qualification__button button--flex" [class.qualification__active]="activeTab === 'work'"
+            [attr.aria-pressed]="activeTab === 'work'" (click)="setTab('work')">
+            <app-icon class="qualification__icom" name="briefcase" />
             {{ 'QUALIFICATION.TABS.WORK' | translate }}
-          </div>
+          </button>
         </div>
 
         <div class="qualification__sections">
           <div class="qualification__content" [class.qualification__active]="activeTab === 'education'" data-content
             id="education" [style.display]="activeTab === 'education' ? 'block' : 'none'">
-            <ng-container *ngFor="let item of education; index as i">
+            @for (item of education; track item; let i = $index) {
               <div class="qualification__data">
                 <div class="qualification__info qualification__info--left"
                   [class.qualification__info--empty]="item.align === 'right'">
-                  <ng-container *ngIf="item.align !== 'right'">
+                  @if (item.align !== 'right') {
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
-                  </ng-container>
+                  }
                 </div>
-
                 <div class="qualification__marker">
                   <span class="qualification__rounder"></span>
-                  <span class="qualification__line" *ngIf="!item.last"></span>
+                  @if (!item.last) {
+                    <span class="qualification__line"></span>
+                  }
                 </div>
-
                 <div class="qualification__info qualification__info--right"
                   [class.qualification__info--empty]="item.align !== 'right'">
-                  <ng-container *ngIf="item.align === 'right'">
+                  @if (item.align === 'right') {
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
-                  </ng-container>
+                  }
                 </div>
               </div>
-            </ng-container>
+            }
           </div>
 
           <div class="qualification__content" [class.qualification__active]="activeTab === 'work'" data-content id="work"
             [style.display]="activeTab === 'work' ? 'block' : 'none'">
-            <ng-container *ngFor="let item of work; index as i">
+            @for (item of work; track item; let i = $index) {
               <div class="qualification__data">
                 <div class="qualification__info qualification__info--left"
                   [class.qualification__info--empty]="item.align === 'right'">
-                  <ng-container *ngIf="item.align !== 'right'">
+                  @if (item.align !== 'right') {
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
-                  </ng-container>
+                  }
                 </div>
-
                 <div class="qualification__marker">
                   <span class="qualification__rounder"></span>
-                  <span class="qualification__line" *ngIf="!item.last"></span>
+                  @if (!item.last) {
+                    <span class="qualification__line"></span>
+                  }
                 </div>
-
                 <div class="qualification__info qualification__info--right"
                   [class.qualification__info--empty]="item.align !== 'right'">
-                  <ng-container *ngIf="item.align === 'right'">
+                  @if (item.align === 'right') {
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
-                  </ng-container>
+                  }
                 </div>
               </div>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
     </section>
-  `,
+    `,
 })
 export class QualificationComponent {
   education: PositionedQualificationItem[] = [];

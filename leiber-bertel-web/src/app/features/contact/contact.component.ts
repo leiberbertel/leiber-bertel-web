@@ -1,13 +1,13 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
+  imports: [ReactiveFormsModule, TranslatePipe, IconComponent],
   template: `
     <section class="contact section" id="contact">
       <h2 class="section__title">{{ 'CONTACT.TITLE' | translate }}</h2>
@@ -20,7 +20,7 @@ import Swal from 'sweetalert2';
       <div class="contact__container container grid">
         <div>
           <div class="contact__information">
-            <i class="uil uil-map-marker contact__icon"></i>
+            <app-icon class="contact__icon" name="map-pin" />
 
             <div>
               <h3 class="contact__title">
@@ -92,7 +92,7 @@ import Swal from 'sweetalert2';
           <div>
             <button type="submit" class="button button--flex">
               {{ 'CONTACT.FORM.SUBMIT' | translate }}
-              <i class="uil uil-message button__icon"></i>
+              <app-icon class="button__icon" name="send" />
             </button>
           </div>
         </form>
