@@ -43,20 +43,20 @@ import { LINK_LABEL_KEYS, Profile } from '../../content/content.model';
     }
     .wrap {
       display: grid;
-      gap: var(--space-5);
+      gap: var(--space-4);
       max-width: var(--max);
       margin-inline: auto;
-      padding: var(--space-7) var(--gutter) var(--space-6);
+      padding: var(--space-6) var(--gutter) var(--space-5);
     }
     .name {
       font-weight: 800;
       font-stretch: 125%;
-      font-size: var(--step-2);
+      font-size: var(--step-1);
       line-height: 1;
       letter-spacing: -0.03em;
     }
     .role {
-      margin-top: var(--space-2);
+      margin-top: var(--space-1);
       font-size: var(--step--1);
       font-weight: 500;
       color: var(--text-muted);

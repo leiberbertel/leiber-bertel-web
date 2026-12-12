@@ -142,15 +142,14 @@ const notBlank = Validators.pattern(/\S/);
   `,
   styles: `
     .contact {
-      padding-block: var(--space-8) var(--space-9);
+      padding-block: var(--section-space);
     }
     h2 {
-      margin-bottom: var(--space-5);
-      font-weight: 800;
-      font-stretch: 125%;
+      margin-bottom: var(--space-4);
+      font-weight: 700;
       font-size: var(--step-3);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
     .grid {
       display: grid;
@@ -167,7 +166,7 @@ const notBlank = Validators.pattern(/\S/);
     .intro {
       display: grid;
       align-content: start;
-      gap: var(--space-5);
+      gap: var(--space-4);
     }
     .lead {
       max-width: 40ch;
@@ -178,7 +177,7 @@ const notBlank = Validators.pattern(/\S/);
 
     .form {
       display: grid;
-      gap: var(--space-5);
+      gap: var(--space-4);
     }
     h3 {
       font-weight: 600;
@@ -192,7 +191,7 @@ const notBlank = Validators.pattern(/\S/);
     }
     .fields {
       display: grid;
-      gap: var(--space-4);
+      gap: var(--space-3) var(--space-4);
       grid-template-columns: minmax(0, 1fr);
     }
     .field {
@@ -209,7 +208,7 @@ const notBlank = Validators.pattern(/\S/);
     input,
     textarea {
       inline-size: 100%;
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: var(--space-3) var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius-m);
@@ -217,7 +216,7 @@ const notBlank = Validators.pattern(/\S/);
       color: var(--text);
     }
     textarea {
-      min-height: 10rem;
+      min-height: 8rem;
     }
     /* No error color exists in the system: an invalid field gets a heavier edge, an icon and a message. */
     [aria-invalid='true'] {
@@ -260,7 +259,7 @@ const notBlank = Validators.pattern(/\S/);
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: 0 var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius-m);
@@ -292,7 +291,7 @@ const notBlank = Validators.pattern(/\S/);
     @media (min-width: 480px) {
       .form .btn {
         justify-self: start;
-        min-width: 16rem;
+        min-width: 14rem;
       }
     }
     @media (min-width: 768px) {

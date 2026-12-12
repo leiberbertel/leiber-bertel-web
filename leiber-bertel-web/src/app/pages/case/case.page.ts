@@ -163,7 +163,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .case {
       display: grid;
       gap: var(--tile-gap);
-      padding-block: var(--space-3) var(--space-9);
+      padding-block: var(--space-3) var(--section-space);
     }
     .tile {
       min-width: 0;
@@ -191,11 +191,11 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .t-head {
       display: grid;
       align-content: end;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
     /* Next to the yellow proof tile the head gets weight; the drawn stage takes its own row below. */
     .top:has(.t-proof) .t-head {
-      min-height: clamp(14rem, 30vw, 22rem);
+      min-height: clamp(11rem, 22vw, 16rem);
     }
     .org {
       font-size: var(--step--1);
@@ -204,7 +204,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     h1 {
       font-weight: 800;
       font-stretch: 125%;
-      font-size: var(--step-3);
+      font-size: var(--step-4);
       line-height: 1;
       letter-spacing: -0.03em;
     }
@@ -217,7 +217,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .t-proof {
       display: grid;
       align-content: space-between;
-      gap: var(--space-5);
+      gap: var(--space-4);
       background: var(--accent);
       color: var(--on-accent);
     }
@@ -232,9 +232,9 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     }
     .sentence {
       display: block;
-      margin-top: var(--space-3);
+      margin-top: var(--space-2);
       font-weight: 600;
-      font-size: var(--step-1);
+      font-size: var(--step-0);
       line-height: 1.3;
     }
     .source {
@@ -253,12 +253,11 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
 
     /* Sections */
     h2 {
-      margin-bottom: var(--space-3);
-      font-weight: 800;
-      font-stretch: 125%;
-      font-size: var(--step-2);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      margin-bottom: var(--space-2);
+      font-weight: 700;
+      font-size: var(--step-1);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
     .main p {
       max-width: 65ch;
@@ -273,7 +272,6 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .side h2 {
       font-size: var(--step-0);
       font-weight: 600;
-      font-stretch: 100%;
       letter-spacing: normal;
     }
     .chips,
@@ -287,10 +285,11 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--chip-gap);
+      font-size: var(--step--1);
     }
     .chips li {
-      padding: var(--space-1) var(--space-3);
+      padding: var(--chip-pad);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       font-weight: 500;
@@ -302,7 +301,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
     .btn {
       display: flex;
       align-items: center;
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: 0 var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius-m);
@@ -349,11 +348,10 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
       color: var(--text-muted);
     }
     .pager-title {
-      font-weight: 800;
-      font-stretch: 125%;
+      font-weight: 700;
       font-size: var(--step-1);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
     .next {
       text-align: end;

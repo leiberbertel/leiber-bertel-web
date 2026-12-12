@@ -23,14 +23,14 @@ import { I18nService } from '../../core/services/i18n.service';
   `,
   styles: `
     .sent {
-      padding-block: var(--space-3) var(--space-9);
+      padding-block: var(--space-3) var(--section-space);
     }
     .tile {
       display: grid;
       align-content: end;
       justify-items: start;
-      gap: var(--space-5);
-      min-height: clamp(18rem, 40vw, 30rem);
+      gap: var(--space-4);
+      min-height: clamp(14rem, 26vw, 20rem);
       padding: var(--tile-pad);
       border-radius: var(--radius-tile);
       background: var(--surface-2);
@@ -38,7 +38,7 @@ import { I18nService } from '../../core/services/i18n.service';
     h1 {
       font-weight: 800;
       font-stretch: 125%;
-      font-size: var(--step-3);
+      font-size: var(--step-4);
       line-height: 1;
       letter-spacing: -0.03em;
     }
@@ -51,7 +51,7 @@ import { I18nService } from '../../core/services/i18n.service';
     .btn {
       display: inline-flex;
       align-items: center;
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: 0 var(--space-4);
       border: 1px solid var(--ink);
       border-radius: var(--radius-m);

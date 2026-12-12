@@ -27,15 +27,14 @@ import { StackGroup } from '../../content/content.model';
   `,
   styles: `
     .section {
-      padding-block: var(--space-8) var(--space-9);
+      padding-block-start: var(--section-space);
     }
     .section-title {
-      margin-bottom: var(--space-5);
-      font-weight: 800;
-      font-stretch: 125%;
+      margin-bottom: var(--space-4);
+      font-weight: 700;
       font-size: var(--step-3);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
     .groups,
     .chips {
@@ -55,17 +54,18 @@ import { StackGroup } from '../../content/content.model';
       background: var(--surface-2);
     }
     h3 {
-      margin-bottom: var(--space-4);
+      margin-bottom: var(--space-3);
       font-size: var(--step-0);
       font-weight: 600;
     }
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--chip-gap);
+      font-size: var(--step--1);
     }
     .chips li {
-      padding: var(--space-1) var(--space-3);
+      padding: var(--chip-pad);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       font-weight: 500;

@@ -49,7 +49,7 @@ import { Metric } from '../../content/content.model';
       display: block;
       container: vitrina / inline-size;
       overflow: hidden;
-      padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+      padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
       border-radius: var(--radius-inner);
       background: var(--surface);
     }

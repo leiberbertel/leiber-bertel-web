@@ -101,15 +101,14 @@ import { PhoneStageComponent } from './phone-stage.component';
   `,
   styles: `
     .section {
-      padding-block: var(--space-8) var(--space-9);
+      padding-block-start: var(--section-space);
     }
     .section-title {
-      margin-bottom: var(--space-5);
-      font-weight: 800;
-      font-stretch: 125%;
+      margin-bottom: var(--space-4);
+      font-weight: 700;
       font-size: var(--step-3);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
     .cases {
       display: grid;
@@ -123,18 +122,17 @@ import { PhoneStageComponent } from './phone-stage.component';
       background: var(--surface-2);
     }
     .head {
-      padding: var(--space-4);
+      padding: var(--space-3);
     }
     h3 {
-      font-weight: 800;
-      font-stretch: 125%;
-      font-size: var(--step-2);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-size: var(--step-1);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
     .ctx {
       max-width: 46ch;
-      margin-top: var(--space-3);
+      margin-top: var(--space-2);
       color: var(--text-muted);
     }
     .org {
@@ -145,14 +143,14 @@ import { PhoneStageComponent } from './phone-stage.component';
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--chip-gap);
       margin: var(--space-3) 0 0;
       padding: 0;
       list-style: none;
       font-size: var(--step--1);
     }
     .chips li {
-      padding: var(--space-1) var(--space-3);
+      padding: var(--chip-pad);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       font-weight: 500;
@@ -168,20 +166,20 @@ import { PhoneStageComponent } from './phone-stage.component';
       flex: 1;
     }
     .metric {
-      padding: var(--space-5);
+      padding: var(--space-3) var(--space-4);
       border-radius: var(--radius-inner);
       background: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
-      font-size: var(--step-1);
-      line-height: 1.3;
+      font-size: var(--step-0);
+      line-height: 1.35;
     }
     .metric strong {
       display: block;
-      margin-bottom: var(--space-2);
+      margin-bottom: var(--space-1);
       font-weight: 800;
       font-stretch: 125%;
-      font-size: var(--step-3);
+      font-size: var(--step-2);
       line-height: 1;
       letter-spacing: -0.03em;
       text-wrap: balance;
@@ -189,13 +187,15 @@ import { PhoneStageComponent } from './phone-stage.component';
     .case .links {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2) var(--space-5);
-      padding: 0 var(--space-4) var(--space-3);
+      gap: 0 var(--space-5);
+      padding: 0 var(--space-3);
     }
     .case .links a {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      justify-content: center;
+      min-width: var(--control-h);
+      min-height: var(--control-h);
       font-weight: 600;
     }
 
@@ -208,6 +208,9 @@ import { PhoneStageComponent } from './phone-stage.component';
     .vitrina .head {
       grid-area: head;
     }
+    .vitrina h3 {
+      font-size: var(--step-2);
+    }
     .vitrina .ctx {
       max-width: 52ch;
     }
@@ -219,12 +222,12 @@ import { PhoneStageComponent } from './phone-stage.component';
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2);
-      padding: 0 var(--space-4) var(--space-4);
+      padding: 0 var(--space-3) var(--space-3);
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: 0 var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius-m);
@@ -269,10 +272,10 @@ import { PhoneStageComponent } from './phone-stage.component';
         grid-template-areas: 'stage .' 'stage head' 'stage links' 'stage .';
       }
       .vitrina .head {
-        padding: var(--space-6) var(--space-5) var(--space-4);
+        padding: var(--space-5) var(--space-4) var(--space-3);
       }
       .vitrina .links {
-        padding: 0 var(--space-5) var(--space-5);
+        padding: 0 var(--space-4) var(--space-4);
       }
       .case,
       .case:nth-child(2n):last-child {
