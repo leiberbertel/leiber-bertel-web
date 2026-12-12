@@ -43,31 +43,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projets",
-    "SUBTITLE": "Tout au long de mon parcours en tant que développeur logiciel, j’ai eu l’opportunité de travailler sur des projets incroyables et stimulants. <br />Voici quelques projets que j’aimerais partager",
-    "CTA": "Github",
-    "EMPTY": "Il n’y a pas encore de projets à afficher.",
-    "NAV": {
-      "PREV": "Afficher le projet précédent",
-      "NEXT": "Afficher le projet suivant",
-      "GOTO": "Aller au projet {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Application de gestion de tâches avec inscription utilisateur, connexion, recherche et CRUD complet, développée avec Django.",
-        "ALT": "Application de tâches en Django"
-      },
-      "1": {
-        "DESCRIPTION": "Tableau de bord financier configurable avec Plotly Dash en Python pour charger, filtrer et visualiser des données.",
-        "ALT": "Tableau de bord financier interactif"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsive avec création d’articles, support des images et tests automatisés. Construit avec Django et Bootstrap.",
-        "ALT": "Blog Django responsive"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Parlons-en",
     "INTRO": "Un poste, un projet ou une question ? Écrivez-moi sur LinkedIn ou laissez-moi un message ici.",
@@ -122,15 +97,27 @@
       "12": "déc."
     }
   },
+  "WORK": {
+    "TITLE": "Travaux sélectionnés",
+    "READ_CASE": "Lire l'étude de cas",
+    "OWN_PROJECT": "Projet personnel"
+  },
   "CASE": {
-    "BACK": "Retour à l'accueil",
-    "CONTEXT": "Contexte",
+    "BACK": "Retour aux travaux sélectionnés",
     "PROBLEM": "Problème",
     "ROLE": "Mon rôle",
     "DECISIONS": "Décisions techniques",
     "STACK": "Stack",
     "RESULT": "Résultat",
-    "LINKS": "Liens"
+    "LINKS": "Liens",
+    "SOURCE": {
+      "CV": "Source : CV",
+      "OWNER": "Source : donnée personnelle"
+    },
+    "SCREENSHOTS": "Captures d'écran",
+    "MORE": "Autres études de cas",
+    "PREVIOUS": "Cas précédent",
+    "NEXT": "Cas suivant"
   },
   "CONTACT_SENT": {
     "TITLE": "Message envoyé",

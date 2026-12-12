@@ -7,16 +7,10 @@
 export const ICONS = {
   'alert-circle':
     'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 8v4M12 16h.01',
-  'arrow-right':
-    'M5 12h14M12 5l7 7-7 7',
   'arrow-up':
     'M5 12l7-7 7 7M12 19V5',
   briefcase:
     'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z',
-  'chevron-left':
-    'M15 18l-6-6 6-6',
-  'chevron-right':
-    'M9 18l6-6-6-6',
   code:
     'M16 18L22 12 16 6M8 6L2 12 8 18',
   download:

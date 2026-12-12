@@ -43,31 +43,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Proyectos",
-    "SUBTITLE": "A lo largo de mi trayectoria como desarrollador de software, he tenido la oportunidad de trabajar en proyectos increíbles y desafiantes. <br />Estos son algunos proyectos que me gustaría compartir",
-    "CTA": "Github",
-    "EMPTY": "Aun no hay proyectos para mostrar.",
-    "NAV": {
-      "PREV": "Mostrar proyecto anterior",
-      "NEXT": "Mostrar siguiente proyecto",
-      "GOTO": "Ir al proyecto {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Aplicación de lista de tareas con registro de usuario, inicio de sesión, búsqueda y CRUD completo construido con Django.",
-        "ALT": "Aplicación de tareas en Django"
-      },
-      "1": {
-        "DESCRIPTION": "Dashboard financiero configurable con Plotly Dash en Python para cargar, filtrar y visualizar datos.",
-        "ALT": "Dashboard financiero interactivo"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsivo con creación de publicaciones, soporte de imágenes y pruebas automatizadas. Construido con Django y Bootstrap.",
-        "ALT": "Blog en Django responsivo"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Hablemos",
     "INTRO": "¿Tienes un puesto, un proyecto o una pregunta? Escríbeme por LinkedIn o déjame un mensaje aquí.",
@@ -108,6 +83,8 @@
     "DEMO": "Demo"
   },
   "WORK": {
+    "TITLE": "Trabajo seleccionado",
+    "READ_CASE": "Leer el caso",
     "OWN_PROJECT": "Proyecto propio"
   },
   "EXPERIENCE": {
@@ -137,14 +114,21 @@
     }
   },
   "CASE": {
-    "BACK": "Volver al inicio",
-    "CONTEXT": "Contexto",
+    "BACK": "Volver a Trabajo seleccionado",
     "PROBLEM": "Problema",
     "ROLE": "Mi rol",
     "DECISIONS": "Decisiones técnicas",
     "STACK": "Stack",
     "RESULT": "Resultado",
-    "LINKS": "Enlaces"
+    "LINKS": "Enlaces",
+    "SOURCE": {
+      "CV": "Fuente: CV",
+      "OWNER": "Fuente: dato propio"
+    },
+    "SCREENSHOTS": "Capturas",
+    "MORE": "Más casos",
+    "PREVIOUS": "Caso anterior",
+    "NEXT": "Caso siguiente"
   },
   "CONTACT_SENT": {
     "TITLE": "Mensaje enviado",
