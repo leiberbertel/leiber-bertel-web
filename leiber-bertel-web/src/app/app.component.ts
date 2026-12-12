@@ -8,6 +8,7 @@ import { RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { I18nService } from './core/services/i18n.service';
 import { ThemeService } from './core/services/theme.service';
+import { AppShellComponent } from './layout/app-shell.component';
 import { IconComponent } from './shared/icons/icon.component';
 import { AboutComponent, AboutData } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
@@ -43,6 +44,7 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
+    AppShellComponent,
     RouterOutlet,
     NavComponent,
     HeroComponent,

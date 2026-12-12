@@ -11,7 +11,8 @@
     "LANGUAGE": "Change language",
     "MENU_OPEN": "Open menu",
     "MENU_CLOSE": "Close menu",
-    "SCROLL_TOP": "Back to top"
+    "SCROLL_TOP": "Back to top",
+    "SKIP": "Skip to content"
   },
   "HERO": {
     "NAME": "Hi! I'm Leiber",

@@ -1,15 +1,16 @@
-<app-nav
-  [dark]="theme.isDark()"
-  [showHeaderShadow]="showHeaderShadow"
-  [activeSection]="activeSection"
-  [links]="navLinks"
-  [language]="language"
-  [languages]="languages"
-  (languageChange)="setLanguage($event)"
-  (toggleTheme)="theme.toggle()"
-></app-nav>
+<app-shell>
+  <app-nav
+    shellHeader
+    [dark]="theme.isDark()"
+    [showHeaderShadow]="showHeaderShadow"
+    [activeSection]="activeSection"
+    [links]="navLinks"
+    [language]="language"
+    [languages]="languages"
+    (languageChange)="setLanguage($event)"
+    (toggleTheme)="theme.toggle()"
+  ></app-nav>
 
-<main class="main">
   <app-hero [data]="heroData"></app-hero>
   <app-about [data]="aboutData"></app-about>
   <app-skills
@@ -21,14 +22,16 @@
   <!-- <app-testimonials [testimonials]="testimonials"></app-testimonials> -->
   <app-portfolio [projects]="projects"></app-portfolio>
   <app-contact></app-contact>
-</main>
+  <router-outlet />
 
-<app-footer
-  title="Leiber Bertel"
-  [subtitle]="'HERO.TITLE' | translate"
-  [links]="footerLinks"
-  [socials]="footerSocials"
-></app-footer>
+  <app-footer
+    shellFooter
+    title="Leiber Bertel"
+    [subtitle]="'HERO.TITLE' | translate"
+    [links]="footerLinks"
+    [socials]="footerSocials"
+  ></app-footer>
+</app-shell>
 
 <a
   href="#"
@@ -39,4 +42,3 @@
 >
   <app-icon class="scrollup__icon" name="arrow-up" />
 </a>
-<router-outlet />
