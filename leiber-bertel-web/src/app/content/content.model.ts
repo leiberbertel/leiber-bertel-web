@@ -24,7 +24,7 @@ export type YearMonth = `${number}-${number}`;
  * Links carry only `kind` and `url`; the UI shows the label from `LINK_LABEL_KEYS[kind]`.
  */
 
-export type ProfileLinkKind = 'linkedin' | 'github' | 'cv';
+export type ProfileLinkKind = 'linkedin' | 'github' | 'twitter' | 'platzi' | 'cv';
 
 export interface ProfileLink {
   readonly kind: ProfileLinkKind;
@@ -65,6 +65,8 @@ export type LinkKind = ProfileLinkKind | CaseLinkKind;
 export const LINK_LABEL_KEYS: Readonly<Record<LinkKind, string>> = {
   linkedin: 'LINKS.LINKEDIN',
   github: 'LINKS.GITHUB',
+  twitter: 'LINKS.TWITTER',
+  platzi: 'LINKS.PLATZI',
   cv: 'LINKS.CV',
   'app-store': 'LINKS.APP_STORE',
   'play-store': 'LINKS.PLAY_STORE',

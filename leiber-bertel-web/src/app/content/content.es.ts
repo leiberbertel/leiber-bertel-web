@@ -19,6 +19,8 @@ export const CONTENT_ES: PortfolioContent = {
     links: [
       { kind: 'linkedin', url: 'https://www.linkedin.com/in/leiber-bertel/' },
       { kind: 'github', url: 'https://github.com/leiberbertel' },
+      { kind: 'twitter', url: 'https://twitter.com/BertelLeiber' },
+      { kind: 'platzi', url: 'https://platzi.com/p/leiberbertel/' },
       {
         kind: 'cv',
         url: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/pdf/leiber_bertel_curriculum.pdf',
@@ -216,6 +218,7 @@ export const CONTENT_ES: PortfolioContent = {
     {
       company: 'Bizagi',
       role: 'AI-First Full Stack Developer',
+      location: 'Remoto',
       start: '2026-11',
       end: null,
       summary:
@@ -283,7 +286,7 @@ export const CONTENT_ES: PortfolioContent = {
     {
       title: 'Capacitaciones internas en IA',
       organization: 'Quipux',
-      period: null,
+      period: 'feb. 2025 – oct. 2026',
       description: 'Dicté capacitaciones al equipo sobre inteligencia artificial y buenas prácticas de desarrollo.',
     },
     {
