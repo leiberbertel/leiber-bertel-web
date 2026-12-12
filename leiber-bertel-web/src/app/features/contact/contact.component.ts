@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import Swal from 'sweetalert2';
+import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../shared/icons/icon.component';
 
 @Component({
@@ -110,28 +109,11 @@ export class ContactComponent implements OnInit {
     message: ['', Validators.required],
   });
 
-  private swalTheme = {
-    customClass: {
-      popup: 'swal-theme',
-      title: 'swal-title',
-      htmlContainer: 'swal-text',
-      confirmButton: 'button button--flex swal-btn',
-    },
-    buttonsStyling: false,
-  };
-
-  constructor(private translate: TranslateService) {}
-
   ngOnInit() {}
 
   async submit() {
     if (this.contactForm.invalid) {
-      Swal.fire({
-        icon: 'warning',
-        title: this.translate.instant('CONTACT.ALERTS.WARNING_TITLE'),
-        text: this.translate.instant('CONTACT.ALERTS.WARNING_TEXT'),
-        ...this.swalTheme,
-      });
+      this.contactForm.markAllAsTouched();
       return;
     }
     const res = await fetch('https://formspree.io/f/mzbqzaad', {
@@ -144,12 +126,6 @@ export class ContactComponent implements OnInit {
     });
     if (res.ok) {
       this.contactForm.reset();
-      Swal.fire({
-        title: this.translate.instant('CONTACT.ALERTS.SUCCESS_TITLE'),
-        text: this.translate.instant('CONTACT.ALERTS.SUCCESS_TEXT'),
-        icon: 'success',
-        ...this.swalTheme,
-      });
     }
   }
 }
