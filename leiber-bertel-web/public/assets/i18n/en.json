@@ -43,31 +43,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projects",
-    "SUBTITLE": "Throughout my journey as a software developer, I've had the chance to work on incredible and challenging projects. <br />Here are a few I would like to share",
-    "CTA": "Github",
-    "EMPTY": "No projects to show right now.",
-    "NAV": {
-      "PREV": "Show previous project",
-      "NEXT": "Show next project",
-      "GOTO": "Go to project {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "To-do list app with user signup, login, search, and full CRUD built with Django.",
-        "ALT": "Django to-do application"
-      },
-      "1": {
-        "DESCRIPTION": "Configurable financial dashboard with Plotly Dash in Python to load, filter, and visualize data.",
-        "ALT": "Interactive financial dashboard"
-      },
-      "2": {
-        "DESCRIPTION": "Responsive blog with post creation, image support, and automated tests. Built with Django and Bootstrap.",
-        "ALT": "Responsive blog in Django"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Let's talk!",
     "SUBTITLE": "My inbox is always open. <br />If you have any questions about my services or just want to say hi,<br />feel free to reach out.",

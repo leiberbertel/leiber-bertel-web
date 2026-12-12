@@ -43,31 +43,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projetos",
-    "SUBTITLE": "Ao longo da minha trajetória como desenvolvedor de software, tive a oportunidade de trabalhar em projetos incríveis e desafiadores. <br />Estes são alguns que quero compartilhar",
-    "CTA": "Github",
-    "EMPTY": "Nenhum projeto para exibir no momento.",
-    "NAV": {
-      "PREV": "Mostrar projeto anterior",
-      "NEXT": "Mostrar proximo projeto",
-      "GOTO": "Ir para o projeto {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Aplicativo de lista de tarefas com cadastro, login, busca e CRUD completo em Django.",
-        "ALT": "Aplicativo de tarefas em Django"
-      },
-      "1": {
-        "DESCRIPTION": "Dashboard financeiro configurável com Plotly Dash em Python para carregar, filtrar e visualizar dados.",
-        "ALT": "Dashboard financeiro interativo"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsivo com criação de posts, suporte a imagens e testes automatizados. Construído com Django e Bootstrap.",
-        "ALT": "Blog responsivo em Django"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Vamos conversar!",
     "SUBTITLE": "Minha caixa de entrada está sempre aberta. <br />Se tiver alguma dúvida sobre meus serviços ou só quiser dizer oi,<br />fique à vontade para me contatar.",

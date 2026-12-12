@@ -43,31 +43,6 @@
       }
     }
   },
-  "PORTFOLIO": {
-    "TITLE": "Projets",
-    "SUBTITLE": "Tout au long de mon parcours en tant que développeur logiciel, j’ai eu l’opportunité de travailler sur des projets incroyables et stimulants. <br />Voici quelques projets que j’aimerais partager",
-    "CTA": "Github",
-    "EMPTY": "Il n’y a pas encore de projets à afficher.",
-    "NAV": {
-      "PREV": "Afficher le projet précédent",
-      "NEXT": "Afficher le projet suivant",
-      "GOTO": "Aller au projet {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Application de gestion de tâches avec inscription utilisateur, connexion, recherche et CRUD complet, développée avec Django.",
-        "ALT": "Application de tâches en Django"
-      },
-      "1": {
-        "DESCRIPTION": "Tableau de bord financier configurable avec Plotly Dash en Python pour charger, filtrer et visualiser des données.",
-        "ALT": "Tableau de bord financier interactif"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsive avec création d’articles, support des images et tests automatisés. Construit avec Django et Bootstrap.",
-        "ALT": "Blog Django responsive"
-      }
-    }
-  },
   "CONTACT": {
     "TITLE": "Discutons !",
     "SUBTITLE": "Ma boîte de réception est toujours ouverte. <br />Si vous avez des questions sur mes services ou si vous souhaitez simplement me dire bonjour,<br />n’hésitez pas à me contacter.",
