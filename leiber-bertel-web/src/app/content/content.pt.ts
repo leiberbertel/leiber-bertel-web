@@ -150,12 +150,12 @@ export const CONTENT_PT: PortfolioContent = {
       featured: false,
       public: false,
       context:
-        'App nativo Android para consultas digitais e leitura por NFC de documentos legais da Secretaria de Transportes.',
+        'App nativo Android para consultas digitais e leitura por NFC de documentos legais emitidos pela Secretaria de Mobilidade da Costa do Marfim.',
       problem: 'Os documentos legais precisavam ser consultados e verificados pelo celular.',
       role: 'Desenvolvi funcionalidades do app, entre elas a consulta de títulos por NFC.',
       decisions: [
         'Kotlin nativo com Jetpack Compose para a interface.',
-        'Consulta de títulos (documentos) por NFC nos dispositivos Famoco usados na Costa do Marfim.',
+        'Consulta por NFC de títulos e outros documentos nos dispositivos Famoco usados na Costa do Marfim.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Os documentos são consultados por leitura NFC nos dispositivos Famoco na Costa do Marfim.',
@@ -224,7 +224,7 @@ export const CONTENT_PT: PortfolioContent = {
     },
     {
       company: 'Quipux',
-      role: 'Analista Desenvolvedor (Web e Mobile)',
+      role: 'Desenvolvedor de Software (Web e Mobile)',
       location: 'Medellín, Colombia',
       start: '2023-12',
       end: '2026-10',

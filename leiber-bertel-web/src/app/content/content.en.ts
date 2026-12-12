@@ -150,12 +150,12 @@ export const CONTENT_EN: PortfolioContent = {
       featured: false,
       public: false,
       context:
-        'Native Android app for digital lookups and NFC scanning of legal documents issued by the transport authority.',
+        'Native Android app for digital lookups and NFC scanning of legal documents issued by the mobility secretariat of Côte d’Ivoire.',
       problem: 'Legal documents had to be looked up and verified from a mobile device.',
       role: 'I built app features, including title lookups over NFC.',
       decisions: [
         'Native Kotlin with Jetpack Compose for the UI.',
-        'Title (document) lookups over NFC on the Famoco devices used in Côte d’Ivoire.',
+        'NFC lookups of titles and other documents on the Famoco devices used in Côte d’Ivoire.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Documents are looked up by reading them over NFC on Famoco devices in Côte d’Ivoire.',
@@ -224,7 +224,7 @@ export const CONTENT_EN: PortfolioContent = {
     },
     {
       company: 'Quipux',
-      role: 'Developer Analyst (Web and Mobile)',
+      role: 'Software Developer (Web & Mobile)',
       location: 'Medellín, Colombia',
       start: '2023-12',
       end: '2026-10',

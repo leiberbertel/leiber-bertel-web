@@ -154,12 +154,12 @@ export const CONTENT_FR: PortfolioContent = {
       featured: false,
       public: false,
       context:
-        'Application Android native pour la consultation numérique et la lecture NFC de documents officiels délivrés par l’autorité des transports.',
+        'Application Android native pour la consultation numérique et la lecture NFC de documents officiels délivrés par le secrétariat à la mobilité de Côte d’Ivoire.',
       problem: 'Les documents officiels devaient pouvoir être consultés et vérifiés depuis un mobile.',
       role: 'J’ai développé des fonctionnalités de l’application, dont la consultation des titres par NFC.',
       decisions: [
         'Kotlin natif avec Jetpack Compose pour l’interface.',
-        'Consultation des titres (documents) par NFC sur les terminaux Famoco utilisés en Côte d’Ivoire.',
+        'Consultation par NFC des titres et d’autres documents sur les terminaux Famoco utilisés en Côte d’Ivoire.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Les documents se consultent par lecture NFC sur les terminaux Famoco en Côte d’Ivoire.',
@@ -230,7 +230,7 @@ export const CONTENT_FR: PortfolioContent = {
     },
     {
       company: 'Quipux',
-      role: 'Analyste développeur (Web et Mobile)',
+      role: 'Développeur logiciel (Web et Mobile)',
       location: 'Medellín, Colombia',
       start: '2023-12',
       end: '2026-10',
