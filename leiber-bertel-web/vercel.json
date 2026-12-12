@@ -3,7 +3,5 @@
 	"framework": "angular",
 	"buildCommand": "npm run build",
 	"outputDirectory": "dist/leiber-bertel-web/browser",
-	"rewrites": [
-		{ "source": "/(.*)", "destination": "/index.html" }
-	]
+	"trailingSlash": false
 }
