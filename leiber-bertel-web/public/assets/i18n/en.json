@@ -1,16 +1,14 @@
 {
   "NAV": {
-    "HOME": "Home",
-    "PORTFOLIO": "Portfolio",
     "CONTACT": "Contact",
     "THEME_DARK": "Dark theme",
     "LANGUAGE": "Change language",
-    "MENU_OPEN": "Open menu",
-    "MENU_CLOSE": "Close menu",
-    "SCROLL_TOP": "Back to top",
     "SKIP": "Skip to content",
     "EXPERIENCE": "Experience",
-    "STACK": "Stack"
+    "STACK": "Stack",
+    "LABEL": "Main",
+    "WORK": "Work",
+    "MENU": "Menu"
   },
   "HERO": {
     "TITLE": "Full-Stack and Mobile Developer",

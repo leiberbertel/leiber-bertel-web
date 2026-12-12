@@ -1,29 +1,49 @@
 /*
- * Interim header styles on the design tokens. The header is redesigned in
- * phase 5; until then this keeps it usable: 44px targets and a positioned
- * language menu.
+ * Header (DESIGN.md §5, §10): a plain top bar, not sticky. Controls are the
+ * theme toggle pill; the name is set like the other display lines.
+ * Below lg (1100px) the links and controls live in a panel under the bar.
  */
 :host {
   display: block;
-  padding-inline: var(--gutter);
 }
 
-.nav__btns {
+.nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  max-inline-size: var(--max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter);
 }
 
-.nav__btns button,
-.nav__close {
+.nav__name {
+  display: inline-flex;
+  align-items: center;
   min-block-size: 44px;
-  min-inline-size: 44px;
+  font-size: var(--step-1);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.nav__name:hover,
+.nav__link:hover {
+  text-decoration: underline;
+}
+
+/* Same pill as the design's theme toggle; used by every header button. */
+.pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding-inline: var(--space-3);
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface-2);
@@ -32,26 +52,121 @@
   font-weight: 500;
 }
 
-.nav__lang {
+.nav__panel {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--tile-pad) var(--tile-pad);
+  border-radius: var(--radius-tile);
+  background: var(--surface-2);
+}
+
+.nav__panel.is-open {
+  display: flex;
+}
+
+.nav__links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  font-size: var(--step-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.lang {
   position: relative;
 }
 
-.nav__lang-menu {
-  position: absolute;
-  inset-inline-end: 0;
-  z-index: 1;
-  min-inline-size: 140px;
+.lang__menu {
   margin: var(--space-2) 0 0;
   padding: var(--space-1) 0;
   list-style: none;
-  background: var(--surface-2);
-  color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
+  background: var(--surface-2);
 }
 
-.nav__lang-menu button {
-  justify-content: flex-start;
+.lang__option {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0 var(--space-4);
   border: 0;
-  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 500;
+  text-align: start;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.lang__option:hover {
+  background: var(--surface);
+}
+
+.lang__option[aria-current='true'] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 1100px) {
+  .nav {
+    flex-wrap: nowrap;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__panel,
+  .nav__panel.is-open {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0;
+    background: transparent;
+  }
+
+  .nav__links {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
+
+  .nav__link {
+    font-size: var(--step-0);
+  }
+
+  .nav__controls {
+    align-items: center;
+  }
+
+  /* Inline, the language list overlays the page instead of pushing it down. */
+  .lang__menu {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: var(--z-menu);
+    min-inline-size: 10rem;
+  }
 }

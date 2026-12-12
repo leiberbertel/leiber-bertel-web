@@ -73,6 +73,7 @@
 
   /* Z-index */
   --z-tag: 2;
+  --z-menu: 10; /* Header language list over the page */
   --z-skip: 100;
 
   /* Motion */
