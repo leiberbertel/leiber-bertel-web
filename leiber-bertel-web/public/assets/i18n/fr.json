@@ -12,7 +12,9 @@
     "MENU_OPEN": "Ouvrir le menu",
     "MENU_CLOSE": "Fermer le menu",
     "SCROLL_TOP": "Retour en haut",
-    "SKIP": "Aller au contenu"
+    "SKIP": "Aller au contenu",
+    "EXPERIENCE": "Expérience",
+    "STACK": "Stack"
   },
   "HERO": {
     "NAME": "Salut ! Je suis Leiber",
@@ -21,7 +23,17 @@
     "DESCRIPTION": "Backend, Frontend et applications Android/iOS. <br/>Architecture épurée. <br/> Approche axée sur le produit.",
     "CTA": "Contactez-moi",
     "SCROLL": "Faire défiler vers le bas",
-    "IMAGE_ALT": "Photo de profil de Leiber"
+    "IMAGE_ALT": "Photo de profil de Leiber",
+    "VIEW_WORK": "Voir le travail",
+    "ACTIONS": "Actions",
+    "STACK": "Stack principal",
+    "PROFILES": "Profils",
+    "FACTS": {
+      "NOW": "Aujourd’hui",
+      "BASE": "Basé à",
+      "MODALITY": "Modalité",
+      "SINCE": "depuis"
+    }
   },
   "ABOUT": {
     "TITLE": "Apprenez à me connaître un peu...",
@@ -228,5 +240,31 @@
   },
   "FOOTER": {
     "COPY": "Réalisé avec⚡"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Expérience",
+    "PRESENT": "aujourd’hui"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Enseignement et communauté"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "janv.",
+      "02": "févr.",
+      "03": "mars",
+      "04": "avr.",
+      "05": "mai",
+      "06": "juin",
+      "07": "juil.",
+      "08": "août",
+      "09": "sept.",
+      "10": "oct.",
+      "11": "nov.",
+      "12": "déc."
+    }
   }
 }

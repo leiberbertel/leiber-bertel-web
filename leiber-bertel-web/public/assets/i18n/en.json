@@ -12,7 +12,9 @@
     "MENU_OPEN": "Open menu",
     "MENU_CLOSE": "Close menu",
     "SCROLL_TOP": "Back to top",
-    "SKIP": "Skip to content"
+    "SKIP": "Skip to content",
+    "EXPERIENCE": "Experience",
+    "STACK": "Stack"
   },
   "HERO": {
     "NAME": "Hi! I'm Leiber",
@@ -21,7 +23,17 @@
     "DESCRIPTION": "Backend, Frontend, and Android/iOS Apps. <br/>Clean architecture. <br/>Product focus.",
     "CTA": "Contact me",
     "SCROLL": "Scroll down",
-    "IMAGE_ALT": "Profile photo of Leiber"
+    "IMAGE_ALT": "Profile photo of Leiber",
+    "VIEW_WORK": "View work",
+    "ACTIONS": "Actions",
+    "STACK": "Core stack",
+    "PROFILES": "Profiles",
+    "FACTS": {
+      "NOW": "Now",
+      "BASE": "Based in",
+      "MODALITY": "Work mode",
+      "SINCE": "since"
+    }
   },
   "ABOUT": {
     "TITLE": "Get to know me...",
@@ -228,5 +240,31 @@
   },
   "FOOTER": {
     "COPY": "Made with⚡"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Experience",
+    "PRESENT": "present"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Teaching and community"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "Jan",
+      "02": "Feb",
+      "03": "Mar",
+      "04": "Apr",
+      "05": "May",
+      "06": "Jun",
+      "07": "Jul",
+      "08": "Aug",
+      "09": "Sep",
+      "10": "Oct",
+      "11": "Nov",
+      "12": "Dec"
+    }
   }
 }
