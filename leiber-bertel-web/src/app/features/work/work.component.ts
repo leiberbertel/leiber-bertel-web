@@ -193,7 +193,9 @@ import { PhoneStageComponent } from './phone-stage.component';
     .case .links a {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      justify-content: center;
+      min-width: var(--control-h);
+      min-height: var(--control-h);
       font-weight: 600;
     }
 
