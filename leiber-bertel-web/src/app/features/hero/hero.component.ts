@@ -61,7 +61,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
             <dd>{{ profile().location }}</dd>
           </div>
           <div>
-            <dt>{{ 'HERO.FACTS.MODALITY' | translate }}</dt>
+            <dt>{{ 'HERO.FACTS.AVAILABILITY' | translate }}</dt>
             <dd>{{ profile().availability }}</dd>
           </div>
         </dl>

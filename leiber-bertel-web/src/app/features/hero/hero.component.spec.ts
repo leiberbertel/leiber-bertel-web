@@ -47,8 +47,10 @@ describe('HeroComponent', () => {
     expect(text('.sentence')).toBe(CONTENT_ES.heroMetrics[0].label);
   });
 
-  it('renders the facts: company and start date, location and modality', () => {
+  it('renders the facts: company and start date, location and availability', () => {
     render();
+    const dts = Array.from(el.querySelectorAll('dt')).map((dt) => dt.textContent!.trim());
+    expect(dts).toEqual(['Hoy', 'Base', 'Disponibilidad']);
     const dds = Array.from(el.querySelectorAll('dd')).map((dd) => dd.textContent!.replace(/\s+/g, ' ').trim());
     expect(dds).toEqual(['Bizagi, desde nov. 2026', 'Medellín, Colombia', 'Remoto o híbrido']);
     expect(el.querySelector('dd time')?.getAttribute('datetime')).toBe('2026-11');
