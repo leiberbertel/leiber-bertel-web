@@ -17,11 +17,10 @@ export const CONTENT_ES: PortfolioContent = {
     location: 'Medellín, Colombia',
     availability: 'Remoto o híbrido',
     links: [
-      { kind: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/leiber-bertel/' },
-      { kind: 'github', label: 'GitHub', url: 'https://github.com/leiberbertel' },
+      { kind: 'linkedin', url: 'https://www.linkedin.com/in/leiber-bertel/' },
+      { kind: 'github', url: 'https://github.com/leiberbertel' },
       {
         kind: 'cv',
-        label: 'Descargar CV',
         url: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/pdf/leiber_bertel_curriculum.pdf',
       },
     ],
@@ -59,12 +58,10 @@ export const CONTENT_ES: PortfolioContent = {
       links: [
         {
           kind: 'app-store',
-          label: 'App Store',
           url: 'https://apps.apple.com/ci/app/cgi-digital/id1611186333',
         },
         {
           kind: 'play-store',
-          label: 'Google Play',
           url: 'https://play.google.com/store/apps/details?id=com.quipux.app.ssdd.costa',
         },
       ],
@@ -166,7 +163,7 @@ export const CONTENT_ES: PortfolioContent = {
     {
       slug: 'factu-web',
       title: 'FactuWeb',
-      company: 'Proyecto propio',
+      company: null,
       origin: 'own',
       featured: true,
       public: true,
@@ -182,13 +179,13 @@ export const CONTENT_ES: PortfolioContent = {
       ],
       stack: ['Angular 21', 'TypeScript', 'Supabase', 'PostgreSQL'],
       result: null,
-      links: [{ kind: 'demo', label: 'Demo', url: 'https://factu-web.vercel.app/login' }],
+      links: [{ kind: 'demo', url: 'https://factu-web.vercel.app/login' }],
       screenshots: [],
     },
     {
       slug: 'foodscan',
       title: 'Foodscan',
-      company: 'Proyecto propio',
+      company: null,
       origin: 'own',
       featured: true,
       public: true,

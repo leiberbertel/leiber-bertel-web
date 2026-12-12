@@ -1,8 +1,26 @@
+import ES_I18N from '../../../public/assets/i18n/es.json';
 import { CONTENT_ES } from './content.es';
-import { Metric, PortfolioContent } from './content.model';
+import { LINK_LABEL_KEYS, Metric, OWN_PROJECT_LABEL_KEY, PortfolioContent } from './content.model';
 
-const CONTENTS: Record<string, PortfolioContent> = { es: CONTENT_ES };
+const CONTENTS: Record<string, { content: PortfolioContent; i18n: unknown }> = {
+  es: { content: CONTENT_ES, i18n: ES_I18N },
+};
 const URL_SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const UI_LABEL_KEYS = [...Object.values(LINK_LABEL_KEYS), OWN_PROJECT_LABEL_KEY];
+
+/** Resolves a dotted i18n key such as `LINKS.CV`. */
+function translate(i18n: unknown, key: string): unknown {
+  return key
+    .split('.')
+    .reduce<unknown>((node, part) => (typeof node === 'object' && node ? (node as Record<string, unknown>)[part] : undefined), i18n);
+}
+
+function allStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(allStrings);
+  if (typeof value === 'object' && value) return Object.values(value).flatMap(allStrings);
+  return [];
+}
 
 function allMetrics(content: PortfolioContent): Metric[] {
   return [
@@ -12,7 +30,7 @@ function allMetrics(content: PortfolioContent): Metric[] {
   ];
 }
 
-for (const [lang, content] of Object.entries(CONTENTS)) {
+for (const [lang, { content, i18n }] of Object.entries(CONTENTS)) {
   describe(`content (${lang})`, () => {
     it('has unique, URL-safe case slugs', () => {
       const slugs = content.cases.map((c) => c.slug);
@@ -41,6 +59,16 @@ for (const [lang, content] of Object.entries(CONTENTS)) {
     it('contains no email address', () => {
       expect(JSON.stringify(content)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
       expect(content.profile.contactChannels).toEqual(['linkedin', 'form']);
+    });
+
+    it('keeps UI labels in the i18n file, not in content', () => {
+      const labels = UI_LABEL_KEYS.map((key) => translate(i18n, key));
+      for (const [i, label] of labels.entries()) {
+        expect(typeof label).withContext(`missing i18n key ${UI_LABEL_KEYS[i]}`).toBe('string');
+      }
+      for (const text of allStrings(content)) {
+        expect(labels).withContext(`UI label in content: "${text}"`).not.toContain(text);
+      }
     });
   });
 }

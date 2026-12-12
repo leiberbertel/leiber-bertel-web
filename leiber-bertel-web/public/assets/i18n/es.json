@@ -220,5 +220,17 @@
   },
   "FOOTER": {
     "COPY": "Hecho con⚡"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "CV": "Descargar CV",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Repositorio",
+    "DEMO": "Demo"
+  },
+  "WORK": {
+    "OWN_PROJECT": "Proyecto propio"
   }
 }

@@ -19,11 +19,15 @@ export type HeroMetric = Metric;
 /** Month precision, `YYYY-MM`. */
 export type YearMonth = `${number}-${number}`;
 
+/*
+ * UI strings (link labels, section titles, buttons) live in the i18n JSON files, never here.
+ * Links carry only `kind` and `url`; the UI shows the label from `LINK_LABEL_KEYS[kind]`.
+ */
+
 export type ProfileLinkKind = 'linkedin' | 'github' | 'cv';
 
 export interface ProfileLink {
   readonly kind: ProfileLinkKind;
-  readonly label: string;
   readonly url: string;
 }
 
@@ -50,9 +54,26 @@ export type CaseLinkKind = 'app-store' | 'play-store' | 'repo' | 'demo';
 
 export interface CaseLink {
   readonly kind: CaseLinkKind;
-  readonly label: string;
   readonly url: string;
+  /** Only when it is real content (e.g. a product name), never a generic UI word. */
+  readonly label?: string;
 }
+
+export type LinkKind = ProfileLinkKind | CaseLinkKind;
+
+/** i18n key of the visible label for each link kind. */
+export const LINK_LABEL_KEYS: Readonly<Record<LinkKind, string>> = {
+  linkedin: 'LINKS.LINKEDIN',
+  github: 'LINKS.GITHUB',
+  cv: 'LINKS.CV',
+  'app-store': 'LINKS.APP_STORE',
+  'play-store': 'LINKS.PLAY_STORE',
+  repo: 'LINKS.REPO',
+  demo: 'LINKS.DEMO',
+};
+
+/** i18n key shown instead of a company name for own projects (`origin: 'own'`). */
+export const OWN_PROJECT_LABEL_KEY = 'WORK.OWN_PROJECT';
 
 export interface Screenshot {
   readonly src: string;
@@ -65,7 +86,8 @@ interface CaseStudyBase {
   /** URL segment for `/{lang}/work/{slug}`: lowercase, digits and single hyphens. */
   readonly slug: string;
   readonly title: string;
-  readonly company: string;
+  /** `null` for own projects: the UI shows `OWN_PROJECT_LABEL_KEY`. */
+  readonly company: string | null;
   readonly origin: CaseOrigin;
   /** Shown in "Selected work" on the home page. */
   readonly featured: boolean;
