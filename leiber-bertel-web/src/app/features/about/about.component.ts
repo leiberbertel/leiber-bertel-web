@@ -1,4 +1,3 @@
-import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../shared/icons/icon.component';
@@ -19,7 +18,7 @@ export interface AboutData {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [NgFor, TranslatePipe, IconComponent],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <section class="about section" id="about">
       <h2 class="section__title">{{ 'ABOUT.TITLE' | translate }}</h2>
@@ -36,10 +35,12 @@ export interface AboutData {
             {{ data.description | translate }}
           </p>
           <div class="about__info">
-            <div *ngFor="let stat of data.stats">
-              <span class="about__info-title">{{ stat.value }}</span>
-              <span class="about__info-name" [innerHTML]="stat.label | translate"></span>
-            </div>
+            @for (stat of data.stats; track stat) {
+              <div>
+                <span class="about__info-title">{{ stat.value }}</span>
+                <span class="about__info-name" [innerHTML]="stat.label | translate"></span>
+              </div>
+            }
           </div>
           <div class="about__buttons">
             <a download="" target="_blank" [href]="data.cvLink" class="button button--flex">
@@ -49,7 +50,7 @@ export interface AboutData {
         </div>
       </div>
     </section>
-  `,
+    `,
 })
 export class AboutComponent {
   @Input({ required: true }) data!: AboutData;

@@ -1,4 +1,3 @@
-import { NgFor, NgIf } from '@angular/common';
 import {
   Component,
   EventEmitter,
@@ -20,7 +19,7 @@ export interface NavLink {
 @Component({
   selector: 'app-nav',
   standalone: true,
-  imports: [NgFor, NgIf, TranslatePipe, IconComponent],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <header class="header" id="header" [class.scroll-header]="showHeaderShadow">
       <nav class="nav container">
@@ -28,18 +27,20 @@ export interface NavLink {
 
         <div class="nav__menu" id="nav-menu" [class.show-menu]="navMenuOpen">
           <ul class="nav__list grid">
-            <li class="nav__item" *ngFor="let link of links">
-              <a
-                [href]="link.href"
-                class="nav__link"
-                [class.active-link]="activeSection === link.id"
-                (click)="handleLinkClick()"
-              >
-                <app-icon class="nav__icon" [name]="link.icon" />{{
+            @for (link of links; track link) {
+              <li class="nav__item">
+                <a
+                  [href]="link.href"
+                  class="nav__link"
+                  [class.active-link]="activeSection === link.id"
+                  (click)="handleLinkClick()"
+                  >
+                  <app-icon class="nav__icon" [name]="link.icon" />{{
                   link.label | translate
-                }}
-              </a>
-            </li>
+                  }}
+                </a>
+              </li>
+            }
           </ul>
           <button
             type="button"
@@ -47,32 +48,34 @@ export interface NavLink {
             id="nav-close"
             [attr.aria-label]="'NAV.MENU_CLOSE' | translate"
             (click)="closeMenu()"
-          >
+            >
             <app-icon name="x" />
           </button>
         </div>
 
         <div class="nav__btns">
-          <div
-            class="nav__lang"
-            style="position: relative;"
-            (click)="$event.stopPropagation()"
-            *ngIf="!navMenuOpen"
-          >
-            <button
-              type="button"
-              class="nav__lang-trigger lang-btn"
-              [attr.aria-label]="'NAV.LANGUAGE' | translate"
-              [attr.aria-expanded]="langMenuOpen"
-              (click)="toggleLangMenu()"
-            >
-              <app-icon name="globe" />
-            </button>
-            <ul *ngIf="langMenuOpen" class="nav__lang-menu animate">
-              <li *ngFor="let lang of languages" class="lang-options">
-                <button
-                  type="button"
-                  (click)="selectLanguage(lang.code)"
+          @if (!navMenuOpen) {
+            <div
+              class="nav__lang"
+              style="position: relative;"
+              (click)="$event.stopPropagation()"
+              >
+              <button
+                type="button"
+                class="nav__lang-trigger lang-btn"
+                [attr.aria-label]="'NAV.LANGUAGE' | translate"
+                [attr.aria-expanded]="langMenuOpen"
+                (click)="toggleLangMenu()"
+                >
+                <app-icon name="globe" />
+              </button>
+              @if (langMenuOpen) {
+                <ul class="nav__lang-menu animate">
+                  @for (lang of languages; track lang) {
+                    <li class="lang-options">
+                      <button
+                        type="button"
+                        (click)="selectLanguage(lang.code)"
                   style="
                     width: 100%;
                     text-align: left;
@@ -81,40 +84,44 @@ export interface NavLink {
                     padding: 0.5rem 0.75rem;
                     cursor: pointer;
                   "
-                  [style.fontWeight]="language === lang.code ? '600' : '400'"
-                >
-                  {{ lang.label }}
-                </button>
-              </li>
-            </ul>
-          </div>
+                        [style.fontWeight]="language === lang.code ? '600' : '400'"
+                        >
+                        {{ lang.label }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          }
           <button
             type="button"
             class="change-theme"
             id="theme-button"
             [attr.aria-pressed]="dark"
             (click)="toggleTheme.emit()"
-          >
+            >
             <app-icon name="moon" />
             <span>{{
               (dark ? 'NAV.THEME_LIGHT' : 'NAV.THEME_DARK') | translate
             }}</span>
           </button>
-          <button
-            type="button"
-            class="nav__toggle"
-            id="nav-toggle"
-            [attr.aria-label]="'NAV.MENU_OPEN' | translate"
-            [attr.aria-expanded]="navMenuOpen"
-            (click)="toggleMenu($event)"
-            *ngIf="!navMenuOpen"
-          >
-            <app-icon name="menu" />
-          </button>
+          @if (!navMenuOpen) {
+            <button
+              type="button"
+              class="nav__toggle"
+              id="nav-toggle"
+              [attr.aria-label]="'NAV.MENU_OPEN' | translate"
+              [attr.aria-expanded]="navMenuOpen"
+              (click)="toggleMenu($event)"
+              >
+              <app-icon name="menu" />
+            </button>
+          }
         </div>
       </nav>
     </header>
-  `,
+    `,
   styleUrl: './nav.component.css',
 })
 export class NavComponent {

@@ -1,4 +1,3 @@
-import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../shared/icons/icon.component';
@@ -18,7 +17,7 @@ export interface FooterSocial {
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [NgFor, TranslatePipe, IconComponent],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <footer class="footer">
       <div class="footer__bg">
@@ -29,22 +28,25 @@ export interface FooterSocial {
           </div>
 
           <ul class="footer__links">
-            <li *ngFor="let link of links">
-              <a [href]="link.href" class="footer__link">{{ link.label | translate }}</a>
-            </li>
+            @for (link of links; track link) {
+              <li>
+                <a [href]="link.href" class="footer__link">{{ link.label | translate }}</a>
+              </li>
+            }
           </ul>
 
           <div class="footer__socials">
-            <a
-              *ngFor="let social of socials"
-              [href]="social.href"
-              target="_blank"
-              rel="noopener"
-              class="footer__social"
-              [attr.aria-label]="social.label"
-            >
-              <app-icon [name]="social.icon" />
-            </a>
+            @for (social of socials; track social) {
+              <a
+                [href]="social.href"
+                target="_blank"
+                rel="noopener"
+                class="footer__social"
+                [attr.aria-label]="social.label"
+                >
+                <app-icon [name]="social.icon" />
+              </a>
+            }
           </div>
         </div>
 
@@ -53,7 +55,7 @@ export interface FooterSocial {
         </p>
       </div>
     </footer>
-  `,
+    `,
 })
 export class FooterComponent {
   @Input() title = '';
