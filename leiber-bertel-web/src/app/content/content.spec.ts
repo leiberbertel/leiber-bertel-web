@@ -56,6 +56,18 @@ for (const [lang, { content, i18n }] of Object.entries(CONTENTS)) {
       }
     });
 
+    it('only has screenshots where the owner allowed them', () => {
+      for (const c of content.cases.filter((c) => !c.screenshotsAllowed)) {
+        expect(c.screenshots.length).withContext(`${c.slug} screenshots`).toBe(0);
+      }
+    });
+
+    it('features 4 to 6 cases on the home page (spec §4)', () => {
+      const featured = content.cases.filter((c) => c.featured).length;
+      expect(featured).toBeGreaterThanOrEqual(4);
+      expect(featured).toBeLessThanOrEqual(6);
+    });
+
     it('contains no email address', () => {
       expect(JSON.stringify(content)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
       expect(content.profile.contactChannels).toEqual(['linkedin', 'form']);

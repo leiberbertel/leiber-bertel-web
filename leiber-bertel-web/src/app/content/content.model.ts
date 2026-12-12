@@ -101,10 +101,12 @@ interface CaseStudyBase {
   readonly metric?: Metric;
 }
 
-/** Public case: may show links (store, repo, demo) and screenshots. */
+/** Public case: may show links (store, repo, demo), and screenshots once the owner allows them. */
 export interface PublicCaseStudy extends CaseStudyBase {
   readonly public: true;
   readonly links: readonly CaseLink[];
+  /** Owner permission to show screenshots. `screenshots` must stay empty while it is `false`. */
+  readonly screenshotsAllowed: boolean;
   readonly screenshots: readonly Screenshot[];
   readonly confidentialityNote?: string;
 }
@@ -113,6 +115,7 @@ export interface PublicCaseStudy extends CaseStudyBase {
 export interface ConfidentialCaseStudy extends CaseStudyBase {
   readonly public: false;
   readonly links: readonly [];
+  readonly screenshotsAllowed: false;
   readonly screenshots: readonly [];
   readonly confidentialityNote: string;
 }

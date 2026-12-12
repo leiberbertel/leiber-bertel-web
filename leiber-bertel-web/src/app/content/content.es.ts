@@ -65,6 +65,7 @@ export const CONTENT_ES: PortfolioContent = {
           url: 'https://play.google.com/store/apps/details?id=com.quipux.app.ssdd.costa',
         },
       ],
+      screenshotsAllowed: true,
       screenshots: [],
     },
     {
@@ -92,6 +93,7 @@ export const CONTENT_ES: PortfolioContent = {
       metric: { value: '4 min → <5 s', label: 'en tiempo de respuesta de consultas', source: 'cv' },
       confidentialityNote: 'Sistema interno: sin capturas ni código propietario.',
       links: [],
+      screenshotsAllowed: false,
       screenshots: [],
     },
     {
@@ -113,6 +115,7 @@ export const CONTENT_ES: PortfolioContent = {
       metric: { value: '−60 %', label: 'en tiempos de entrega de versiones', source: 'cv' },
       confidentialityNote: 'Herramienta interna: solo descripción, sin código ni capturas.',
       links: [],
+      screenshotsAllowed: false,
       screenshots: [],
     },
     {
@@ -134,8 +137,9 @@ export const CONTENT_ES: PortfolioContent = {
       result: 'La migración, estimada en 3 semanas, quedó lista en 1.',
       metric: { value: '3 → 1 semanas', label: 'en el tiempo estimado de la migración', source: 'owner' },
       confidentialityNote:
-        'Se distribuye por APK, fuera de las tiendas: solo descripción. Capturas únicamente con permiso.',
+        'Se distribuye por APK, fuera de las tiendas: solo descripción, sin capturas.',
       links: [],
+      screenshotsAllowed: false,
       screenshots: [],
     },
     {
@@ -143,7 +147,7 @@ export const CONTENT_ES: PortfolioContent = {
       title: 'AppDocku',
       company: 'Quipux',
       origin: 'work',
-      featured: true,
+      featured: false,
       public: false,
       context:
         'App nativa Android para consultas digitales y escaneo NFC de documentos legales de la Secretaría de Transporte.',
@@ -156,8 +160,9 @@ export const CONTENT_ES: PortfolioContent = {
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Los documentos se consultan leyéndolos por NFC desde los dispositivos Famoco en Costa de Marfil.',
       confidentialityNote:
-        'Se distribuye por APK, fuera de las tiendas: solo descripción. Capturas únicamente con permiso.',
+        'Se distribuye por APK, fuera de las tiendas: solo descripción, sin capturas.',
       links: [],
+      screenshotsAllowed: false,
       screenshots: [],
     },
     {
@@ -180,6 +185,7 @@ export const CONTENT_ES: PortfolioContent = {
       stack: ['Angular 21', 'TypeScript', 'Supabase', 'PostgreSQL'],
       result: null,
       links: [{ kind: 'demo', url: 'https://factu-web.vercel.app/login' }],
+      screenshotsAllowed: false,
       screenshots: [],
     },
     {
@@ -201,6 +207,7 @@ export const CONTENT_ES: PortfolioContent = {
       stack: ['Flutter', 'Dart', 'Gemini', 'Hive'],
       result: null,
       links: [],
+      screenshotsAllowed: false,
       screenshots: [],
     },
   ],
