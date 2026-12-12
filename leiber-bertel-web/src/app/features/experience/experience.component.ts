@@ -47,15 +47,14 @@ import { MonthYearComponent } from '../../shared/dates/month-year.component';
   `,
   styles: `
     .section {
-      padding-block: var(--space-8) var(--space-9);
+      padding-block-start: var(--section-space);
     }
     .section-title {
-      margin-bottom: var(--space-5);
-      font-weight: 800;
-      font-stretch: 125%;
+      margin-bottom: var(--space-4);
+      font-weight: 700;
       font-size: var(--step-3);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
     .timeline {
       display: grid;
@@ -72,17 +71,16 @@ import { MonthYearComponent } from '../../shared/dates/month-year.component';
     }
     .job {
       display: grid;
-      gap: var(--space-5);
+      gap: var(--space-3);
     }
     h3 {
-      font-weight: 800;
-      font-stretch: 125%;
-      font-size: var(--step-2);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-size: var(--step-1);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
     .role {
-      margin-top: var(--space-3);
+      margin-top: var(--space-1);
       font-weight: 600;
     }
     .when,
@@ -97,14 +95,13 @@ import { MonthYearComponent } from '../../shared/dates/month-year.component';
     }
     .summary {
       max-width: 60ch;
-      font-size: var(--step-1);
-      line-height: 1.4;
+      font-weight: 500;
     }
     .highlights {
       display: grid;
       gap: var(--space-2);
       max-width: 70ch;
-      margin: var(--space-4) 0 0;
+      margin: var(--space-3) 0 0;
       padding-inline-start: var(--space-5);
       color: var(--text-muted);
     }
@@ -112,7 +109,7 @@ import { MonthYearComponent } from '../../shared/dates/month-year.component';
     @media (min-width: 768px) {
       .job {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        gap: var(--space-6);
+        gap: var(--space-5);
       }
     }
   `,

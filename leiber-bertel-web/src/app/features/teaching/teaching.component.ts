@@ -29,15 +29,14 @@ import { TeachingEntry } from '../../content/content.model';
   `,
   styles: `
     .section {
-      padding-block: var(--space-8) var(--space-9);
+      padding-block-start: var(--section-space);
     }
     .section-title {
-      margin-bottom: var(--space-5);
-      font-weight: 800;
-      font-stretch: 125%;
+      margin-bottom: var(--space-4);
+      font-weight: 700;
       font-size: var(--step-3);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
     .entries {
       display: grid;
@@ -54,20 +53,19 @@ import { TeachingEntry } from '../../content/content.model';
       background: var(--surface-2);
     }
     h3 {
-      font-weight: 800;
-      font-stretch: 125%;
-      font-size: var(--step-2);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-size: var(--step-1);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
     .where {
-      margin-top: var(--space-3);
+      margin-top: var(--space-2);
       font-size: var(--step--1);
       font-weight: 500;
     }
     .description {
       max-width: 60ch;
-      margin-top: var(--space-4);
+      margin-top: var(--space-3);
       color: var(--text-muted);
     }
 
