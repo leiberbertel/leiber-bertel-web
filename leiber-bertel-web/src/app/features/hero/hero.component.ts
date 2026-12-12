@@ -1,11 +1,13 @@
-import { CommonModule } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface HeroSocial {
-  icon: string;
+  icon: IconName;
   href: string;
-  label?: string;
+  label: string;
 }
 
 export interface HeroData {
@@ -25,7 +27,7 @@ export interface HeroData {
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, TranslatePipe, IconComponent],
   template: `
     <section class="home section" id="home">
       <div class="home__container container grid">
@@ -36,9 +38,9 @@ export interface HeroData {
               [href]="link.href"
               target="_blank"
               class="home__social-icon"
-              [attr.aria-label]="link.label || link.href"
+              [attr.aria-label]="link.label"
             >
-              <i class="{{ link.icon }}"></i>
+              <app-icon [name]="link.icon" />
             </a>
           </div>
           <div class="home__img">
@@ -82,17 +84,17 @@ export interface HeroData {
             ></p>
             <a [href]="data.ctaHref" class="button button--flex">
               {{ data.ctaLabel | translate }}
-              <i class="uil uil-message button__icon"></i>
+              <app-icon class="button__icon" name="send" />
             </a>
           </div>
         </div>
         <div class="home__scroll">
           <a [href]="data.scrollHref" class="home__scroll-button button--flex">
-            <i class="uil uil-mouse-alt home__scroll-mouse"></i>
+            <app-icon class="home__scroll-mouse" name="mouse" />
             <span class="home__scroll-name">{{
               data.scrollLabel | translate
             }}</span>
-            <i class="uil uil-arrow-down home__scroll-arrow"></i>
+            <app-icon class="home__scroll-arrow" name="arrow-down" />
           </a>
         </div>
       </div>

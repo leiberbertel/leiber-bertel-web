@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface PortfolioProject {
   title: string;
@@ -14,7 +15,7 @@ export interface PortfolioProject {
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, NgIf, TranslatePipe, IconComponent],
   template: `
     <section class="portfolio section" id="portfolio">
       <h2 class="section__title">{{ 'PORTFOLIO.TITLE' | translate }}</h2>
@@ -56,7 +57,7 @@ export interface PortfolioProject {
                     class="button button--flex button--small portfolio__button"
                   >
                     {{ project.cta | translate }}
-                    <i class="uil uil-arrow-right button__icon"></i>
+                    <app-icon class="button__icon" name="arrow-right" />
                   </a>
                 </div>
               </div>
@@ -71,7 +72,7 @@ export interface PortfolioProject {
             (click)="prev()"
             [attr.aria-label]="'PORTFOLIO.NAV.PREV' | translate"
           >
-            <i class="uil uil-angle-left-b"></i>
+            <app-icon name="chevron-left" />
           </button>
 
           <div class="portfolio__pagination">
@@ -93,7 +94,7 @@ export interface PortfolioProject {
             (click)="next()"
             [attr.aria-label]="'PORTFOLIO.NAV.NEXT' | translate"
           >
-            <i class="uil uil-angle-right-b"></i>
+            <app-icon name="chevron-right" />
           </button>
         </div>
       </div>

@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface Testimonial {
   name: string;
@@ -11,7 +12,7 @@ export interface Testimonial {
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, TranslatePipe, IconComponent],
   template: `
     <section class="services section" id="testimonials">
       <h2 class="section__title">{{ 'TESTIMONIALS.TITLE' | translate }}</h2>
@@ -19,7 +20,7 @@ export interface Testimonial {
       <div class="services__container container grid">
         <div class="services__content" *ngFor="let testimonial of testimonials">
           <div>
-            <i class="uil uil-comment-message services__icon"></i>
+            <app-icon class="services__icon" name="message-square" />
             <h3 class="services__title">{{ testimonial.name }}</h3>
             <span class="qualification__subtitle">{{ testimonial.role | translate }}</span>
           </div>

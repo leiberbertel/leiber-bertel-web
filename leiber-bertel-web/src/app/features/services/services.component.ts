@@ -1,9 +1,11 @@
-import { CommonModule } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface ServiceCard {
-  icon: string;
+  icon: IconName;
   title: string;
   bullets: string[];
 }
@@ -11,7 +13,7 @@ export interface ServiceCard {
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, TranslatePipe, IconComponent],
   template: `
     <section class="services section" id="services">
       <h2 class="section__title">{{ 'SERVICES.TITLE' | translate }}</h2>
@@ -19,23 +21,30 @@ export interface ServiceCard {
       <div class="services__container container grid">
         <div class="services__content" *ngFor="let service of services; index as i">
           <div>
-            <i class="{{ service.icon }} services__icon"></i>
+            <app-icon class="services__icon" [name]="service.icon" />
             <h3 class="services__title" [innerHTML]="service.title | translate"></h3>
           </div>
 
           <span class="button button--flex button--small button--link services__button" (click)="openModal(i)">
             {{ 'SERVICES.VIEW_MORE' | translate }}
-            <i class="uil uil-arrow-right button__icon"></i>
+            <app-icon class="button__icon" name="arrow-right" />
           </span>
 
           <div class="services__modal" [class.active-modal]="activeModal === i">
             <div class="services__modal-content">
               <h4 class="services__modal-title" [innerHTML]="service.title | translate"></h4>
-              <i class="uil uil-times services__modal-close" (click)="closeModal()"></i>
+              <button
+                type="button"
+                class="services__modal-close"
+                [attr.aria-label]="'SERVICES.CLOSE' | translate"
+                (click)="closeModal()"
+              >
+                <app-icon name="x" />
+              </button>
 
               <ul class="services_modal-services grid">
                 <li class="services__modal-service" *ngFor="let bullet of service.bullets">
-                  <i class="uil uil-check-circle services__modal-icon"></i>
+                  <app-icon class="services__modal-icon" name="circle-check" />
                   <p>
                     {{ bullet | translate }}
                   </p>

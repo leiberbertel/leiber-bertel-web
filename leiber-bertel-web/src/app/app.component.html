@@ -30,7 +30,13 @@
   [socials]="footerSocials"
 ></app-footer>
 
-<a href="#" class="scrollup" id="scroll-up" [class.show-scroll]="showScrollUp">
-  <i class="uil uil-arrow-up scrollup__icon"></i>
+<a
+  href="#"
+  class="scrollup"
+  id="scroll-up"
+  [class.show-scroll]="showScrollUp"
+  [attr.aria-label]="'NAV.SCROLL_TOP' | translate"
+>
+  <app-icon class="scrollup__icon" name="arrow-up" />
 </a>
 <router-outlet />

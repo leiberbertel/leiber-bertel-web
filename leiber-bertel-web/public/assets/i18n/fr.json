@@ -5,7 +5,13 @@
     "SKILLS": "Compétences",
     "SERVICES": "Services",
     "PORTFOLIO": "Portfolio",
-    "CONTACT": "Contact"
+    "CONTACT": "Contact",
+    "THEME_DARK": "Thème sombre",
+    "THEME_LIGHT": "Thème clair",
+    "LANGUAGE": "Changer de langue",
+    "MENU_OPEN": "Ouvrir le menu",
+    "MENU_CLOSE": "Fermer le menu",
+    "SCROLL_TOP": "Retour en haut"
   },
   "HERO": {
     "NAME": "Salut ! Je suis Leiber",
@@ -54,6 +60,7 @@
     "TITLE": "Mes services",
     "SUBTITLE": "Mes différentes facettes",
     "VIEW_MORE": "Voir plus",
+    "CLOSE": "Fermer",
     "FRONTEND": {
       "TITLE": "Développeur <br />frontend",
       "BULLETS": {

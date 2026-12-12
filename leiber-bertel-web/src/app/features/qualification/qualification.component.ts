@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface QualificationItem {
   title: string;
@@ -36,7 +37,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
 @Component({
   selector: 'app-qualification',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, NgIf, TranslatePipe, IconComponent],
   template: `
     <section class="qualification section" id="qualification">
       <h2 class="section__title">{{ 'QUALIFICATION.TITLE' | translate }}</h2>
@@ -46,13 +47,13 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
         <div class="qualification__tabs">
           <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'education'"
             (click)="setTab('education')">
-            <i class="uil uil-graduation-cap qualification__icom"></i>
+            <app-icon class="qualification__icom" name="graduation-cap" />
             {{ 'QUALIFICATION.TABS.EDUCATION' | translate }}
           </div>
 
           <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'work'"
             (click)="setTab('work')">
-            <i class="uil uil-briefcase-alt qualification__icom"></i>
+            <app-icon class="qualification__icom" name="briefcase" />
             {{ 'QUALIFICATION.TABS.WORK' | translate }}
           </div>
         </div>
@@ -68,7 +69,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
                   </ng-container>
@@ -85,7 +86,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
                   </ng-container>
@@ -104,7 +105,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
                   </ng-container>
@@ -121,7 +122,7 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
                     <h3 class="qualification__title">{{ item.title | translate }}</h3>
                     <span class="qualification__subtitle">{{ item.subtitle | translate }}</span>
                     <div class="qualification__calendar">
-                      <i class="uil uil-calendar-alt"></i>
+                      <app-icon name="calendar" />
                       {{ item.calendar | translate }}
                     </div>
                   </ng-container>

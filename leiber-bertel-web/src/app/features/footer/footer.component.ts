@@ -1,6 +1,8 @@
-import { CommonModule } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface FooterLink {
   label: string;
@@ -9,13 +11,14 @@ export interface FooterLink {
 
 export interface FooterSocial {
   href: string;
-  icon: string;
+  icon: IconName;
+  label: string;
 }
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, TranslatePipe, IconComponent],
   template: `
     <footer class="footer">
       <div class="footer__bg">
@@ -32,8 +35,15 @@ export interface FooterSocial {
           </ul>
 
           <div class="footer__socials">
-            <a *ngFor="let social of socials" [href]="social.href" target="_blank" class="footer__social">
-              <i class="{{ social.icon }}"></i>
+            <a
+              *ngFor="let social of socials"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener"
+              class="footer__social"
+              [attr.aria-label]="social.label"
+            >
+              <app-icon [name]="social.icon" />
             </a>
           </div>
         </div>

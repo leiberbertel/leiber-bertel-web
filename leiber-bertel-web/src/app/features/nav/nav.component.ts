@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import {
   Component,
   EventEmitter,
@@ -6,19 +6,21 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface NavLink {
   id: string;
   href: string;
   label: string;
-  icon: string;
+  icon: IconName;
 }
 
 @Component({
   selector: 'app-nav',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, NgIf, TranslatePipe, IconComponent],
   template: `
     <header class="header" id="header" [class.scroll-header]="showHeaderShadow">
       <nav class="nav container">
@@ -33,16 +35,21 @@ export interface NavLink {
                 [class.active-link]="activeSection === link.id"
                 (click)="handleLinkClick()"
               >
-                <i class="{{ link.icon }} nav__icon"></i
-                >{{ link.label | translate }}
+                <app-icon class="nav__icon" [name]="link.icon" />{{
+                  link.label | translate
+                }}
               </a>
             </li>
           </ul>
-          <i
-            class="uil uil-times nav__close"
+          <button
+            type="button"
+            class="nav__close"
             id="nav-close"
+            [attr.aria-label]="'NAV.MENU_CLOSE' | translate"
             (click)="closeMenu()"
-          ></i>
+          >
+            <app-icon name="x" />
+          </button>
         </div>
 
         <div class="nav__btns">
@@ -55,10 +62,11 @@ export interface NavLink {
             <button
               type="button"
               class="nav__lang-trigger lang-btn"
-              aria-label="Change language"
+              [attr.aria-label]="'NAV.LANGUAGE' | translate"
+              [attr.aria-expanded]="langMenuOpen"
               (click)="toggleLangMenu()"
             >
-              <i class="uil uil-globe"></i>
+              <app-icon name="globe" />
             </button>
             <ul *ngIf="langMenuOpen" class="nav__lang-menu animate">
               <li *ngFor="let lang of languages" class="lang-options">
@@ -80,20 +88,29 @@ export interface NavLink {
               </li>
             </ul>
           </div>
-          <i
-            class="uil change-theme"
+          <button
+            type="button"
+            class="change-theme"
             id="theme-button"
-            [ngClass]="dark ? 'uil-moon' : 'uil-sun'"
+            [attr.aria-pressed]="dark"
             (click)="toggleTheme.emit()"
-          ></i>
-          <div
+          >
+            <app-icon name="moon" />
+            <span>{{
+              (dark ? 'NAV.THEME_LIGHT' : 'NAV.THEME_DARK') | translate
+            }}</span>
+          </button>
+          <button
+            type="button"
             class="nav__toggle"
             id="nav-toggle"
+            [attr.aria-label]="'NAV.MENU_OPEN' | translate"
+            [attr.aria-expanded]="navMenuOpen"
             (click)="toggleMenu($event)"
             *ngIf="!navMenuOpen"
           >
-            <i class="uil uil-apps"></i>
-          </div>
+            <app-icon name="menu" />
+          </button>
         </div>
       </nav>
     </header>

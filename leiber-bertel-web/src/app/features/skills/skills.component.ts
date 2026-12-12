@@ -1,6 +1,8 @@
-import { CommonModule } from '@angular/common';
+import { NgFor, NgClass } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface SkillItem {
   name: string;
@@ -12,14 +14,14 @@ export interface SkillCategory {
   id: string;
   title: string;
   subtitle: string;
-  icon: string;
+  icon: IconName;
   skills: SkillItem[];
 }
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [NgFor, NgClass, TranslatePipe, IconComponent],
   template: `
     <section class="skills section" id="skills">
       <h2 class="section__title">{{ 'SKILLS.TITLE' | translate }}</h2>
@@ -33,14 +35,14 @@ export interface SkillCategory {
             [class.skills__close]="!openIds.has(category.id)"
           >
             <div class="skills__header" (click)="toggle(category.id)">
-              <i class="{{ category.icon }} skills__icon"></i>
+              <app-icon class="skills__icon" [name]="category.icon" />
 
               <div>
                 <h1 class="skills__title">{{ category.title | translate }}</h1>
                 <span class="skills__subtitle">{{ category.subtitle | translate }}</span>
               </div>
 
-              <i class="uil uil-angle-down skills__arrow"></i>
+              <app-icon class="skills__arrow" name="chevron-down" />
             </div>
             <div class="skills__list grid">
               <div class="skills__data" *ngFor="let skill of category.skills">

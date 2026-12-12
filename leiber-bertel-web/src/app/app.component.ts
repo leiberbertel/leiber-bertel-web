@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
@@ -6,9 +5,10 @@ import {
   inject,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { I18nService } from './core/services/i18n.service';
 import { ThemeService } from './core/services/theme.service';
+import { IconComponent } from './shared/icons/icon.component';
 import { AboutComponent, AboutData } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
 import {
@@ -43,12 +43,11 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule,
     RouterOutlet,
     NavComponent,
     HeroComponent,
     AboutComponent,
-    TranslateModule,
+    TranslatePipe,
     SkillsComponent,
     QualificationComponent,
     ServicesComponent,
@@ -56,6 +55,7 @@ import {
     PortfolioComponent,
     ContactComponent,
     FooterComponent,
+    IconComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './app.component.html',
@@ -76,31 +76,31 @@ export class AppComponent {
   ];
 
   navLinks: NavLink[] = [
-    { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'uil uil-estate' },
-    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'uil uil-user' },
+    { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
+    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'user' },
     {
       id: 'skills',
       href: '#skills',
       label: 'NAV.SKILLS',
-      icon: 'uil uil-file-alt',
+      icon: 'file-text',
     },
     {
       id: 'services',
       href: '#services',
       label: 'NAV.SERVICES',
-      icon: 'uil uil-suitcase',
+      icon: 'briefcase',
     },
     {
       id: 'portfolio',
       href: '#portfolio',
       label: 'NAV.PORTFOLIO',
-      icon: 'uil uil-scenery',
+      icon: 'image',
     },
     {
       id: 'contact',
       href: '#contact',
       label: 'NAV.CONTACT',
-      icon: 'uil uil-message',
+      icon: 'send',
     },
   ];
 
@@ -117,17 +117,17 @@ export class AppComponent {
     imageAlt: 'HERO.IMAGE_ALT',
     social: [
       {
-        icon: 'uil uil-linkedin-alt',
+        icon: 'linkedin',
         href: 'https://www.linkedin.com/in/leiber-bertel/',
         label: 'LinkedIn',
       },
       {
-        icon: 'uil uil-university',
+        icon: 'graduation-cap',
         href: 'https://platzi.com/p/leiberbertel/',
         label: 'Platzi',
       },
       {
-        icon: 'uil uil-github-alt',
+        icon: 'github',
         href: 'https://github.com/leiberbertel',
         label: 'GitHub',
       },
@@ -151,7 +151,7 @@ export class AppComponent {
       id: 'backend',
       title: 'SKILLS.CATEGORIES.BACKEND.TITLE',
       subtitle: 'SKILLS.CATEGORIES.BACKEND.SUBTITLE',
-      icon: 'uil uil-server-network',
+      icon: 'server',
       skills: [
         { name: 'Python', level: '80%', barClass: 'skills__python' },
         { name: 'Django', level: '70%', barClass: 'skills__django' },
@@ -167,7 +167,7 @@ export class AppComponent {
       id: 'frontend',
       title: 'SKILLS.CATEGORIES.FRONTEND.TITLE',
       subtitle: 'SKILLS.CATEGORIES.FRONTEND.SUBTITLE',
-      icon: 'uil uil-brackets-curly',
+      icon: 'braces',
       skills: [
         { name: 'HTML', level: '90%', barClass: 'skills__html' },
         { name: 'CSS', level: '75%', barClass: 'skills__css' },
@@ -181,7 +181,7 @@ export class AppComponent {
       id: 'mobile',
       title: 'SKILLS.CATEGORIES.MOBILE.TITLE',
       subtitle: 'SKILLS.CATEGORIES.MOBILE.SUBTITLE',
-      icon: 'uil uil-mobile-android',
+      icon: 'smartphone',
       skills: [
         { name: 'Flutter', level: '80%', barClass: 'skills__flutter' },
         { name: 'Kotlin', level: '70%', barClass: 'skills__kotlin' },
@@ -277,7 +277,7 @@ export class AppComponent {
 
   services: ServiceCard[] = [
     {
-      icon: 'uil uil-arrow',
+      icon: 'code',
       title: 'SERVICES.FRONTEND.TITLE',
       bullets: [
         'SERVICES.FRONTEND.BULLETS.0',
@@ -287,7 +287,7 @@ export class AppComponent {
       ],
     },
     {
-      icon: 'uil uil-server-network-alt',
+      icon: 'server',
       title: 'SERVICES.BACKEND.TITLE',
       bullets: [
         'SERVICES.BACKEND.BULLETS.0',
@@ -297,7 +297,7 @@ export class AppComponent {
       ],
     },
     {
-      icon: 'uil uil-mobile-android',
+      icon: 'smartphone',
       title: 'SERVICES.MOBILE.TITLE',
       bullets: [
         'SERVICES.MOBILE.BULLETS.0',
@@ -359,10 +359,15 @@ export class AppComponent {
   ];
 
   footerSocials: FooterSocial[] = [
-    { href: 'https://twitter.com/BertelLeiber', icon: 'uil uil-twitter-alt' },
+    {
+      href: 'https://twitter.com/BertelLeiber',
+      icon: 'twitter',
+      label: 'Twitter',
+    },
     {
       href: 'https://www.linkedin.com/in/leiber-bertel/',
-      icon: 'uil uil-linkedin-alt',
+      icon: 'linkedin',
+      label: 'LinkedIn',
     },
   ];
 
