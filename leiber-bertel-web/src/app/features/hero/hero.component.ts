@@ -276,15 +276,15 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
       .bento {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
-      .t-name,
-      .t-cta-wide {
-        grid-column: span 6;
-      }
       .t-proof,
       .t-facts,
       .t-stack,
       .t-cta {
         grid-column: span 3;
+      }
+      .t-name,
+      .t-cta-wide {
+        grid-column: span 6;
       }
     }
 
