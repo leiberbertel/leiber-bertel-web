@@ -118,6 +118,11 @@
       "12": "Dec"
     }
   },
+  "WORK": {
+    "TITLE": "Selected work",
+    "READ_CASE": "Read the case study",
+    "OWN_PROJECT": "Own project"
+  },
   "CASE": {
     "BACK": "Back to home",
     "CONTEXT": "Context",

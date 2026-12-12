@@ -1,15 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
-import { getContent } from '../../content';
+import { featuredCases, getContent } from '../../content';
 import { I18nService } from '../../core/services/i18n.service';
 import { ContactComponent } from '../../features/contact/contact.component';
 import { ExperienceComponent } from '../../features/experience/experience.component';
 import { HeroComponent } from '../../features/hero/hero.component';
-import {
-  PortfolioComponent,
-  PortfolioProject,
-} from '../../features/portfolio/portfolio.component';
+import { PortfolioProject } from '../../features/portfolio/portfolio.component';
 import { StackComponent } from '../../features/stack/stack.component';
 import { TeachingComponent } from '../../features/teaching/teaching.component';
+import { WorkComponent } from '../../features/work/work.component';
 
 /** `/{lang}`: home sections, fed with the typed content of the route language (ADR-4). */
 @Component({
@@ -17,7 +15,7 @@ import { TeachingComponent } from '../../features/teaching/teaching.component';
   standalone: true,
   imports: [
     HeroComponent,
-    PortfolioComponent,
+    WorkComponent,
     ExperienceComponent,
     StackComponent,
     TeachingComponent,
@@ -27,9 +25,9 @@ import { TeachingComponent } from '../../features/teaching/teaching.component';
     <app-hero
       [profile]="content().profile"
       [metric]="content().heroMetrics[0]"
-      [workHref]="'/' + lang() + '#portfolio'"
+      [workHref]="'/' + lang() + '#work'"
     />
-    <app-portfolio [projects]="projects"></app-portfolio>
+    <app-work [cases]="featured()" [lang]="lang()" [heroMetrics]="content().heroMetrics" />
     <app-experience [entries]="content().experience" />
     <app-stack [groups]="content().stack" />
     <app-teaching [entries]="content().teaching" />
@@ -38,11 +36,12 @@ import { TeachingComponent } from '../../features/teaching/teaching.component';
 })
 export class HomePage {
   /**
-   * In-page links carry the page path: with `<base href="/">` a bare `#portfolio`
-   * would resolve to `/#portfolio`, the root redirect.
+   * In-page links carry the page path: with `<base href="/">` a bare `#work`
+   * would resolve to `/#work`, the root redirect.
    */
   readonly lang = inject(I18nService).lang;
   readonly content = computed(() => getContent(this.lang()));
+  readonly featured = computed(() => featuredCases(this.lang()));
 
   projects: PortfolioProject[] = [
     {

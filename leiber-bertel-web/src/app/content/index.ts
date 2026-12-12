@@ -21,3 +21,18 @@ export function getContent(lang: Lang): PortfolioContent {
 export function findCase(lang: Lang, slug: string | null | undefined): CaseStudy | undefined {
   return getContent(lang).cases.find((c) => c.slug === slug);
 }
+
+/** Cases shown in "Selected work", in content order. The first one is the showcase (vitrina). */
+export function featuredCases(lang: Lang): readonly CaseStudy[] {
+  return getContent(lang).cases.filter((c) => c.featured);
+}
+
+/** The featured case shown as the vitrina (DESIGN.md §9): the first featured case. */
+export function isShowcase(lang: Lang, slug: string): boolean {
+  return featuredCases(lang)[0]?.slug === slug;
+}
+
+/** Page path of a case, `/{lang}/work/{slug}`. */
+export function casePath(lang: Lang, slug: string): string {
+  return `/${lang}/work/${slug}`;
+}

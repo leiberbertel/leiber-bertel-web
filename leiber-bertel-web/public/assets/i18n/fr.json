@@ -118,6 +118,11 @@
       "12": "déc."
     }
   },
+  "WORK": {
+    "TITLE": "Travaux sélectionnés",
+    "READ_CASE": "Lire l'étude de cas",
+    "OWN_PROJECT": "Projet personnel"
+  },
   "CASE": {
     "BACK": "Retour à l'accueil",
     "CONTEXT": "Contexte",

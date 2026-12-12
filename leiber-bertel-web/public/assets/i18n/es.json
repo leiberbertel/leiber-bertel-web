@@ -104,6 +104,8 @@
     "DEMO": "Demo"
   },
   "WORK": {
+    "TITLE": "Trabajo seleccionado",
+    "READ_CASE": "Leer el caso",
     "OWN_PROJECT": "Proyecto propio"
   },
   "EXPERIENCE": {

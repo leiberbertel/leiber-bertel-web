@@ -62,8 +62,8 @@ export class AppComponent {
   private readonly navLinks: NavLink[] = [
     { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
     {
-      id: 'portfolio',
-      href: '#portfolio',
+      id: 'work',
+      href: '#work',
       label: 'NAV.PORTFOLIO',
       icon: 'image',
     },
@@ -84,7 +84,7 @@ export class AppComponent {
 
   private readonly footerLinks: FooterLink[] = [
     { label: 'NAV.EXPERIENCE', href: '#experience' },
-    { label: 'NAV.PORTFOLIO', href: '#portfolio' },
+    { label: 'NAV.PORTFOLIO', href: '#work' },
     { label: 'NAV.CONTACT', href: '#contact' },
   ];
 
