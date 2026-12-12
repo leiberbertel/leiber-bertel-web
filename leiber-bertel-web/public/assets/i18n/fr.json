@@ -1,13 +1,8 @@
 {
   "NAV": {
-    "HOME": "Accueil",
-    "PORTFOLIO": "Portfolio",
     "CONTACT": "Contact",
     "THEME_DARK": "Thème sombre",
     "LANGUAGE": "Changer de langue",
-    "MENU_OPEN": "Ouvrir le menu",
-    "MENU_CLOSE": "Fermer le menu",
-    "SCROLL_TOP": "Retour en haut",
     "SKIP": "Aller au contenu",
     "EXPERIENCE": "Expérience",
     "STACK": "Stack",
