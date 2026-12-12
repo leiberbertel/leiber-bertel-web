@@ -9,6 +9,7 @@ import {
   Screenshot,
 } from '../../content/content.model';
 import { I18nService } from '../../core/services/i18n.service';
+import { metricValue } from '../../features/work/metric-value';
 import { PhoneStageComponent } from '../../features/work/phone-stage.component';
 
 /** Only cases the owner cleared for screenshots ever show them; never a placeholder. */
@@ -60,7 +61,7 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
             } @else {
               <div class="tile t-proof">
                 <p class="big">
-                  <span class="num">{{ metric.value }}</span>
+                  <span class="num">{{ value(metric.value) }}</span>
                   <span class="sentence">{{ metric.label }}</span>
                 </p>
                 <p class="source">{{ sourceKeys[metric.source] | translate }}</p>
@@ -395,6 +396,7 @@ export class CasePage {
   protected readonly linkLabels = LINK_LABEL_KEYS;
   protected readonly ownProjectKey = OWN_PROJECT_LABEL_KEY;
   protected readonly sourceKeys = SOURCE_KEYS;
+  protected readonly value = metricValue;
 
   /** The featured case keeps its drawn vitrina stage here too (it is the only one on the page). */
   protected readonly showcase = computed(() => isShowcase(this.lang(), this.slug()));

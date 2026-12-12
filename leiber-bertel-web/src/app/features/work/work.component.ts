@@ -8,6 +8,7 @@ import {
   OWN_PROJECT_LABEL_KEY,
 } from '../../content/content.model';
 import { Lang } from '../../core/i18n/langs';
+import { metricValue } from './metric-value';
 import { PhoneStageComponent } from './phone-stage.component';
 
 /**
@@ -80,7 +81,7 @@ import { PhoneStageComponent } from './phone-stage.component';
                 <p class="metric metric--context">{{ study.result ?? metric.value + ' ' + metric.label }}</p>
               } @else {
                 <p class="metric">
-                  <strong>{{ metric.value }}</strong>
+                  <strong>{{ value(metric.value) }}</strong>
                   {{ metric.label }}
                 </p>
               }
@@ -296,6 +297,8 @@ export class WorkComponent {
 
   protected readonly labelKeys = LINK_LABEL_KEYS;
   protected readonly ownProjectKey = OWN_PROJECT_LABEL_KEY;
+
+  protected readonly value = metricValue;
 
   protected readonly showcase = computed(() => this.cases()[0]);
   protected readonly tiles = computed(() => this.cases().slice(1));
