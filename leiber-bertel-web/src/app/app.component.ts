@@ -14,11 +14,8 @@ import { I18nService } from './core/services/i18n.service';
 import { ThemeService } from './core/services/theme.service';
 import { AppShellComponent } from './layout/app-shell.component';
 import { IconComponent } from './shared/icons/icon.component';
-import {
-  FooterComponent,
-  FooterLink,
-  FooterSocial,
-} from './features/footer/footer.component';
+import { getContent } from './content';
+import { FooterComponent } from './features/footer/footer.component';
 import { NavComponent, NavLink } from './features/nav/nav.component';
 
 @Component({
@@ -57,7 +54,7 @@ export class AppComponent {
 
   /** Section links point at the home page of the current language, from any page. */
   readonly navLinksForLang = computed(() => withPath(this.navLinks, `/${this.language()}`));
-  readonly footerLinksForLang = computed(() => withPath(this.footerLinks, `/${this.language()}`));
+  readonly content = computed(() => getContent(this.language()));
 
   private readonly navLinks: NavLink[] = [
     { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
@@ -79,25 +76,6 @@ export class AppComponent {
       href: '#contact',
       label: 'NAV.CONTACT',
       icon: 'send',
-    },
-  ];
-
-  private readonly footerLinks: FooterLink[] = [
-    { label: 'NAV.EXPERIENCE', href: '#experience' },
-    { label: 'NAV.PORTFOLIO', href: '#portfolio' },
-    { label: 'NAV.CONTACT', href: '#contact' },
-  ];
-
-  footerSocials: FooterSocial[] = [
-    {
-      href: 'https://twitter.com/BertelLeiber',
-      icon: 'twitter',
-      label: 'Twitter',
-    },
-    {
-      href: 'https://www.linkedin.com/in/leiber-bertel/',
-      icon: 'linkedin',
-      label: 'LinkedIn',
     },
   ];
 
