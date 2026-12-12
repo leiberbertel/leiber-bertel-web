@@ -3,11 +3,12 @@ import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
   HostListener,
-  OnInit,
+  inject,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { I18nService } from './core/services/i18n.service';
+import { ThemeService } from './core/services/theme.service';
 import { AboutComponent, AboutData } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
 import {
@@ -60,8 +61,8 @@ import {
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent implements OnInit {
-  dark = localStorage.getItem('selected-theme') === 'dark';
+export class AppComponent {
+  readonly theme = inject(ThemeService);
   activeSection = 'home';
   showHeaderShadow = false;
   showScrollUp = false;
@@ -367,21 +368,6 @@ export class AppComponent implements OnInit {
 
   constructor(private i18n: I18nService) {
     this.language = this.i18n.currentLang || 'es';
-  }
-
-  ngOnInit() {
-    this.applyTheme();
-  }
-
-  private applyTheme() {
-    document.body.classList.toggle('dark-theme', this.dark);
-  }
-
-  toggleTheme() {
-    this.dark = !this.dark;
-    this.applyTheme();
-    localStorage.setItem('selected-theme', this.dark ? 'dark' : 'light');
-    localStorage.setItem('selected-icon', this.dark ? 'uil-moon' : 'uil-sun');
   }
 
   @HostListener('window:scroll')

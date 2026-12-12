@@ -1,12 +1,12 @@
 <app-nav
-  [dark]="dark"
+  [dark]="theme.isDark()"
   [showHeaderShadow]="showHeaderShadow"
   [activeSection]="activeSection"
   [links]="navLinks"
   [language]="language"
   [languages]="languages"
   (languageChange)="setLanguage($event)"
-  (toggleTheme)="toggleTheme()"
+  (toggleTheme)="theme.toggle()"
 ></app-nav>
 
 <main class="main">

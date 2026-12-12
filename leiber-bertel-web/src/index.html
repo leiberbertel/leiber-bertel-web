@@ -3,6 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#E7E9EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0E12" media="(prefers-color-scheme: dark)" />
+  <script>
+    // Applies the theme before the first paint, so there is no flash.
+    // Stored choice wins over prefers-color-scheme; keep in sync with ThemeService.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('selected-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+      var c = t === 'dark' ? '#0D0E12' : '#E7E9EE';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = c; });
+    })();
+  </script>
   <meta name="description" content="Leiber Bertel is a Software Developer, self-taught, who enjoys learning new things every day and creating for the web.
     " />
   <meta name="author" content="@LeiberBertel" />
