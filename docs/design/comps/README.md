@@ -2,7 +2,13 @@
 
 Static comps of the hero and one case card, built for the owner to pick a direction.
 Spec: [`docs/specs/redesign.md`](../../specs/redesign.md) (§4 content, §7 visual direction, §8 criteria).
-After the pick, a follow-up task writes `DESIGN.md` from the chosen file's tokens. These files are not part of the Angular app.
+These files are not part of the Angular app.
+
+## Chosen direction: [`final.html`](final.html)
+
+The owner picked **C3 · Ficha Bento** as the base for the whole site, plus **C4's vitrina** (the CSS-drawn phone stage with the metric pinned to the work) only for the featured case, CGI Servicios Digitales. `final.html` merges both: C3's hero bento unchanged, then "Trabajo seleccionado" with the CGI vitrina rebuilt in C3's tokens, type and radii (its metric tag is yellow, because yellow means proof) followed by three C3 case tiles (Plataforma Quipux, Multi-agentes con SDD, Patios y Grúas). The app's green and orange appear only inside the phone drawing. Motion is still C3's one-time yellow wipe plus C4's three shimmer cycles, nothing else.
+
+The design system for the build phases is [`../DESIGN.md`](../DESIGN.md), derived from `final.html`: tokens with AA ratios, type scale, spacing, radii, breakpoints, motion, bento grid rules, the vitrina component, component inventory, do and don't, and font self-hosting. The rest of this file documents the exploration that led to it; A, B, C, C2 and C4 are kept for reference only.
 
 Open any file directly in a browser. Theme follows `prefers-color-scheme` (C2 is dark-first: dark unless the visitor prefers light); the header button toggles it, and `?theme=light` or `?theme=dark` forces one.
 Each file starts with an HTML comment holding the rationale and font choice, then its tokens as CSS custom properties.
@@ -149,7 +155,7 @@ Not listed, on purpose: C2's `--hairline` and `--grid-line` (decorative dividers
 | `--on-tag` on `--tag` | text ≥4.5 | #FFFFFF / #15171B: **17.94** pass | #15171B / #EEF0F2: **15.71** pass |
 | `--tag` on `--stage` | UI ≥3 | #15171B / #DFE9E3: **14.44** pass | #EEF0F2 / #12251C: **14.06** pass |
 
-## Notes for `DESIGN.md`
+## Notes carried into `DESIGN.md`
 
 - Fonts load from Google Fonts here only for review; production self-hosts the chosen files (spec ADR-3).
 - Each comp declares breakpoints as a comment (sm 480, md 768, lg 1024, xl 1440) and motion durations as `--dur-*` tokens; z-index is a single token for now.
