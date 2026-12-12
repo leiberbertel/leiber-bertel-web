@@ -161,6 +161,7 @@ export const CONTENT_ES: PortfolioContent = {
       decisions: [
         'Kotlin nativo con Jetpack Compose para la interfaz.',
         'Consulta por NFC de títulos y otros documentos en los dispositivos Famoco que se usan en Costa de Marfil.',
+        'Integración con un servicio externo nacional que fallaba con frecuencia, diseñada para fallar de forma controlada: sus errores quedaban aislados, el resto de la app seguía funcionando y el usuario recibía un aviso claro.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Los documentos se consultan leyéndolos por NFC desde los dispositivos Famoco en Costa de Marfil.',

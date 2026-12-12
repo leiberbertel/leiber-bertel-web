@@ -160,6 +160,7 @@ export const CONTENT_FR: PortfolioContent = {
       decisions: [
         'Kotlin natif avec Jetpack Compose pour l’interface.',
         'Consultation par NFC des titres et d’autres documents sur les terminaux Famoco utilisés en Côte d’Ivoire.',
+        'Intégration avec un service externe national souvent défaillant, conçue pour échouer proprement : ses erreurs restaient isolées, le reste de l’application continuait de fonctionner et l’utilisateur recevait un message clair.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Les documents se consultent par lecture NFC sur les terminaux Famoco en Côte d’Ivoire.',
