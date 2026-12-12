@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface AboutStat {
   value: string;
@@ -18,7 +18,7 @@ export interface AboutData {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <section class="about section" id="about">
       <h2 class="section__title">{{ 'ABOUT.TITLE' | translate }}</h2>
@@ -35,20 +35,22 @@ export interface AboutData {
             {{ data.description | translate }}
           </p>
           <div class="about__info">
-            <div *ngFor="let stat of data.stats">
-              <span class="about__info-title">{{ stat.value }}</span>
-              <span class="about__info-name" [innerHTML]="stat.label | translate"></span>
-            </div>
+            @for (stat of data.stats; track stat) {
+              <div>
+                <span class="about__info-title">{{ stat.value }}</span>
+                <span class="about__info-name" [innerHTML]="stat.label | translate"></span>
+              </div>
+            }
           </div>
           <div class="about__buttons">
             <a download="" target="_blank" [href]="data.cvLink" class="button button--flex">
-              {{ data.cvLabel | translate }}<i class="uil uil-download-alt button__icon"></i>
+              {{ data.cvLabel | translate }}<app-icon class="button__icon" name="download" />
             </a>
           </div>
         </div>
       </div>
     </section>
-  `,
+    `,
 })
 export class AboutComponent {
   @Input({ required: true }) data!: AboutData;

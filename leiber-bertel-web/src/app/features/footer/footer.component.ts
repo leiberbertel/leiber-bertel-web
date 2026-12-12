@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
+import { IconName } from '../../shared/icons/icons';
 
 export interface FooterLink {
   label: string;
@@ -9,13 +10,14 @@ export interface FooterLink {
 
 export interface FooterSocial {
   href: string;
-  icon: string;
+  icon: IconName;
+  label: string;
 }
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <footer class="footer">
       <div class="footer__bg">
@@ -26,15 +28,25 @@ export interface FooterSocial {
           </div>
 
           <ul class="footer__links">
-            <li *ngFor="let link of links">
-              <a [href]="link.href" class="footer__link">{{ link.label | translate }}</a>
-            </li>
+            @for (link of links; track link) {
+              <li>
+                <a [href]="link.href" class="footer__link">{{ link.label | translate }}</a>
+              </li>
+            }
           </ul>
 
           <div class="footer__socials">
-            <a *ngFor="let social of socials" [href]="social.href" target="_blank" class="footer__social">
-              <i class="{{ social.icon }}"></i>
-            </a>
+            @for (social of socials; track social) {
+              <a
+                [href]="social.href"
+                target="_blank"
+                rel="noopener"
+                class="footer__social"
+                [attr.aria-label]="social.label"
+                >
+                <app-icon [name]="social.icon" />
+              </a>
+            }
           </div>
         </div>
 
@@ -43,6 +55,12 @@ export interface FooterSocial {
         </p>
       </div>
     </footer>
+    `,
+  styles: `
+    :host {
+      display: block;
+      padding-inline: var(--gutter);
+    }
   `,
 })
 export class FooterComponent {

@@ -1,105 +1,57 @@
-.lang-btn {
-  width: 40px;
-  height: 40px;
+/*
+ * Interim header styles on the design tokens. The header is redesigned in
+ * phase 5; until then this keeps it usable: 44px targets and a positioned
+ * language menu.
+ */
+:host {
+  display: block;
+  padding-inline: var(--gutter);
+}
+
+.nav__btns {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav__btns button,
+.nav__close {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-  color: var(--title-color);
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 500;
 }
 
-.lang-btn:hover {
-  background-color: rgba(0, 0, 0, 0.06);
-}
-
-body.dark-theme .lang-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.lang-btn i {
-  font-size: 1.25rem;
-  transition: transform 0.3s ease;
-  color: var(--title-color);
-}
-
-.lang-btn:hover i {
-  transform: rotate(15deg) scale(1.05);
-  color: var(--first-color);
-}
-
-.nav__lang-menu.animate {
-  animation: dropdown 0.25s ease forwards;
-  transform-origin: top right;
+.nav__lang {
+  position: relative;
 }
 
 .nav__lang-menu {
   position: absolute;
-  right: 0;
-  margin-top: 0.5rem;
-  background: var(--container-color, #fff);
-  color: var(--title-color);
-  border-radius: 0.25rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  inset-inline-end: 0;
+  z-index: 1;
+  min-inline-size: 140px;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) 0;
   list-style: none;
-  padding: 0.25rem 0;
-  z-index: 1000;
-  min-width: 140px;
-}
-
-@media screen and (max-width: 767px) {
-  .nav__lang-menu {
-    top: auto;
-    bottom: calc(100% + 0.5rem);
-    margin-top: 0;
-  }
-}
-
-@keyframes dropdown {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
 }
 
 .nav__lang-menu button {
-  font-size: 0.9rem;
-  font-family: var(--body-font);
-  color: inherit;
-}
-
-.nav__lang-menu button:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-body.dark-theme .nav__lang-menu button:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-body.dark-theme .lang-btn {
-  color: var(--title-color);
-}
-
-body.dark-theme .lang-btn i {
-  color: var(--first-color);
-}
-
-body.dark-theme .nav__lang-menu {
-  color: var(--title-color);
-}
-
-.lang-btn:focus-visible i,
-.lang-btn:active i {
-  color: var(--first-color);
-}
-
-.lang-options:hover {
-  background-color: rgba(0, 0, 0, 0.08);
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 0;
 }

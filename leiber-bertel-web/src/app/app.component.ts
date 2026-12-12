@@ -1,13 +1,15 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
   HostListener,
-  OnInit,
+  inject,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { I18nService } from './core/services/i18n.service';
+import { ThemeService } from './core/services/theme.service';
+import { AppShellComponent } from './layout/app-shell.component';
+import { IconComponent } from './shared/icons/icon.component';
 import { AboutComponent, AboutData } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
 import {
@@ -42,12 +44,12 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule,
+    AppShellComponent,
     RouterOutlet,
     NavComponent,
     HeroComponent,
     AboutComponent,
-    TranslateModule,
+    TranslatePipe,
     SkillsComponent,
     QualificationComponent,
     ServicesComponent,
@@ -55,13 +57,14 @@ import {
     PortfolioComponent,
     ContactComponent,
     FooterComponent,
+    IconComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent implements OnInit {
-  dark = localStorage.getItem('selected-theme') === 'dark';
+export class AppComponent {
+  readonly theme = inject(ThemeService);
   activeSection = 'home';
   showHeaderShadow = false;
   showScrollUp = false;
@@ -75,31 +78,31 @@ export class AppComponent implements OnInit {
   ];
 
   navLinks: NavLink[] = [
-    { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'uil uil-estate' },
-    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'uil uil-user' },
+    { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
+    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'user' },
     {
       id: 'skills',
       href: '#skills',
       label: 'NAV.SKILLS',
-      icon: 'uil uil-file-alt',
+      icon: 'file-text',
     },
     {
       id: 'services',
       href: '#services',
       label: 'NAV.SERVICES',
-      icon: 'uil uil-suitcase',
+      icon: 'briefcase',
     },
     {
       id: 'portfolio',
       href: '#portfolio',
       label: 'NAV.PORTFOLIO',
-      icon: 'uil uil-scenery',
+      icon: 'image',
     },
     {
       id: 'contact',
       href: '#contact',
       label: 'NAV.CONTACT',
-      icon: 'uil uil-message',
+      icon: 'send',
     },
   ];
 
@@ -116,17 +119,17 @@ export class AppComponent implements OnInit {
     imageAlt: 'HERO.IMAGE_ALT',
     social: [
       {
-        icon: 'uil uil-linkedin-alt',
+        icon: 'linkedin',
         href: 'https://www.linkedin.com/in/leiber-bertel/',
         label: 'LinkedIn',
       },
       {
-        icon: 'uil uil-university',
+        icon: 'graduation-cap',
         href: 'https://platzi.com/p/leiberbertel/',
         label: 'Platzi',
       },
       {
-        icon: 'uil uil-github-alt',
+        icon: 'github',
         href: 'https://github.com/leiberbertel',
         label: 'GitHub',
       },
@@ -150,7 +153,7 @@ export class AppComponent implements OnInit {
       id: 'backend',
       title: 'SKILLS.CATEGORIES.BACKEND.TITLE',
       subtitle: 'SKILLS.CATEGORIES.BACKEND.SUBTITLE',
-      icon: 'uil uil-server-network',
+      icon: 'server',
       skills: [
         { name: 'Python', level: '80%', barClass: 'skills__python' },
         { name: 'Django', level: '70%', barClass: 'skills__django' },
@@ -166,7 +169,7 @@ export class AppComponent implements OnInit {
       id: 'frontend',
       title: 'SKILLS.CATEGORIES.FRONTEND.TITLE',
       subtitle: 'SKILLS.CATEGORIES.FRONTEND.SUBTITLE',
-      icon: 'uil uil-brackets-curly',
+      icon: 'braces',
       skills: [
         { name: 'HTML', level: '90%', barClass: 'skills__html' },
         { name: 'CSS', level: '75%', barClass: 'skills__css' },
@@ -180,7 +183,7 @@ export class AppComponent implements OnInit {
       id: 'mobile',
       title: 'SKILLS.CATEGORIES.MOBILE.TITLE',
       subtitle: 'SKILLS.CATEGORIES.MOBILE.SUBTITLE',
-      icon: 'uil uil-mobile-android',
+      icon: 'smartphone',
       skills: [
         { name: 'Flutter', level: '80%', barClass: 'skills__flutter' },
         { name: 'Kotlin', level: '70%', barClass: 'skills__kotlin' },
@@ -276,7 +279,7 @@ export class AppComponent implements OnInit {
 
   services: ServiceCard[] = [
     {
-      icon: 'uil uil-arrow',
+      icon: 'code',
       title: 'SERVICES.FRONTEND.TITLE',
       bullets: [
         'SERVICES.FRONTEND.BULLETS.0',
@@ -286,7 +289,7 @@ export class AppComponent implements OnInit {
       ],
     },
     {
-      icon: 'uil uil-server-network-alt',
+      icon: 'server',
       title: 'SERVICES.BACKEND.TITLE',
       bullets: [
         'SERVICES.BACKEND.BULLETS.0',
@@ -296,7 +299,7 @@ export class AppComponent implements OnInit {
       ],
     },
     {
-      icon: 'uil uil-mobile-android',
+      icon: 'smartphone',
       title: 'SERVICES.MOBILE.TITLE',
       bullets: [
         'SERVICES.MOBILE.BULLETS.0',
@@ -358,30 +361,20 @@ export class AppComponent implements OnInit {
   ];
 
   footerSocials: FooterSocial[] = [
-    { href: 'https://twitter.com/BertelLeiber', icon: 'uil uil-twitter-alt' },
+    {
+      href: 'https://twitter.com/BertelLeiber',
+      icon: 'twitter',
+      label: 'Twitter',
+    },
     {
       href: 'https://www.linkedin.com/in/leiber-bertel/',
-      icon: 'uil uil-linkedin-alt',
+      icon: 'linkedin',
+      label: 'LinkedIn',
     },
   ];
 
   constructor(private i18n: I18nService) {
     this.language = this.i18n.currentLang || 'es';
-  }
-
-  ngOnInit() {
-    this.applyTheme();
-  }
-
-  private applyTheme() {
-    document.body.classList.toggle('dark-theme', this.dark);
-  }
-
-  toggleTheme() {
-    this.dark = !this.dark;
-    this.applyTheme();
-    localStorage.setItem('selected-theme', this.dark ? 'dark' : 'light');
-    localStorage.setItem('selected-icon', this.dark ? 'uil-moon' : 'uil-sun');
   }
 
   @HostListener('window:scroll')

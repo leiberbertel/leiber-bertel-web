@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../shared/icons/icon.component';
 
 export interface PortfolioProject {
   title: string;
@@ -14,95 +14,109 @@ export interface PortfolioProject {
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe, IconComponent],
   template: `
     <section class="portfolio section" id="portfolio">
       <h2 class="section__title">{{ 'PORTFOLIO.TITLE' | translate }}</h2>
       <span
         class="section__subtitle"
         [innerHTML]="'PORTFOLIO.SUBTITLE' | translate"
-      >
-      </span>
-      <div
-        class="portfolio__slider container"
-        *ngIf="projects.length; else emptyState"
-      >
-        <div
-          class="portfolio__viewport"
-          (touchstart)="onTouchStart($event)"
-          (touchmove)="onTouchMove($event)"
-          (touchend)="onTouchEnd($event)"
         >
-          <div class="portfolio__track" [style.transform]="trackTransform">
-            <article
-              class="portfolio__slide"
-              *ngFor="let project of projects; let index = index"
-            >
-              <div class="portfolio__content grid">
-                <img
-                  [src]="project.image"
-                  [alt]="project.alt | translate"
-                  class="portfolio__img"
-                />
-
-                <div class="portfolio__data">
-                  <h3 class="portfolio__title">{{ project.title }}</h3>
-                  <p class="portfolio__description">
-                    {{ project.description | translate }}
-                  </p>
-                  <a
-                    [href]="project.link"
-                    target="_blank"
-                    class="button button--flex button--small portfolio__button"
-                  >
-                    {{ project.cta | translate }}
-                    <i class="uil uil-arrow-right button__icon"></i>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="portfolio__controls" *ngIf="projects.length > 1">
-          <button
-            type="button"
-            class="portfolio__nav portfolio__nav--prev"
-            (click)="prev()"
-            [attr.aria-label]="'PORTFOLIO.NAV.PREV' | translate"
+      </span>
+      @if (projects.length) {
+        <div
+          class="portfolio__slider container"
           >
-            <i class="uil uil-angle-left-b"></i>
-          </button>
-
-          <div class="portfolio__pagination">
-            <button
-              type="button"
-              *ngFor="let _ of projects; let i = index"
-              class="portfolio__bullet"
-              [class.portfolio__bullet--active]="i === currentIndex"
-              (click)="goTo(i)"
+          <div
+            class="portfolio__viewport"
+            (touchstart)="onTouchStart($event)"
+            (touchmove)="onTouchMove($event)"
+            (touchend)="onTouchEnd($event)"
+            >
+            <div class="portfolio__track" [style.transform]="trackTransform">
+              @for (project of projects; track project; let index = $index) {
+                <article
+                  class="portfolio__slide"
+                  >
+                  <div class="portfolio__content grid">
+                    <img
+                      [src]="project.image"
+                      [alt]="project.alt | translate"
+                      class="portfolio__img"
+                      />
+                      <div class="portfolio__data">
+                        <h3 class="portfolio__title">{{ project.title }}</h3>
+                        <p class="portfolio__description">
+                          {{ project.description | translate }}
+                        </p>
+                        <a
+                          [href]="project.link"
+                          target="_blank"
+                          class="button button--flex button--small portfolio__button"
+                          >
+                          {{ project.cta | translate }}
+                          <app-icon class="button__icon" name="arrow-right" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                }
+              </div>
+            </div>
+            @if (projects.length > 1) {
+              <div class="portfolio__controls">
+                <button
+                  type="button"
+                  class="portfolio__nav portfolio__nav--prev"
+                  (click)="prev()"
+                  [attr.aria-label]="'PORTFOLIO.NAV.PREV' | translate"
+                  >
+                  <app-icon name="chevron-left" />
+                </button>
+                <div class="portfolio__pagination">
+                  @for (_ of projects; track _; let i = $index) {
+                    <button
+                      type="button"
+                      class="portfolio__bullet"
+                      [class.portfolio__bullet--active]="i === currentIndex"
+                      (click)="goTo(i)"
               [attr.aria-label]="
                 'PORTFOLIO.NAV.GOTO' | translate : { index: i + 1 }
               "
-            ></button>
+                    ></button>
+                  }
+                </div>
+                <button
+                  type="button"
+                  class="portfolio__nav portfolio__nav--next"
+                  (click)="next()"
+                  [attr.aria-label]="'PORTFOLIO.NAV.NEXT' | translate"
+                  >
+                  <app-icon name="chevron-right" />
+                </button>
+              </div>
+            }
           </div>
-
-          <button
-            type="button"
-            class="portfolio__nav portfolio__nav--next"
-            (click)="next()"
-            [attr.aria-label]="'PORTFOLIO.NAV.NEXT' | translate"
-          >
-            <i class="uil uil-angle-right-b"></i>
-          </button>
-        </div>
-      </div>
-      <ng-template #emptyState>
-        <div class="container portfolio__empty">
-          <p>{{ 'PORTFOLIO.EMPTY' | translate }}</p>
-        </div>
-      </ng-template>
-    </section>
+        } @else {
+          <div class="container portfolio__empty">
+            <p>{{ 'PORTFOLIO.EMPTY' | translate }}</p>
+          </div>
+        }
+      </section>
+    `,
+  styles: `
+    /* Behavior only (slider mechanics); visual design comes in phase 5. */
+    .portfolio__viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .portfolio__track {
+      display: flex;
+    }
+    .portfolio__slide {
+      flex: 0 0 100%;
+      min-inline-size: 0;
+    }
   `,
 })
 export class PortfolioComponent {
