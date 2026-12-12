@@ -11,13 +11,13 @@
     "MENU": "Menu"
   },
   "HERO": {
-    "TITLE": "Desenvolvedor Full-Stack e Móvel",
-    "VIEW_WORK": "Ver trabalho",
+    "TITLE": "Desenvolvedor Full Stack e Mobile",
+    "VIEW_WORK": "Ver trabalhos",
     "ACTIONS": "Ações",
     "STACK": "Stack principal",
     "PROFILES": "Perfis",
     "FACTS": {
-      "NOW": "Hoje",
+      "NOW": "Atualmente",
       "BASE": "Base",
       "AVAILABILITY": "Disponibilidade",
       "SINCE": "desde"
@@ -25,11 +25,11 @@
   },
   "TESTIMONIALS": {
     "TITLE": "Depoimentos",
-    "SUBTITLE": "O que dizem sobre meu trabalho",
+    "SUBTITLE": "O que dizem sobre o meu trabalho",
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "Seu foco em backend nos permitiu escalar sem atritos e com entregas rápidas."
+        "TEXT": "O foco dele em backend nos permitiu escalar sem atritos e com entregas rápidas."
       },
       "1": {
         "ROLE": "Tech Lead",
@@ -37,7 +37,7 @@
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "Seu apoio em visualizações e dashboards nos ajudou a comunicar descobertas importantes."
+        "TEXT": "O apoio dele em visualizações e dashboards nos ajudou a comunicar descobertas importantes."
       }
     }
   },
@@ -69,6 +69,22 @@
   "FOOTER": {
     "PROFILES": "Perfis"
   },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Baixar CV (em espanhol)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Repositório",
+    "DEMO": "Demo"
+  },
+  "WORK": {
+    "TITLE": "Trabalhos selecionados",
+    "READ_CASE": "Ler o estudo de caso",
+    "OWN_PROJECT": "Projeto pessoal"
+  },
   "EXPERIENCE": {
     "TITLE": "Experiência",
     "PRESENT": "atual"
@@ -85,7 +101,7 @@
       "02": "fev.",
       "03": "mar.",
       "04": "abr.",
-      "05": "mai.",
+      "05": "maio",
       "06": "jun.",
       "07": "jul.",
       "08": "ago.",
@@ -94,11 +110,6 @@
       "11": "nov.",
       "12": "dez."
     }
-  },
-  "WORK": {
-    "TITLE": "Trabalhos selecionados",
-    "READ_CASE": "Ler o caso",
-    "OWN_PROJECT": "Projeto próprio"
   },
   "CASE": {
     "BACK": "Voltar aos trabalhos selecionados",
@@ -110,16 +121,16 @@
     "LINKS": "Links",
     "SOURCE": {
       "CV": "Fonte: CV",
-      "OWNER": "Fonte: dado próprio"
+      "OWNER": "Fonte: informação própria"
     },
     "SCREENSHOTS": "Capturas de tela",
-    "MORE": "Mais casos",
+    "MORE": "Mais estudos de caso",
     "PREVIOUS": "Caso anterior",
     "NEXT": "Próximo caso"
   },
   "CONTACT_SENT": {
     "TITLE": "Mensagem enviada",
-    "TEXT": "Obrigado pelo contato. Responderei em breve.",
+    "TEXT": "Obrigado pelo contato. Respondo em breve.",
     "BACK": "Voltar ao início"
   },
   "NOT_FOUND": {

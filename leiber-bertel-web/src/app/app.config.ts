@@ -26,7 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     provideTranslateService({
       loader: provideTranslateLoader(AppTranslateLoader),
-      // Keys that EN, PT and FR do not have yet (phase 6) show the Spanish string.
+      // Safety net: a key missing from EN, PT or FR shows the Spanish string (i18n-files.spec.ts catches it first).
       fallbackLang: DEFAULT_LANG,
     }),
   ],

@@ -11,8 +11,8 @@
     "MENU": "Menu"
   },
   "HERO": {
-    "TITLE": "Full-Stack and Mobile Developer",
-    "VIEW_WORK": "View work",
+    "TITLE": "Full Stack and Mobile Developer",
+    "VIEW_WORK": "View my work",
     "ACTIONS": "Actions",
     "STACK": "Core stack",
     "PROFILES": "Profiles",
@@ -29,21 +29,21 @@
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "His backend focus let us scale without friction and deliver quickly."
+        "TEXT": "His backend focus let us scale smoothly and ship fast."
       },
       "1": {
         "ROLE": "Tech Lead",
-        "TEXT": "Great balance between code quality and speed; he always suggests useful improvements."
+        "TEXT": "A great balance between code quality and speed; he always suggests useful improvements."
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "His support on visualizations and dashboards helped us communicate key findings."
+        "TEXT": "His help with visualizations and dashboards let us communicate key findings."
       }
     }
   },
   "CONTACT": {
-    "TITLE": "Let's talk",
-    "INTRO": "Have a role, a project or a question? Message me on LinkedIn or leave me a note here.",
+    "TITLE": "Let’s talk",
+    "INTRO": "Have a role, a project or a question? Message me on LinkedIn or leave me a message here.",
     "LINKEDIN": "Message me on LinkedIn",
     "FORM": {
       "TITLE": "Send me a message",
@@ -54,7 +54,7 @@
       "MESSAGE": "Message",
       "SUBMIT": "Send message",
       "SUBMITTING": "Sending…",
-      "TRAP": "Do not fill in this field"
+      "TRAP": "Leave this field empty"
     },
     "ERRORS": {
       "NAME_REQUIRED": "Enter your name.",
@@ -62,12 +62,28 @@
       "EMAIL_INVALID": "Check your email: it looks incomplete.",
       "REASON_REQUIRED": "Tell me the subject in a few words.",
       "MESSAGE_REQUIRED": "Write your message.",
-      "TOO_LONG": "Use at most {{max}} characters."
+      "TOO_LONG": "Use {{max}} characters at most."
     },
     "SEND_ERROR": "The message could not be sent. What you wrote is still here: try again or message me on LinkedIn."
   },
   "FOOTER": {
     "PROFILES": "Profiles"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Download CV (Spanish)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Repository",
+    "DEMO": "Demo"
+  },
+  "WORK": {
+    "TITLE": "Selected work",
+    "READ_CASE": "Read the case study",
+    "OWN_PROJECT": "Personal project"
   },
   "EXPERIENCE": {
     "TITLE": "Experience",
@@ -95,11 +111,6 @@
       "12": "Dec"
     }
   },
-  "WORK": {
-    "TITLE": "Selected work",
-    "READ_CASE": "Read the case study",
-    "OWN_PROJECT": "Own project"
-  },
   "CASE": {
     "BACK": "Back to selected work",
     "PROBLEM": "Problem",
@@ -110,16 +121,16 @@
     "LINKS": "Links",
     "SOURCE": {
       "CV": "Source: CV",
-      "OWNER": "Source: own data"
+      "OWNER": "Source: self-reported"
     },
     "SCREENSHOTS": "Screenshots",
     "MORE": "More case studies",
-    "PREVIOUS": "Previous case",
-    "NEXT": "Next case"
+    "PREVIOUS": "Previous case study",
+    "NEXT": "Next case study"
   },
   "CONTACT_SENT": {
     "TITLE": "Message sent",
-    "TEXT": "Thanks for reaching out. I will reply soon.",
+    "TEXT": "Thanks for getting in touch. I’ll get back to you soon.",
     "BACK": "Back to home"
   },
   "NOT_FOUND": {

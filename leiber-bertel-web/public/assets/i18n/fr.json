@@ -7,17 +7,17 @@
     "EXPERIENCE": "Expérience",
     "STACK": "Stack",
     "LABEL": "Principale",
-    "WORK": "Réalisations",
+    "WORK": "Projets",
     "MENU": "Menu"
   },
   "HERO": {
-    "TITLE": "Développeur Full-Stack et Mobile",
-    "VIEW_WORK": "Voir le travail",
+    "TITLE": "Développeur Full Stack et Mobile",
+    "VIEW_WORK": "Voir mes projets",
     "ACTIONS": "Actions",
-    "STACK": "Stack principal",
+    "STACK": "Stack principale",
     "PROFILES": "Profils",
     "FACTS": {
-      "NOW": "Aujourd’hui",
+      "NOW": "Actuellement",
       "BASE": "Basé à",
       "AVAILABILITY": "Disponibilité",
       "SINCE": "depuis"
@@ -29,22 +29,22 @@
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "Son approche backend nous a permis de monter en charge sans friction et avec des livraisons rapides."
+        "TEXT": "Son approche backend nous a permis de monter en charge sans friction et de livrer rapidement."
       },
       "1": {
         "ROLE": "Tech Lead",
-        "TEXT": "Excellent équilibre entre qualité du code et rapidité ; il propose toujours des améliorations utiles."
+        "TEXT": "Un excellent équilibre entre qualité du code et rapidité ; il propose toujours des améliorations utiles."
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "Son soutien sur les visualisations et les dashboards nous a aidés à communiquer des insights clés."
+        "TEXT": "Son aide sur les visualisations et les tableaux de bord nous a permis de communiquer des résultats clés."
       }
     }
   },
   "CONTACT": {
     "TITLE": "Parlons-en",
-    "INTRO": "Un poste, un projet ou une question ? Écrivez-moi sur LinkedIn ou laissez-moi un message ici.",
-    "LINKEDIN": "M'écrire sur LinkedIn",
+    "INTRO": "Un poste, un projet ou une question ? Écrivez-moi sur LinkedIn ou laissez-moi un message ici.",
+    "LINKEDIN": "Écrivez-moi sur LinkedIn",
     "FORM": {
       "TITLE": "Envoyez-moi un message",
       "REQUIRED_NOTE": "Les champs marqués * sont obligatoires.",
@@ -53,21 +53,37 @@
       "REASON": "Objet",
       "MESSAGE": "Message",
       "SUBMIT": "Envoyer le message",
-      "SUBMITTING": "Envoi…",
+      "SUBMITTING": "Envoi en cours…",
       "TRAP": "Ne remplissez pas ce champ"
     },
     "ERRORS": {
       "NAME_REQUIRED": "Indiquez votre nom.",
-      "EMAIL_REQUIRED": "Indiquez votre e-mail pour que je puisse répondre.",
-      "EMAIL_INVALID": "Vérifiez votre e-mail : il semble incomplet.",
-      "REASON_REQUIRED": "Indiquez l'objet en quelques mots.",
+      "EMAIL_REQUIRED": "Indiquez votre e-mail pour que je puisse vous répondre.",
+      "EMAIL_INVALID": "Vérifiez votre e-mail : il semble incomplet.",
+      "REASON_REQUIRED": "Indiquez l’objet en quelques mots.",
       "MESSAGE_REQUIRED": "Écrivez votre message.",
-      "TOO_LONG": "Utilisez au maximum {{max}} caractères."
+      "TOO_LONG": "{{max}} caractères maximum."
     },
-    "SEND_ERROR": "Le message n'a pas pu être envoyé. Ce que vous avez écrit est toujours là : réessayez ou écrivez-moi sur LinkedIn."
+    "SEND_ERROR": "Le message n’a pas pu être envoyé. Ce que vous avez écrit est toujours là : réessayez ou écrivez-moi sur LinkedIn."
   },
   "FOOTER": {
     "PROFILES": "Profils"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Télécharger le CV (en espagnol)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Dépôt",
+    "DEMO": "Démo"
+  },
+  "WORK": {
+    "TITLE": "Projets sélectionnés",
+    "READ_CASE": "Lire l’étude de cas",
+    "OWN_PROJECT": "Projet personnel"
   },
   "EXPERIENCE": {
     "TITLE": "Expérience",
@@ -95,13 +111,8 @@
       "12": "déc."
     }
   },
-  "WORK": {
-    "TITLE": "Travaux sélectionnés",
-    "READ_CASE": "Lire l'étude de cas",
-    "OWN_PROJECT": "Projet personnel"
-  },
   "CASE": {
-    "BACK": "Retour aux travaux sélectionnés",
+    "BACK": "Retour aux projets sélectionnés",
     "PROBLEM": "Problème",
     "ROLE": "Mon rôle",
     "DECISIONS": "Décisions techniques",
@@ -109,22 +120,22 @@
     "RESULT": "Résultat",
     "LINKS": "Liens",
     "SOURCE": {
-      "CV": "Source : CV",
-      "OWNER": "Source : donnée personnelle"
+      "CV": "Source : CV",
+      "OWNER": "Source : donnée déclarée par l’auteur"
     },
-    "SCREENSHOTS": "Captures d'écran",
+    "SCREENSHOTS": "Captures d’écran",
     "MORE": "Autres études de cas",
-    "PREVIOUS": "Cas précédent",
-    "NEXT": "Cas suivant"
+    "PREVIOUS": "Étude de cas précédente",
+    "NEXT": "Étude de cas suivante"
   },
   "CONTACT_SENT": {
     "TITLE": "Message envoyé",
-    "TEXT": "Merci de votre message. Je vous répondrai bientôt.",
-    "BACK": "Retour à l'accueil"
+    "TEXT": "Merci pour votre message. Je vous répondrai rapidement.",
+    "BACK": "Retour à l’accueil"
   },
   "NOT_FOUND": {
     "TITLE": "Page introuvable",
-    "TEXT": "La page que vous cherchez n'existe pas ou a changé d'adresse.",
-    "BACK": "Aller à l'accueil"
+    "TEXT": "La page que vous cherchez n’existe pas ou a changé d’adresse.",
+    "BACK": "Aller à l’accueil"
   }
 }
