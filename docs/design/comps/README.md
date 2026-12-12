@@ -13,6 +13,10 @@ The design system for the build phases is [`../DESIGN.md`](../DESIGN.md), derive
 Open any file directly in a browser. Theme follows `prefers-color-scheme` (C2 is dark-first: dark unless the visitor prefers light); the header button toggles it, and `?theme=light` or `?theme=dark` forces one.
 Each file starts with an HTML comment holding the rationale and font choice, then its tokens as CSS custom properties.
 
+## Compact pass: [`compact.html`](compact.html)
+
+The live site read as too big: every heading used the wide display face at a large size, tiles had generous padding, the case metrics were display-sized and content ran 1440 px wide. `compact.html` keeps the same layout, content and components and only changes scale and density: the wide face stays for the name, case titles and proof numbers; section titles, tile headings and case subheadings go to normal width at text-like sizes; content is capped at 1120 px; tiles, gaps, radii, section spacing and controls are tighter. It is a static snapshot of the prerendered Spanish build (home plus the CGI case, `?page=case`), so the strings are the real content. The scale is in [`../DESIGN.md`](../DESIGN.md) §3 to §5.
+
 ## Round 2: the C family
 
 The owner liked C's direction (product sheet, profile panel with the facts a tech lead checks, the metric as first proof, a pattern that scales to a 4 to 6 case grid) and asked for bolder takes on it. C2, C3 and C4 each push one axis further:
