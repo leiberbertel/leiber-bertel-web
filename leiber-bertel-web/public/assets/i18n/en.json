@@ -99,14 +99,21 @@
     "OWN_PROJECT": "Own project"
   },
   "CASE": {
-    "BACK": "Back to home",
-    "CONTEXT": "Context",
+    "BACK": "Back to selected work",
     "PROBLEM": "Problem",
     "ROLE": "My role",
     "DECISIONS": "Technical decisions",
     "STACK": "Stack",
     "RESULT": "Result",
-    "LINKS": "Links"
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Source: CV",
+      "OWNER": "Source: own data"
+    },
+    "SCREENSHOTS": "Screenshots",
+    "MORE": "More case studies",
+    "PREVIOUS": "Previous case",
+    "NEXT": "Next case"
   },
   "CONTACT_SENT": {
     "TITLE": "Message sent",

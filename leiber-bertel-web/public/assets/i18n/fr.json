@@ -99,14 +99,21 @@
     "OWN_PROJECT": "Projet personnel"
   },
   "CASE": {
-    "BACK": "Retour à l'accueil",
-    "CONTEXT": "Contexte",
+    "BACK": "Retour aux travaux sélectionnés",
     "PROBLEM": "Problème",
     "ROLE": "Mon rôle",
     "DECISIONS": "Décisions techniques",
     "STACK": "Stack",
     "RESULT": "Résultat",
-    "LINKS": "Liens"
+    "LINKS": "Liens",
+    "SOURCE": {
+      "CV": "Source : CV",
+      "OWNER": "Source : donnée personnelle"
+    },
+    "SCREENSHOTS": "Captures d'écran",
+    "MORE": "Autres études de cas",
+    "PREVIOUS": "Cas précédent",
+    "NEXT": "Cas suivant"
   },
   "CONTACT_SENT": {
     "TITLE": "Message envoyé",

@@ -99,14 +99,21 @@
     "OWN_PROJECT": "Projeto próprio"
   },
   "CASE": {
-    "BACK": "Voltar ao início",
-    "CONTEXT": "Contexto",
+    "BACK": "Voltar aos trabalhos selecionados",
     "PROBLEM": "Problema",
     "ROLE": "Meu papel",
     "DECISIONS": "Decisões técnicas",
     "STACK": "Stack",
     "RESULT": "Resultado",
-    "LINKS": "Links"
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Fonte: CV",
+      "OWNER": "Fonte: dado próprio"
+    },
+    "SCREENSHOTS": "Capturas de tela",
+    "MORE": "Mais casos",
+    "PREVIOUS": "Caso anterior",
+    "NEXT": "Próximo caso"
   },
   "CONTACT_SENT": {
     "TITLE": "Mensagem enviada",

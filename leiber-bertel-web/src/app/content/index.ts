@@ -36,3 +36,14 @@ export function isShowcase(lang: Lang, slug: string): boolean {
 export function casePath(lang: Lang, slug: string): string {
   return `/${lang}/work/${slug}`;
 }
+
+/** Previous and next case in content order, for the case page navigation (no wrap-around). */
+export function adjacentCases(
+  lang: Lang,
+  slug: string,
+): { readonly previous?: CaseStudy; readonly next?: CaseStudy } {
+  const cases = getContent(lang).cases;
+  const i = cases.findIndex((c) => c.slug === slug);
+  if (i < 0) return {};
+  return { previous: cases[i - 1], next: cases[i + 1] };
+}

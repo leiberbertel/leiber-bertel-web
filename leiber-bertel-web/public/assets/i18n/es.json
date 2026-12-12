@@ -110,14 +110,21 @@
     }
   },
   "CASE": {
-    "BACK": "Volver al inicio",
-    "CONTEXT": "Contexto",
+    "BACK": "Volver a Trabajo seleccionado",
     "PROBLEM": "Problema",
     "ROLE": "Mi rol",
     "DECISIONS": "Decisiones técnicas",
     "STACK": "Stack",
     "RESULT": "Resultado",
-    "LINKS": "Enlaces"
+    "LINKS": "Enlaces",
+    "SOURCE": {
+      "CV": "Fuente: CV",
+      "OWNER": "Fuente: dato propio"
+    },
+    "SCREENSHOTS": "Capturas",
+    "MORE": "Más casos",
+    "PREVIOUS": "Caso anterior",
+    "NEXT": "Caso siguiente"
   },
   "CONTACT_SENT": {
     "TITLE": "Mensaje enviado",
