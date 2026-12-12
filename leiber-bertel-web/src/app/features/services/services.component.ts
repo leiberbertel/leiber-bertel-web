@@ -24,10 +24,10 @@ export interface ServiceCard {
               <app-icon class="services__icon" [name]="service.icon" />
               <h3 class="services__title" [innerHTML]="service.title | translate"></h3>
             </div>
-            <span class="button button--flex button--small button--link services__button" (click)="openModal(i)">
+            <button type="button" class="button button--flex button--small button--link services__button" (click)="openModal(i)">
               {{ 'SERVICES.VIEW_MORE' | translate }}
               <app-icon class="button__icon" name="arrow-right" />
-            </span>
+            </button>
             <div class="services__modal" [class.active-modal]="activeModal === i">
               <div class="services__modal-content">
                 <h4 class="services__modal-title" [innerHTML]="service.title | translate"></h4>
@@ -56,6 +56,12 @@ export interface ServiceCard {
       </div>
     </section>
     `,
+  styles: `
+    /* Behavior only (modal visibility); visual design comes in phase 5. */
+    .services__modal:not(.active-modal) {
+      display: none;
+    }
+  `,
 })
 export class ServicesComponent {
   @Input({ required: true }) services: ServiceCard[] = [];

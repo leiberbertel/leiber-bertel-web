@@ -35,7 +35,15 @@ export interface SkillCategory {
               [class.skills__open]="openIds.has(category.id)"
               [class.skills__close]="!openIds.has(category.id)"
               >
-              <div class="skills__header" (click)="toggle(category.id)">
+              <div
+                class="skills__header"
+                role="button"
+                tabindex="0"
+                [attr.aria-expanded]="openIds.has(category.id)"
+                (click)="toggle(category.id)"
+                (keydown.enter)="toggle(category.id)"
+                (keydown.space)="$event.preventDefault(); toggle(category.id)"
+                >
                 <app-icon class="skills__icon" [name]="category.icon" />
                 <div>
                   <h1 class="skills__title">{{ category.title | translate }}</h1>
@@ -62,6 +70,12 @@ export interface SkillCategory {
       </div>
     </section>
     `,
+  styles: `
+    /* Behavior only (accordion); visual design comes in phase 5. */
+    .skills__close .skills__list {
+      display: none;
+    }
+  `,
 })
 export class SkillsComponent implements OnInit {
   @Input() categories: SkillCategory[] = [];

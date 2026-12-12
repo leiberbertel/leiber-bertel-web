@@ -104,6 +104,20 @@ export interface PortfolioProject {
         }
       </section>
     `,
+  styles: `
+    /* Behavior only (slider mechanics); visual design comes in phase 5. */
+    .portfolio__viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .portfolio__track {
+      display: flex;
+    }
+    .portfolio__slide {
+      flex: 0 0 100%;
+      min-inline-size: 0;
+    }
+  `,
 })
 export class PortfolioComponent {
   @Input() projects: PortfolioProject[] = [];

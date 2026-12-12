@@ -56,6 +56,12 @@ export interface FooterSocial {
       </div>
     </footer>
     `,
+  styles: `
+    :host {
+      display: block;
+      padding-inline: var(--gutter);
+    }
+  `,
 })
 export class FooterComponent {
   @Input() title = '';

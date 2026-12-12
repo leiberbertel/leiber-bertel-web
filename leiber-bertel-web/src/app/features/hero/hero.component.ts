@@ -100,6 +100,16 @@ export interface HeroData {
             </div>
           </section>
     `,
+  styles: `
+    /* Sizing only, so the photo renders; visual design comes in phase 5. */
+    .home__blob {
+      inline-size: min(100%, 200px);
+      fill: var(--ink);
+    }
+    .home__blob-img {
+      width: 170px;
+    }
+  `,
 })
 export class HeroComponent {
   @Input({ required: true }) data!: HeroData;

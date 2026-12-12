@@ -29,8 +29,7 @@
             "styles": [
               "src/styles/fonts.css",
               "src/styles/tokens.css",
-              "src/styles/base.css",
-              "src/styles.css"
+              "src/styles/base.css"
             ],
             "scripts": []
           },
@@ -48,7 +47,15 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "development": {
               "optimization": false,
@@ -90,8 +97,7 @@
             "styles": [
               "src/styles/fonts.css",
               "src/styles/tokens.css",
-              "src/styles/base.css",
-              "src/styles.css"
+              "src/styles/base.css"
             ],
             "scripts": []
           }

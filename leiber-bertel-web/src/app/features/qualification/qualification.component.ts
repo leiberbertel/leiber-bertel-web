@@ -44,17 +44,17 @@ function sortQualifications(items: QualificationItem[]): PositionedQualification
 
       <div class="qualification__container container">
         <div class="qualification__tabs">
-          <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'education'"
-            (click)="setTab('education')">
+          <button type="button" class="qualification__button button--flex" [class.qualification__active]="activeTab === 'education'"
+            [attr.aria-pressed]="activeTab === 'education'" (click)="setTab('education')">
             <app-icon class="qualification__icom" name="graduation-cap" />
             {{ 'QUALIFICATION.TABS.EDUCATION' | translate }}
-          </div>
+          </button>
 
-          <div class="qualification__button button--flex" [class.qualification__active]="activeTab === 'work'"
-            (click)="setTab('work')">
+          <button type="button" class="qualification__button button--flex" [class.qualification__active]="activeTab === 'work'"
+            [attr.aria-pressed]="activeTab === 'work'" (click)="setTab('work')">
             <app-icon class="qualification__icom" name="briefcase" />
             {{ 'QUALIFICATION.TABS.WORK' | translate }}
-          </div>
+          </button>
         </div>
 
         <div class="qualification__sections">
