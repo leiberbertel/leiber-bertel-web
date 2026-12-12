@@ -39,10 +39,12 @@ export interface Profile {
   readonly currentCompany: { readonly name: string; readonly since: YearMonth };
   readonly location: string;
   readonly availability: string;
-  /** Only when the site already shows it publicly; otherwise omitted. */
-  readonly email?: string;
   readonly links: readonly ProfileLink[];
+  /** How to reach the owner. There is deliberately no email channel (owner decision). */
+  readonly contactChannels: readonly ContactChannel[];
 }
+
+export type ContactChannel = 'linkedin' | 'form';
 
 export type CaseLinkKind = 'app-store' | 'play-store' | 'repo' | 'demo';
 

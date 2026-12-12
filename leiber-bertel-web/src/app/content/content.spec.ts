@@ -37,5 +37,10 @@ for (const [lang, content] of Object.entries(CONTENTS)) {
         expect(c.confidentialityNote).withContext(`${c.slug} note`).toBeTruthy();
       }
     });
+
+    it('contains no email address', () => {
+      expect(JSON.stringify(content)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+      expect(content.profile.contactChannels).toEqual(['linkedin', 'form']);
+    });
   });
 }
