@@ -228,5 +228,25 @@
   },
   "FOOTER": {
     "COPY": "Made with⚡"
+  },
+  "CASE": {
+    "BACK": "Back to home",
+    "CONTEXT": "Context",
+    "PROBLEM": "Problem",
+    "ROLE": "My role",
+    "DECISIONS": "Technical decisions",
+    "STACK": "Stack",
+    "RESULT": "Result",
+    "LINKS": "Links"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Message sent",
+    "TEXT": "Thanks for reaching out. I will reply soon.",
+    "BACK": "Back to home"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page not found",
+    "TEXT": "The page you are looking for does not exist or has moved.",
+    "BACK": "Go to home"
   }
 }

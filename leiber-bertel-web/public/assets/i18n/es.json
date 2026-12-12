@@ -242,5 +242,25 @@
   },
   "WORK": {
     "OWN_PROJECT": "Proyecto propio"
+  },
+  "CASE": {
+    "BACK": "Volver al inicio",
+    "CONTEXT": "Contexto",
+    "PROBLEM": "Problema",
+    "ROLE": "Mi rol",
+    "DECISIONS": "Decisiones técnicas",
+    "STACK": "Stack",
+    "RESULT": "Resultado",
+    "LINKS": "Enlaces"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Mensaje enviado",
+    "TEXT": "Gracias por escribir. Te responderé pronto.",
+    "BACK": "Volver al inicio"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Página no encontrada",
+    "TEXT": "La página que buscas no existe o cambió de dirección.",
+    "BACK": "Ir al inicio"
   }
 }
