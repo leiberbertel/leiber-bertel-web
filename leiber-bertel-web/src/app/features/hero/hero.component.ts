@@ -126,20 +126,20 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
     .t-name {
       display: grid;
       align-content: end;
-      gap: var(--space-5);
-      min-height: clamp(18rem, 40vw, 30rem);
+      gap: var(--space-4);
+      min-height: clamp(14rem, 26vw, 20rem);
     }
     .h1-name {
       display: block;
       font-weight: 800;
       font-stretch: 125%;
       font-size: var(--step-display);
-      line-height: 0.86;
+      line-height: 0.9;
       letter-spacing: -0.04em;
     }
     .h1-role {
       display: block;
-      margin-top: var(--space-4);
+      margin-top: var(--space-3);
       font-weight: 600;
       font-stretch: 100%;
       font-size: var(--step-2);
@@ -190,9 +190,9 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
     }
     .sentence {
       display: block;
-      margin-top: var(--space-3);
+      margin-top: var(--space-2);
       font-weight: 600;
-      font-size: var(--step-1);
+      font-size: var(--step-0);
       line-height: 1.3;
       letter-spacing: -0.01em;
     }
@@ -200,7 +200,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
     /* Facts */
     dl {
       display: grid;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
     dt {
       color: var(--on-ink-muted);
@@ -208,13 +208,13 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
     }
     dd {
       font-weight: 600;
-      font-size: var(--step-1);
-      line-height: 1.25;
+      font-size: var(--step-0);
+      line-height: 1.3;
     }
 
     /* Stack, actions, profiles */
     h2 {
-      margin-bottom: var(--space-4);
+      margin-bottom: var(--space-3);
       font-size: var(--step-0);
       font-weight: 600;
     }
@@ -228,6 +228,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2);
+      font-size: var(--step--1);
     }
     .chips li {
       padding: var(--space-1) var(--space-3);
@@ -251,7 +252,7 @@ const PROFILE_ICONS: Readonly<Record<Exclude<ProfileLinkKind, 'cv'>, IconName>> 
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      min-height: 52px;
+      min-height: var(--control-h);
       padding: 0 var(--space-4);
       border: 1px solid var(--border);
       border-radius: var(--radius-m);
