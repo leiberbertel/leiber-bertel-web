@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#E7E9EE" media="(prefers-color-scheme: light)" />
@@ -20,20 +21,25 @@
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = c; });
     })();
   </script>
-  <meta name="description" content="Leiber Bertel is a Software Developer, self-taught, who enjoys learning new things every day and creating for the web.
-    " />
-  <meta name="author" content="@LeiberBertel" />
-  <meta name="keywords" content="Leiber Bertel, Software Developer" />
-  <meta name="image" content="https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/og.png" />
-  <meta property="og:title" content="Leiber Bertel" />
-  <meta property="og:description"
-    content="Leiber Bertel is a Software Developer, self-taught, who enjoys learning new things every day and creating for the web." />
-  <meta property="og:image" content="https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/og.png" />
-  <meta property="og:url" content="https://leiber-bertel-web.vercel.app/" />
-  <meta property="og:type" content="website" />
-
+  <script>
+    // "/" has no page of its own: go to the visitor's language before anything renders.
+    // Keep in sync with resolvePreferredLang() in src/app/core/i18n/langs.ts.
+    (function () {
+      if (location.pathname !== '/') return;
+      var supported = ['es', 'en', 'pt', 'fr'];
+      var prefs = navigator.languages || [navigator.language || ''];
+      var lang = 'es';
+      for (var i = 0; i < prefs.length; i++) {
+        var primary = String(prefs[i]).split('-')[0].toLowerCase();
+        if (supported.indexOf(primary) !== -1) { lang = primary; break; }
+      }
+      location.replace('/' + lang + location.search + location.hash);
+    })();
+  </script>
+  <!-- Title, description, canonical, hreflang, Open Graph, Twitter and JSON-LD are set per route by SeoService. -->
   <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/logo.png">
+  <meta name="author" content="Leiber Bertel" />
   <title>Leiber Bertel</title>
 </head>
 <body>

@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
@@ -14,11 +14,13 @@ const THEME_COLOR: Record<Theme, string> = {
  * Owns `data-theme` on `<html>`. The inline script in index.html sets it
  * before the first paint; this service reads it, toggles it, persists the
  * choice and keeps `theme-color` in step. Until the visitor picks a theme,
- * it follows `prefers-color-scheme`.
+ * it follows `prefers-color-scheme`. During prerender it leaves the DOM alone,
+ * so the inline script stays the only thing that sets the theme before paint.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly root = this.document.documentElement;
   private readonly media = this.document.defaultView?.matchMedia?.(
     '(prefers-color-scheme: dark)',
@@ -54,6 +56,7 @@ export class ThemeService {
   }
 
   private initialTheme(): Theme {
+    if (!this.isBrowser) return 'light';
     const fromDom = this.root.dataset['theme'];
     if (fromDom === 'light' || fromDom === 'dark') return fromDom;
     return this.stored() ?? (this.media?.matches ? 'dark' : 'light');
@@ -69,6 +72,7 @@ export class ThemeService {
   }
 
   private apply(theme: Theme) {
+    if (!this.isBrowser) return;
     this.root.dataset['theme'] = theme;
     this.document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')

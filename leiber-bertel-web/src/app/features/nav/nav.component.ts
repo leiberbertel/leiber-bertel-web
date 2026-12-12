@@ -23,7 +23,7 @@ export interface NavLink {
   template: `
     <header class="header" id="header" [class.scroll-header]="showHeaderShadow">
       <nav class="nav container">
-        <a href="#" class="nav__logo">Leiber Bertel</a>
+        <a [href]="homeHref" class="nav__logo">Leiber Bertel</a>
 
         <div class="nav__menu" id="nav-menu" [class.show-menu]="navMenuOpen">
           <ul class="nav__list grid">
@@ -129,6 +129,7 @@ export class NavComponent {
   @Input() showHeaderShadow = false;
   @Input() activeSection = 'home';
   @Input() links: NavLink[] = [];
+  @Input() homeHref = '/';
   @Input() language = 'es';
   @Input() languages: { code: string; label: string }[] = [];
   @Output() toggleTheme = new EventEmitter<void>();
