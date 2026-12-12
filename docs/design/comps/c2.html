@@ -1,0 +1,316 @@
+<!doctype html>
+<!--
+  Direction C2: "Ficha · Taller" (dark-first, engineered)
+
+  Rationale: C's product sheet, pushed toward the feel of a well-made developer tool. The
+  default is a deep neutral graphite with a faint measuring grid behind the hero that fades
+  out toward the content, crisp 1px hairlines instead of shadows, and a single vivid azure
+  accent for actions and the proof. The profile panel reads like a spec readout: the
+  metric first, then the facts a tech lead checks, separated by hairlines. One load moment:
+  the −60 % counts up once, in tabular figures inside a fixed-width box so nothing moves. One
+  answer to the user: the case card lights its border and reveals its result line in the
+  accent when hovered or focused, which is the pattern a 4 to 6 case grid would reuse. The
+  light theme keeps the same structure on a cool paper with a deeper azure.
+
+  Fonts: Geist (display and body, one family, weights 400/500/600/700). Production would
+  self-host the variable file.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp C2 · Ficha Taller</title>
+<meta name="author" content="Leiber Abraham Bertel Semprún">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0E1013">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var s = null;
+    try { s = localStorage.getItem('comp-theme'); } catch (e) {}
+    // dark-first: dark unless the visitor explicitly prefers light
+    var t = q || s || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens (dark is the default) ===== */
+  :root {
+    color-scheme: dark;
+    --surface: #0E1013;
+    --surface-2: #16191E;
+    --text: #EDEFF3;
+    --text-muted: #9BA2AE;
+    --accent: #45B8FF;
+    --on-accent: #04192A;
+    --border: #646C79;        /* control boundaries, >= 3:1 */
+    --hairline: #262B33;      /* decorative dividers only */
+    --grid-line: rgb(237 239 243 / 0.05);
+    --focus: #45B8FF;
+
+    --font: "Geist", system-ui, sans-serif;
+    --step--1: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
+    --step-0: clamp(0.9375rem, 0.92rem + 0.15vw, 1.0625rem);
+    --step-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+    --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+    --step-display: clamp(3rem, 1.6rem + 6.4vw, 7.5rem);
+
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --space-5: 1.25rem; --space-6: 1.75rem; --space-7: 2.5rem; --space-8: 3.5rem; --space-9: 5rem;
+
+    --radius-s: 4px; --radius-m: 8px; --radius-l: 14px; --radius-pill: 999px;
+    --shadow: none;
+    --z-header: 10;
+
+    /* breakpoints (reference): sm 480, md 768, lg 1024, xl 1440 */
+    --dur-fast: 120ms; --dur-base: 200ms; --dur-count: 1100ms;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+    --max: 80rem;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --surface: #F3F5F8; --surface-2: #FFFFFF; --text: #101318; --text-muted: #4C5461;
+      --accent: #0064B0; --on-accent: #FFFFFF; --border: #7E8695; --hairline: #D9DEE5;
+      --grid-line: rgb(16 19 24 / 0.06); --focus: #0064B0;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --surface: #F3F5F8; --surface-2: #FFFFFF; --text: #101318; --text-muted: #4C5461;
+    --accent: #0064B0; --on-accent: #FFFFFF; --border: #7E8695; --hairline: #D9DEE5;
+    --grid-line: rgb(16 19 24 / 0.06); --focus: #0064B0;
+  }
+
+  /* ===== Base ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font-family: var(--font); font-size: var(--step-0); line-height: 1.5;
+    font-feature-settings: "ss01";
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-s); }
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: var(--space-4); top: -4rem; background: var(--accent); color: var(--on-accent); padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); z-index: 99; }
+  .skip:focus { top: var(--space-4); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* measuring grid behind the top of the page, fading out */
+  .backdrop { position: relative; isolation: isolate; }
+  .backdrop::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px; background-position: -1px -1px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%);
+  }
+
+  header { border-bottom: 1px solid var(--hairline); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 64px; }
+  .mark { font-weight: 600; color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .mark::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+  .theme-toggle {
+    font: inherit; font-size: var(--step--1); font-weight: 500; color: var(--text); background: transparent;
+    border: 1px solid var(--border); border-radius: var(--radius-m);
+    min-height: 44px; padding: 0 var(--space-3); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2);
+  }
+
+  /* ===== Hero ===== */
+  .hero { display: grid; gap: var(--space-7); padding-block: var(--space-8) var(--space-9); }
+  h1 { margin: 0; }
+  .h1-name { display: block; font-weight: 600; font-size: var(--step-display); line-height: 0.95; letter-spacing: -0.045em; }
+  .h1-role { display: block; margin-top: var(--space-4); font-weight: 500; font-size: var(--step-1); letter-spacing: -0.01em; }
+  .meta { margin: var(--space-2) 0 0; color: var(--text-muted); }
+  .value { margin: var(--space-6) 0 0; font-size: var(--step-1); line-height: 1.45; max-width: 34ch; color: var(--text); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-7); }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4);
+    border-radius: var(--radius-m); font-weight: 500; text-decoration: none; color: var(--text);
+    background: var(--surface-2); border: 1px solid var(--border);
+    transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  }
+  .btn:hover { border-color: var(--text); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn-primary:hover { border-color: var(--text); }
+  .btn-icon { width: 44px; padding: 0; justify-content: center; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* the readout panel */
+  .readout { border: 1px solid var(--hairline); border-radius: var(--radius-l); background: var(--surface-2); align-self: start; }
+  .readout .proof { margin: 0; padding: var(--space-5); border-bottom: 1px solid var(--hairline); font-size: var(--step-1); line-height: 1.35; font-weight: 500; }
+  .num {
+    display: inline-block; min-width: 4.2ch; color: var(--accent); font-weight: 700; font-size: var(--step-2);
+    font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1;
+  }
+  .readout dl { margin: 0; }
+  .readout .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--hairline); font-size: var(--step--1); }
+  .readout .row:last-child { border-bottom: 0; }
+  .readout dt { color: var(--text-muted); }
+  .readout dd { margin: 0; font-weight: 500; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+  .chips li { border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0 var(--space-2); }
+
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 1.5fr) minmax(22rem, 1fr); gap: var(--space-8); align-items: end; padding-block: var(--space-9); }
+  }
+
+  /* ===== Work ===== */
+  .work { padding-block: var(--space-7) var(--space-9); }
+  .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); border-bottom: 1px solid var(--hairline); padding-bottom: var(--space-3); margin-bottom: var(--space-5); }
+  h2 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+  .count { color: var(--text-muted); font-size: var(--step--1); }
+  .grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1200px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .case {
+    position: relative; display: grid; gap: var(--space-4); align-content: start;
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: var(--radius-l); padding: var(--space-5);
+    transition: border-color var(--dur-base) var(--ease);
+  }
+  .case:hover, .case:focus-within { border-color: var(--accent); }
+  .case h3 { margin: 0; font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; }
+  .case h3 a { color: var(--text); text-decoration: none; }
+  .case h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card is the link target */
+  .case h3 a:focus-visible { outline: none; }
+  .case:has(h3 a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .case .ctx { margin: 0; color: var(--text-muted); }
+  .case .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--step--1); color: var(--text-muted); }
+  .case .result {
+    margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--hairline); font-weight: 500;
+    transition: color var(--dur-base) var(--ease);
+  }
+  .case .result strong { font-variant-numeric: tabular-nums; }
+  .case:hover .result, .case:focus-within .result { color: var(--accent); }
+  .case .stores { position: relative; z-index: 1; display: flex; gap: var(--space-4); font-size: var(--step--1); }
+  .case .stores a { min-height: 44px; display: inline-flex; align-items: center; }
+  .slot {
+    border: 1px dashed var(--border); border-radius: var(--radius-l); padding: var(--space-5);
+    color: var(--text-muted); font-size: var(--step--1); display: grid; place-items: center; min-height: 12rem; text-align: center;
+  }
+  @media (max-width: 1199px) { .slot:last-child { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#main">Leiber Bertel</a>
+    <button class="theme-toggle" type="button" aria-pressed="true" data-theme-toggle>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>
+      <span>Tema claro</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="backdrop">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">
+        <span class="h1-name">Leiber Bertel</span>
+        <span class="h1-role">AI-First Full Stack Developer</span>
+      </h1>
+      <p class="meta"><span translate="no">Bizagi</span> · Medellín, Colombia · Remoto o híbrido</p>
+      <p class="value">Diseño y construyo software escalable con agentes de IA y automatización: APIs, web y mobile.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#trabajo">Ver trabajo</a>
+        <a class="btn" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4L11 12.6V3zM5 19h14v2H5z"/></svg>
+          Descargar CV
+        </a>
+        <a class="btn btn-icon" href="https://www.linkedin.com/in/leiber-bertel/" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>
+        </a>
+        <a class="btn btn-icon" href="https://github.com/leiberbertel" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <aside class="readout" aria-label="Perfil en breve">
+      <p class="proof"><span class="sr-only">−60 %</span><span class="num" data-count-to="60" aria-hidden="true">−60&nbsp;%</span> en tiempos de entrega con <span style="white-space: nowrap">multi-agentes</span> y SDD</p>
+      <dl>
+        <div class="row"><dt>Hoy</dt><dd><span translate="no">Bizagi</span>, desde nov. 2026</dd></div>
+        <div class="row"><dt>Base</dt><dd>Medellín, Colombia</dd></div>
+        <div class="row"><dt>Modalidad</dt><dd>Remoto o híbrido</dd></div>
+        <div class="row"><dt>Stack</dt><dd>
+          <ul class="chips" aria-label="Tecnologías principales"><li>Java</li><li>Spring Boot</li><li>Flutter</li><li>Kotlin Multiplatform</li></ul>
+        </dd></div>
+      </dl>
+    </aside>
+  </section>
+</div>
+
+<section class="work wrap" id="trabajo" aria-labelledby="work-title">
+  <div class="work-head">
+    <h2 id="work-title">Trabajo seleccionado</h2>
+    <span class="count">1 de 4 a 6 casos en esta maqueta</span>
+  </div>
+  <div class="grid">
+    <article class="case">
+      <h3><a href="#" translate="no">CGI Servicios Digitales</a></h3>
+      <p class="ctx">App de movilidad ciudadana para Côte d'Ivoire, en Flutter para Android e iOS, publicada en App Store y Play Store.</p>
+      <ul class="tags" aria-label="Rol y stack"><li>Desarrollo mobile en Quipux</li><li>Flutter</li><li>Dart</li></ul>
+      <p class="result"><strong>−40&nbsp;%</strong> en tiempos de espera con carga progresiva y paginación</p>
+      <div class="stores"><a href="#">App Store</a><a href="#">Google Play</a></div>
+    </article>
+    <div class="slot" aria-hidden="true">Espacio de la maqueta para el caso 2</div>
+    <div class="slot" aria-hidden="true">Espacio de la maqueta para el caso 3</div>
+  </div>
+</section>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var dark = root.dataset.theme === 'dark';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.querySelector('span').textContent = dark ? 'Tema claro' : 'Tema oscuro';
+      meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--surface').trim());
+    }
+    btn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('comp-theme', root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sync();
+
+    // micro-interaction: the proof metric counts up once on load (fixed-width box, no layout shift)
+    var el = document.querySelector('[data-count-to]');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var freeze = new URLSearchParams(location.search).get('t'); // comps only: ?t=0..1 freezes a frame for screenshots
+    var to = +el.dataset.countTo;
+    function paint(p) { el.textContent = '−' + Math.round(to * p) + ' %'; }
+    if (freeze !== null) { paint(Math.min(1, Math.max(0, +freeze))); return; }
+    if (reduce) return;
+    var dur = parseFloat(getComputedStyle(root).getPropertyValue('--dur-count')) || 1100;
+    var start = null;
+    function ease(x) { return 1 - Math.pow(1 - x, 3); }
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      paint(ease(p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    paint(0);
+    requestAnimationFrame(step);
+  })();
+</script>
+</body>
+</html>
