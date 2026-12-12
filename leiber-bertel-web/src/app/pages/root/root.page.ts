@@ -5,7 +5,8 @@ import { LANG_LABELS, SUPPORTED_LANGS, resolvePreferredLang } from '../../core/i
 
 /**
  * `/`: sends the visitor to their preferred language (`navigator.languages`, falling back
- * to `/es`). Full page loads are redirected earlier by the inline script in index.html;
+ * to `/es`). Full page loads of `/` are redirected earlier by the inline script that
+ * scripts/postbuild.mjs adds to the prerendered `/index.html` only;
  * this covers in-app navigation and shows the language links to visitors without JavaScript.
  */
 @Component({

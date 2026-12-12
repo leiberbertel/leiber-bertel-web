@@ -1,6 +1,7 @@
 /**
  * Languages served as routes (`/{lang}/...`, spec ADR-1).
- * Keep `SUPPORTED_LANGS` and `DEFAULT_LANG` in sync with the root redirect script in index.html.
+ * Keep `SUPPORTED_LANGS`, `DEFAULT_LANG` and `resolvePreferredLang` in sync with the root
+ * redirect script in scripts/root-redirect.mjs (the build checks that script's choices).
  */
 export const SUPPORTED_LANGS = ['es', 'en', 'pt', 'fr'] as const;
 

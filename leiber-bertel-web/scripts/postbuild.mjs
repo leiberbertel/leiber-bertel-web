@@ -4,9 +4,13 @@
 //   with hreflang alternates limited to indexable pages (EN/PT/FR stay out until phase 6).
 // - robots.txt: allows everything and points at the sitemap.
 // - 404.html: the prerendered /404 page, served by Vercel for unknown URLs.
+// - The language redirect goes into the prerendered `/` only, and the build fails if any other
+//   page (404.html included) could redirect, or if the redirect picks the wrong language.
 import { existsSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { REDIRECT_MARKERS, ROOT_NOSCRIPT_REFRESH, ROOT_REDIRECT_SCRIPT } from './root-redirect.mjs';
 
 const OUT = fileURLToPath(new URL('../dist/leiber-bertel-web/browser/', import.meta.url));
 
@@ -68,4 +72,50 @@ if (!existsSync(notFound)) throw new Error('postbuild: /404 was not prerendered'
 renameSync(notFound, join(OUT, '404.html'));
 rmSync(join(OUT, '404'), { recursive: true });
 
-console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html`);
+const sitemap = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+const SITEMAP_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+if (!sitemap.startsWith(SITEMAP_HEAD)) {
+  throw new Error('postbuild: sitemap.xml must start with the XML declaration and the sitemap namespace');
+}
+
+// Root redirect: injected right after <base>, so it runs before anything renders.
+const rootFile = join(OUT, 'index.html');
+const rootHtml = readFileSync(rootFile, 'utf8');
+if (!rootHtml.includes('<base href="/">')) throw new Error('postbuild: <base href="/"> not found in /index.html');
+writeFileSync(
+  rootFile,
+  rootHtml.replace('<base href="/">', `<base href="/">\n  ${ROOT_REDIRECT_SCRIPT}\n  ${ROOT_NOSCRIPT_REFRESH}`),
+);
+
+/** Runs the shipped script with fake `location`/`navigator`; returns where it navigates, or null. */
+function redirectTarget(pathname, languages) {
+  const code = ROOT_REDIRECT_SCRIPT.replace(/^<script>|<\/script>$/g, '');
+  let target = null;
+  const location = { pathname, search: '', hash: '', replace: (url) => (target = url) };
+  runInNewContext(code, { location, navigator: { languages } });
+  return target;
+}
+const cases = [
+  [['es-419', 'es', 'en'], '/es'],
+  [['es-CO', 'es'], '/es'],
+  [['pt-BR', 'en'], '/pt'],
+  [['en-US'], '/en'],
+  [['de-DE', 'fr'], '/fr'],
+  [['de'], '/es'],
+  [[], '/es'],
+];
+for (const [languages, expected] of cases) {
+  const actual = redirectTarget('/', languages);
+  if (actual !== expected) throw new Error(`postbuild: root redirect sent ${languages} to ${actual}, expected ${expected}`);
+}
+if (redirectTarget('/es/no-existe', ['pt']) !== null) throw new Error('postbuild: root redirect must only run on /');
+
+// No page but `/` may navigate away on load (a 404 must stay a 404).
+const others = [join(OUT, '404.html'), join(OUT, 'index.csr.html'), ...htmlFiles(OUT).filter((f) => f !== rootFile)];
+for (const file of others.filter((f) => existsSync(f))) {
+  const html = readFileSync(file, 'utf8');
+  const marker = REDIRECT_MARKERS.find((re) => re.test(html));
+  if (marker) throw new Error(`postbuild: ${relative(OUT, file)} contains a redirect (${marker})`);
+}
+
+console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html, root redirect checked`);

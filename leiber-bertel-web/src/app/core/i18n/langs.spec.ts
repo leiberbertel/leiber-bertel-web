@@ -23,6 +23,12 @@ describe('langs', () => {
       expect(resolvePreferredLang(['EN-gb'])).toBe('en');
     });
 
+    it('sends regional Spanish (es-419, es-CO) to Spanish, not to a later language', () => {
+      expect(resolvePreferredLang(['es-419', 'es', 'en'])).toBe('es');
+      expect(resolvePreferredLang(['es-CO', 'es'])).toBe('es');
+      expect(resolvePreferredLang(['es-419', 'pt-BR'])).toBe('es');
+    });
+
     it('falls back to Spanish when nothing matches or there are no preferences', () => {
       expect(DEFAULT_LANG).toBe('es');
       expect(resolvePreferredLang(['de', 'it'])).toBe('es');

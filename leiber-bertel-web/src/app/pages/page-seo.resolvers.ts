@@ -1,7 +1,5 @@
-import { isPlatformServer } from '@angular/common';
-import { PLATFORM_ID, inject } from '@angular/core';
+import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanMatchFn, ResolveFn } from '@angular/router';
-import { Meta } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, map } from 'rxjs';
 import { findCase, getContent } from '../content';
@@ -77,13 +75,9 @@ export const notFoundSeo = seoResolver(({ lang, translate }) => ({
 }));
 
 /**
- * `/` has no content of its own: the inline script in index.html sends the browser to the
- * preferred language before Angular starts. The prerendered file also carries a meta refresh
- * to `/es` for visitors without JavaScript; its canonical and metadata are those of `/es`.
+ * `/` has no content of its own. Its redirect (inline script by `navigator.languages`, plus a
+ * `<noscript>` meta refresh to `/es`) is added to the prerendered `/index.html` only, by
+ * scripts/postbuild.mjs, so no other page (least of all 404.html) can ever redirect.
+ * Its canonical and metadata are those of `/es`.
  */
-export const rootSeo: ResolveFn<Lang> = (route, state) => {
-  if (isPlatformServer(inject(PLATFORM_ID))) {
-    inject(Meta).updateTag({ httpEquiv: 'refresh', content: `0; url=/${DEFAULT_LANG}` }, 'http-equiv="refresh"');
-  }
-  return homeSeo(route, state);
-};
+export const rootSeo: ResolveFn<Lang> = homeSeo;
