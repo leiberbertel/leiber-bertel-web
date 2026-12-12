@@ -8,7 +8,7 @@
  *   sm  480px (30rem)  container width of the vitrina stage, not the viewport
  *   md  768px          hero bento 6 columns; cases 2 columns
  *   lg  1100px         hero bento 12 columns; cases 6-column grid
- *   xl  1440px         content reaches --max; nothing else changes
+ *   xl  1120px         the page reaches --max (70rem, gutters included); nothing else changes
  */
 
 :root {
@@ -40,12 +40,13 @@
 
   /* Typography */
   --font: "Archivo", "Archivo Fallback", system-ui, sans-serif;
-  --step--1: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
-  --step-0: clamp(0.9375rem, 0.92rem + 0.15vw, 1.0625rem);
-  --step-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
-  --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
-  --step-3: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
-  --step-display: clamp(3.5rem, 1.4rem + 7.4vw, 9rem);
+  --step--1: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);  /* 13-14 labels, chips */
+  --step-0: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);       /* 15-16 body, buttons */
+  --step-1: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);  /* 17-19 tile and case subheadings, lead */
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);      /* 20-26 role line, metric numbers */
+  --step-3: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);       /* 26-34 section titles, hero proof */
+  --step-4: clamp(2rem, 1.6rem + 1.8vw, 3rem);             /* 32-48 case title (H1) */
+  --step-display: clamp(2.75rem, 1.8rem + 4.6vw, 5.5rem);  /* 44-88 the name only */
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -60,14 +61,16 @@
 
   /* Fluid layout spacing */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --tile-gap: clamp(0.5rem, 0.3rem + 0.8vw, 0.875rem);
-  --tile-pad: clamp(1.125rem, 0.8rem + 1.4vw, 2rem);
-  --max: 90rem;
+  --tile-gap: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
+  --tile-pad: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  --section-space: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  --control-h: 44px;
+  --max: 70rem;
 
   /* Radii */
-  --radius-tile: 22px;
-  --radius-inner: 16px;
-  --radius-m: 12px;
+  --radius-tile: 18px;
+  --radius-inner: 12px;
+  --radius-m: 10px;
   --radius-s: 6px;
   --radius-pill: 999px;
 
