@@ -44,28 +44,32 @@
     }
   },
   "CONTACT": {
-    "TITLE": "Discutons !",
-    "SUBTITLE": "Ma boîte de réception est toujours ouverte. <br />Si vous avez des questions sur mes services ou si vous souhaitez simplement me dire bonjour,<br />n’hésitez pas à me contacter.",
-    "LOCATION": {
-      "TITLE": "Localisation",
-      "SUBTITLE": "Colombie - Medellín"
-    },
+    "TITLE": "Parlons-en",
+    "INTRO": "Un poste, un projet ou une question ? Écrivez-moi sur LinkedIn ou laissez-moi un message ici.",
+    "LINKEDIN": "M'écrire sur LinkedIn",
     "FORM": {
+      "TITLE": "Envoyez-moi un message",
+      "REQUIRED_NOTE": "Les champs marqués * sont obligatoires.",
       "NAME": "Nom",
-      "EMAIL": "E-mail",
-      "REASON": "Projet",
+      "EMAIL": "Votre e-mail",
+      "REASON": "Objet",
       "MESSAGE": "Message",
-      "SUBMIT": "Envoyer le message"
+      "SUBMIT": "Envoyer le message",
+      "SUBMITTING": "Envoi…",
+      "TRAP": "Ne remplissez pas ce champ"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Avertissement",
-      "WARNING_TEXT": "Veuillez compléter tous les champs.",
-      "SUCCESS_TITLE": "Je vous répondrai très bientôt !",
-      "SUCCESS_TEXT": "Merci de l’intérêt que vous me portez."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Indiquez votre nom.",
+      "EMAIL_REQUIRED": "Indiquez votre e-mail pour que je puisse répondre.",
+      "EMAIL_INVALID": "Vérifiez votre e-mail : il semble incomplet.",
+      "REASON_REQUIRED": "Indiquez l'objet en quelques mots.",
+      "MESSAGE_REQUIRED": "Écrivez votre message.",
+      "TOO_LONG": "Utilisez au maximum {{max}} caractères."
+    },
+    "SEND_ERROR": "Le message n'a pas pu être envoyé. Ce que vous avez écrit est toujours là : réessayez ou écrivez-moi sur LinkedIn."
   },
   "FOOTER": {
-    "COPY": "Réalisé avec⚡"
+    "PROFILES": "Profils"
   },
   "EXPERIENCE": {
     "TITLE": "Expérience",

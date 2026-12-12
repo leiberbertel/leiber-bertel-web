@@ -30,7 +30,7 @@ import { WorkComponent } from '../../features/work/work.component';
     <app-experience [entries]="content().experience" />
     <app-stack [groups]="content().stack" />
     <app-teaching [entries]="content().teaching" />
-    <app-contact></app-contact>
+    <app-contact [profile]="content().profile" />
   `,
 })
 export class HomePage {
