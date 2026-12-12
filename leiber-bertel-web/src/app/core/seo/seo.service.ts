@@ -3,13 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { getContent } from '../../content';
 import { ProfileLinkKind } from '../../content/content.model';
-import {
-  DEFAULT_LANG,
-  INDEXABLE_LANGS,
-  Lang,
-  OG_LOCALES,
-  SUPPORTED_LANGS,
-} from '../i18n/langs';
+import { DEFAULT_LANG, Lang, OG_LOCALES, SUPPORTED_LANGS } from '../i18n/langs';
 import { OG_IMAGE, PROFILE_IMAGE, SITE_NAME, SITE_URL } from './site';
 
 export interface PageSeo {
@@ -19,7 +13,7 @@ export interface PageSeo {
   readonly title: string;
   readonly description: string;
   readonly type?: 'website' | 'article';
-  /** `false` adds `noindex` regardless of the language (e.g. the "message sent" page). */
+  /** `false` adds `noindex` (e.g. the "message sent" page). Every language is indexable otherwise. */
   readonly indexable?: boolean;
   /** `false` omits canonical and hreflang, for pages with no URL of their own (404). */
   readonly alternates?: boolean;
@@ -48,7 +42,7 @@ export class SeoService {
 
   update(page: PageSeo) {
     const url = pageUrl(page.lang, page.path);
-    const indexable = page.indexable !== false && INDEXABLE_LANGS.includes(page.lang);
+    const indexable = page.indexable !== false;
     const profile = getContent(page.lang).profile;
     const twitter = profile.links.find((l) => l.kind === 'twitter');
     const handle = twitter ? '@' + twitter.url.replace(/\/+$/, '').split('/').pop() : null;
@@ -94,6 +88,7 @@ export class SeoService {
       name: profile.fullName,
       alternateName: profile.name,
       jobTitle: profile.role,
+      description: profile.valuePhrase,
       url: pageUrl(page.lang, ''),
       image: PROFILE_IMAGE,
       worksFor: { '@type': 'Organization', name: profile.currentCompany.name },

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { CONTENT_ES } from '../../content/content.es';
+import { CONTENT_FR } from '../../content/content.fr';
 import { PageSeo, SeoService } from './seo.service';
 import { SITE_URL } from './site';
 
@@ -59,17 +60,19 @@ describe('SeoService', () => {
     ]);
   });
 
-  it('marks EN, PT and FR noindex until they have their own content', () => {
+  it('makes EN, PT and FR indexable, each with its own canonical', () => {
     for (const lang of ['en', 'pt', 'fr'] as const) {
       seo.update({ ...casePage, lang });
-      expect(content('meta[name="robots"]')).withContext(lang).toBe('noindex, follow');
+      expect(content('meta[name="robots"]')).withContext(lang).toBe('index, follow');
       expect(href('link[rel="canonical"]')).withContext(lang).toBe(`${SITE_URL}/${lang}/work/factu-web`);
     }
   });
 
-  it('honours indexable: false even in Spanish', () => {
-    seo.update({ ...casePage, indexable: false });
-    expect(content('meta[name="robots"]')).toBe('noindex, follow');
+  it('honours indexable: false in every language', () => {
+    for (const lang of ['es', 'en', 'pt', 'fr'] as const) {
+      seo.update({ ...casePage, lang, indexable: false });
+      expect(content('meta[name="robots"]')).withContext(lang).toBe('noindex, follow');
+    }
   });
 
   it('writes Open Graph and the Twitter card', () => {
@@ -98,9 +101,18 @@ describe('SeoService', () => {
     expect(person['@type']).toBe('Person');
     expect(person.name).toBe(CONTENT_ES.profile.fullName);
     expect(person.jobTitle).toBe(CONTENT_ES.profile.role);
+    expect(person.description).toBe(CONTENT_ES.profile.valuePhrase);
     expect(person.url).toBe(`${SITE_URL}/es`);
     expect(person.sameAs).toEqual(profileUrls);
     expect(person.sameAs.length).toBe(4);
+  });
+
+  it('writes the JSON-LD in the page language', () => {
+    seo.update({ ...casePage, lang: 'fr' });
+    const person = jsonLd();
+
+    expect(person.description).toBe(CONTENT_FR.profile.valuePhrase);
+    expect(person.url).toBe(`${SITE_URL}/fr`);
   });
 
   it('replaces its tags on every update instead of piling them up', () => {
