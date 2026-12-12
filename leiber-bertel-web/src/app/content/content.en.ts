@@ -1,0 +1,296 @@
+import { PortfolioContent } from './content.model';
+
+/**
+ * English content, translated from `content.es.ts` (the source of truth, spec §6).
+ * Only prose changes: slugs, links, featured cases and metric figures stay as in Spanish
+ * (content.spec.ts checks it). Names of people, companies, products and technologies are not translated.
+ */
+export const CONTENT_EN: PortfolioContent = {
+  profile: {
+    name: 'Leiber Bertel',
+    fullName: 'Leiber Abraham Bertel Semprun',
+    role: 'AI-First Full Stack Developer',
+    valuePhrase:
+      'I design and build scalable software with AI agents and automation: APIs, web and mobile.',
+    heroStack: ['Java', 'Spring Boot', 'Flutter', 'Kotlin Multiplatform'],
+    currentCompany: { name: 'Bizagi', since: '2026-11' },
+    location: 'Medellín, Colombia',
+    availability: 'Remote or hybrid',
+    links: [
+      { kind: 'linkedin', url: 'https://www.linkedin.com/in/leiber-bertel/' },
+      { kind: 'github', url: 'https://github.com/leiberbertel' },
+      { kind: 'twitter', url: 'https://twitter.com/BertelLeiber' },
+      { kind: 'platzi', url: 'https://platzi.com/p/leiberbertel/' },
+      {
+        kind: 'cv',
+        url: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/pdf/leiber_bertel_curriculum.pdf',
+      },
+    ],
+    contactChannels: ['linkedin', 'form'],
+  },
+
+  heroMetrics: [
+    {
+      value: '−60%',
+      label: 'in release delivery time with a multi-agent system driven by SDD (Quipux)',
+      source: 'cv',
+    },
+  ],
+
+  cases: [
+    {
+      slug: 'cgi-servicios-digitales',
+      title: 'CGI Servicios Digitales',
+      company: 'Quipux',
+      origin: 'work',
+      featured: true,
+      public: true,
+      context:
+        'Mobility services app for citizens of Côte d’Ivoire, on Android and iOS: traffic fines, public services, lookups, payments and appointment booking.',
+      problem: 'Data-heavy services kept app users waiting too long.',
+      role: 'I built app features in Flutter and improved the performance of the services it relies on.',
+      decisions: [
+        'Flutter, to keep a single codebase for Android and iOS.',
+        'Progressive loading and pagination in the data-heavy services.',
+      ],
+      stack: ['Flutter', 'Dart', 'Android', 'iOS'],
+      result: 'Wait times dropped by 40%. It is the only one of my apps published on both the App Store and Google Play.',
+      metric: { value: '−40%', label: 'in wait times', source: 'cv' },
+      links: [
+        {
+          kind: 'app-store',
+          url: 'https://apps.apple.com/ci/app/cgi-digital/id1611186333',
+        },
+        {
+          kind: 'play-store',
+          url: 'https://play.google.com/store/apps/details?id=com.quipux.app.ssdd.costa',
+        },
+      ],
+      screenshotsAllowed: true,
+      screenshots: [],
+    },
+    {
+      slug: 'modernizacion-plataforma',
+      title: 'Platform modernization',
+      company: 'Quipux',
+      origin: 'work',
+      featured: true,
+      public: false,
+      context: 'Web products in production with a Java 8 backend and an AngularJS 1.5.3 frontend.',
+      problem:
+        'Unsupported versions, SQL queries taking up to 4 minutes in data-heavy services, and manual versioning tasks.',
+      role: 'I led the technical migration and the performance work, and automated versioning.',
+      decisions: [
+        'Migrate the whole system from Java 8 to Java 21, with thorough testing and dependency upgrades.',
+        'Migrate the products from AngularJS 1.5.3 to Angular 19 with a Module Federation architecture.',
+        'Tune and optimize SQL queries in production.',
+        'Automate version baseline management across several products with Python.',
+        'Unit and integration tests in the CI/CD pipelines.',
+      ],
+      stack: ['Java 21', 'Angular 19', 'Module Federation', 'SQL', 'Python', 'CI/CD'],
+      result:
+        'Queries that took up to 4 minutes now run in under 5 seconds, and a 4-hour manual process now takes 2 minutes.',
+      metric: { value: '4 min → <5 s', label: 'in query response time', source: 'cv' },
+      confidentialityNote: 'Internal system: no screenshots or proprietary code.',
+      links: [],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+    {
+      slug: 'multiagentes-sdd',
+      title: 'Multi-agent system with skills, driven by SDD',
+      company: 'Quipux',
+      origin: 'work',
+      featured: true,
+      public: false,
+      context: 'The Quipux development team, which ships releases of several mobility products.',
+      problem: 'Every release went through analysis, implementation and testing done by hand, which slowed delivery down.',
+      role: 'I designed and built a system of AI agents with specialized skills, guided by Spec-Driven Development, and trained the team to use it.',
+      decisions: [
+        'The spec is the source of truth: one agent writes it from the analysis and the others work from it.',
+        'One specialized agent per stage (spec, implementation, review and compliance) instead of a general-purpose assistant.',
+        'The testing agent writes the test cases and runs the automated tests.',
+        'It works with Claude Code, GitHub Copilot and OpenCode.',
+      ],
+      stack: ['Claude Code', 'GitHub Copilot', 'OpenCode', 'AI agents', 'SDD'],
+      result: 'Release delivery times dropped by 60%.',
+      metric: { value: '−60%', label: 'in release delivery time', source: 'cv' },
+      confidentialityNote: 'Internal tool: description only, no code or screenshots.',
+      links: [],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+    {
+      slug: 'patios-y-gruas',
+      title: 'Patios y Grúas (Fourrière)',
+      company: 'Quipux',
+      origin: 'work',
+      featured: true,
+      public: false,
+      context: 'Native Android app to manage and log tow truck and impound lot operations.',
+      problem: 'The whole app had to be redesigned, and the migration was estimated at 3 weeks.',
+      role: 'I redesigned the whole app with the help of an AI agent system.',
+      decisions: [
+        'An AI agent system to carry out the redesign and the migration.',
+        'Native Kotlin with Jetpack Compose for the UI.',
+      ],
+      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'AI agents'],
+      result: 'The migration, estimated at 3 weeks, was done in 1.',
+      metric: { value: '3 → 1 weeks', label: 'against the migration estimate', source: 'owner' },
+      confidentialityNote: 'Distributed as an APK outside the app stores: description only, no screenshots.',
+      links: [],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+    {
+      slug: 'appdocku',
+      title: 'AppDocku',
+      company: 'Quipux',
+      origin: 'work',
+      featured: false,
+      public: false,
+      context:
+        'Native Android app for digital lookups and NFC scanning of legal documents issued by the mobility secretariat of Côte d’Ivoire.',
+      problem: 'Legal documents had to be looked up and verified from a mobile device.',
+      role: 'I built app features, including title lookups over NFC.',
+      decisions: [
+        'Native Kotlin with Jetpack Compose for the UI.',
+        'NFC lookups of titles and other documents on the Famoco devices used in Côte d’Ivoire.',
+      ],
+      stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
+      result: 'Documents are looked up by reading them over NFC on Famoco devices in Côte d’Ivoire.',
+      confidentialityNote: 'Distributed as an APK outside the app stores: description only, no screenshots.',
+      links: [],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+    {
+      slug: 'factu-web',
+      title: 'FactuWeb',
+      company: null,
+      origin: 'own',
+      featured: true,
+      public: true,
+      context: 'Multi-tenant (SaaS) invoicing and inventory system for businesses such as bars and shops.',
+      problem:
+        'Each business needs to invoice, track inventory and issue e-invoices without seeing anyone else’s data.',
+      role: 'I designed and built it.',
+      decisions: [
+        'Standalone, zoneless Angular 21 on the frontend.',
+        'Supabase (Postgres, Auth, Storage, Edge Functions and Realtime) as the backend.',
+        'Multi-tenancy with Postgres Row Level Security, with the identity taken from the server-side session.',
+        'E-invoicing with Factus (sandbox) from Edge Functions.',
+      ],
+      stack: ['Angular 21', 'TypeScript', 'Supabase', 'PostgreSQL'],
+      result: null,
+      links: [{ kind: 'demo', url: 'https://factu-web.vercel.app/login' }],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+    {
+      slug: 'foodscan',
+      title: 'Foodscan',
+      company: null,
+      origin: 'own',
+      featured: true,
+      public: true,
+      context: 'Mobile app that works out the macros of each meal to help you eat better.',
+      problem: 'Working out the calories and macros of every meal by hand is slow.',
+      role: 'I designed and built it.',
+      decisions: [
+        'Meal photos analyzed with Gemini: it detects several foods and estimates the weight, calories and macros of each one.',
+        'Local-first: the food diary is stored on the device with Hive.',
+        'Daily targets calculated with Mifflin-St Jeor from activity level and goal, or set by hand.',
+        'Every result can be reviewed and edited before it is saved.',
+      ],
+      stack: ['Flutter', 'Dart', 'Gemini', 'Hive'],
+      result: null,
+      links: [],
+      screenshotsAllowed: false,
+      screenshots: [],
+    },
+  ],
+
+  experience: [
+    {
+      company: 'Bizagi',
+      role: 'AI-First Full Stack Developer',
+      location: 'Remote',
+      start: '2026-11',
+      end: null,
+      summary:
+        'I design AI-assisted development workflows for engineering teams: agent orchestration, MCP integrations and RAG.',
+      highlights: ['Stack: Angular, React, C#/.NET and Azure.'],
+    },
+    {
+      company: 'Quipux',
+      role: 'Software Developer (Web & Mobile)',
+      location: 'Medellín, Colombia',
+      start: '2023-12',
+      end: '2026-10',
+      summary: 'Backend, web and mobile work for citizen-facing mobility products, including an app for Côte d’Ivoire.',
+      highlights: [
+        'Built a multi-agent system with specialized skills, driven by SDD: −60% in release delivery time.',
+        'Cut production SQL queries from up to 4 minutes to under 5 seconds.',
+        'Automated version baseline management with Python: from 4 hours to 2 minutes.',
+        'Migrated the system from Java 8 to Java 21, and products from AngularJS 1.5.3 to Angular 19 with Module Federation.',
+        'Led the adoption of unit and integration testing in the CI/CD pipelines.',
+        'Built features in three mobile apps: one in Flutter (Android and iOS) and two native Kotlin apps with Jetpack Compose.',
+      ],
+      metric: { value: '−60%', label: 'in release delivery time', source: 'cv' },
+    },
+    {
+      company: 'Independent projects',
+      role: 'Full Stack Developer',
+      start: '2023-05',
+      end: null,
+      summary: 'My own APIs, backends and web apps, built to practice and broaden my stack.',
+      highlights: [
+        'REST APIs with Java (Spring Data, Spring Security) and Node.js (Express, Sequelize, Passport, TypeScript), documented with Swagger UI.',
+        'Backends in Python (Django, FastAPI, SQLAlchemy) and PHP.',
+        'MySQL, PostgreSQL and MongoDB databases, and AWS infrastructure.',
+      ],
+    },
+  ],
+
+  stack: [
+    {
+      domain: 'AI Engineering',
+      items: ['AI agents', 'RAG', 'MCP', 'Azure AI Search', 'Azure AI Foundry'],
+    },
+    {
+      domain: 'Backend',
+      items: [
+        'Java',
+        'Spring Boot',
+        'Spring Security',
+        'C# / .NET',
+        'Python (FastAPI, Django)',
+        'Node.js (Express)',
+        'PostgreSQL',
+        'MySQL',
+        'MongoDB',
+      ],
+    },
+    { domain: 'Frontend', items: ['Angular', 'React', 'TypeScript'] },
+    { domain: 'Mobile', items: ['Flutter', 'Kotlin Multiplatform', 'Kotlin + Jetpack Compose'] },
+    { domain: 'Cloud / DevOps', items: ['AWS', 'Azure', 'Docker', 'CI/CD'] },
+    { domain: 'Practices', items: ['Clean Architecture', 'DDD', 'SDD', 'Unit and integration testing'] },
+  ],
+
+  teaching: [
+    {
+      title: 'Internal AI training',
+      organization: 'Quipux',
+      period: 'Feb 2025 – Oct 2026',
+      description: 'I ran training sessions for the team on artificial intelligence and good development practices.',
+    },
+    {
+      title: 'Teaching assistant',
+      organization: 'Universidad Católica de Oriente',
+      period: '2024 – 2025',
+      description:
+        'I supported students in analysis, design, programming and databases through hands-on, job-oriented cases, assisting the lead instructor.',
+    },
+  ],
+};

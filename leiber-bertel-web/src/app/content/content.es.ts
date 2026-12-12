@@ -1,7 +1,7 @@
 import { PortfolioContent } from './content.model';
 
 /**
- * Spanish content (source of truth, spec §6). EN, PT and FR are generated from this file.
+ * Spanish content (source of truth, spec §6). `content.{en,pt,fr}.ts` translate its prose.
  * Sources: the owner's 2026 CV (`source: 'cv'`) and facts given by the owner (`source: 'owner'`).
  * Missing data is omitted or `null`, never invented.
  */
@@ -155,12 +155,12 @@ export const CONTENT_ES: PortfolioContent = {
       featured: false,
       public: false,
       context:
-        'App nativa Android para consultas digitales y escaneo NFC de documentos legales de la Secretaría de Transporte.',
+        'App nativa Android para consultas digitales y escaneo NFC de documentos legales expedidos por la Secretaría de Movilidad de Costa de Marfil.',
       problem: 'Los documentos legales debían consultarse y verificarse desde el móvil.',
       role: 'Desarrollé funcionalidades de la app, entre ellas la consulta de títulos por NFC.',
       decisions: [
         'Kotlin nativo con Jetpack Compose para la interfaz.',
-        'Consulta de títulos (documentos) por NFC en los dispositivos Famoco que se usan en Costa de Marfil.',
+        'Consulta por NFC de títulos y otros documentos en los dispositivos Famoco que se usan en Costa de Marfil.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Los documentos se consultan leyéndolos por NFC desde los dispositivos Famoco en Costa de Marfil.',

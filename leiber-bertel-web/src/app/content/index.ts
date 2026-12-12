@@ -1,17 +1,19 @@
 import { Lang } from '../core/i18n/langs';
+import { CONTENT_EN } from './content.en';
 import { CONTENT_ES } from './content.es';
+import { CONTENT_FR } from './content.fr';
+import { CONTENT_PT } from './content.pt';
 import { CaseStudy, PortfolioContent } from './content.model';
 
 /**
- * Content per route language. EN, PT and FR reuse the Spanish content until phase 6
- * adds `content.{lang}.ts`; those routes are `noindex` meanwhile (see `INDEXABLE_LANGS`).
+ * Content per route language. Spanish is the source of truth; the others translate its prose.
  * Case slugs are shared by every language, so `/{lang}/work/{slug}` exists for all of them.
  */
 const CONTENT: Readonly<Record<Lang, PortfolioContent>> = {
   es: CONTENT_ES,
-  en: CONTENT_ES,
-  pt: CONTENT_ES,
-  fr: CONTENT_ES,
+  en: CONTENT_EN,
+  pt: CONTENT_PT,
+  fr: CONTENT_FR,
 };
 
 export function getContent(lang: Lang): PortfolioContent {

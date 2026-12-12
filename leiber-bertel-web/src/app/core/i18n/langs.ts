@@ -9,12 +9,6 @@ export type Lang = (typeof SUPPORTED_LANGS)[number];
 
 export const DEFAULT_LANG: Lang = 'es';
 
-/**
- * Languages search engines may index. EN, PT and FR still show the Spanish content
- * until phase 6 translates it, so they are `noindex` and left out of the sitemap.
- */
-export const INDEXABLE_LANGS: readonly Lang[] = ['es'];
-
 export const LANG_LABELS: Readonly<Record<Lang, string>> = {
   es: 'Español',
   en: 'English',

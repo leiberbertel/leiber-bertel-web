@@ -1,7 +1,10 @@
 // Runs after `ng build` (see the `build` script). Works only from the prerendered HTML,
 // so the sitemap always matches what SeoService wrote:
 // - sitemap.xml: every page whose robots meta allows indexing and whose canonical is itself,
-//   with hreflang alternates limited to indexable pages (EN/PT/FR stay out until phase 6).
+//   with hreflang alternates limited to indexable pages.
+// - Language checks: every page has the right `html[lang]`; every home and case page in every
+//   language is indexable (only contact/sent is noindex); EN/PT/FR pages show no Spanish
+//   section titles and their own content (description), not a copy of the Spanish page.
 // - robots.txt: allows everything and points at the sitemap.
 // - 404.html: the prerendered /404 page, served by Vercel for unknown URLs.
 // - The language redirect goes into the prerendered `/` only, and the build fails if any other
@@ -34,8 +37,79 @@ const pages = htmlFiles(OUT).map((file) => {
     hreflang: attr(tag, 'hreflang'),
     href: attr(tag, 'href'),
   }));
-  return { route, robots, canonical, alternates };
+  return { route, html, robots, canonical, alternates };
 });
+
+// --- Language checks -------------------------------------------------------------------------
+const I18N_DIR = fileURLToPath(new URL('../public/assets/i18n/', import.meta.url));
+const LANGS = ['es', 'en', 'pt', 'fr'];
+const i18n = Object.fromEntries(
+  LANGS.map((lang) => [lang, JSON.parse(readFileSync(join(I18N_DIR, `${lang}.json`), 'utf8'))]),
+);
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
+const text = (s) =>
+  s
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENTITIES[e])
+    .replace(/\s+/g, ' ')
+    .trim();
+const t = (lang, key) => text(key.split('.').reduce((node, part) => node?.[part], i18n[lang]) ?? '');
+/** Text of every `<h1>`–`<h3>` in the page. */
+const headings = (html) => [...html.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => text(m[2]));
+const description = (html) => attr(tags(html, 'meta name="description"')[0] ?? '', 'content');
+
+/** Section titles that must never show in Spanish on an EN/PT/FR page. */
+const TITLE_KEYS = [
+  'WORK.TITLE',
+  'EXPERIENCE.TITLE',
+  'TEACHING.TITLE',
+  'CONTACT.TITLE',
+  'HERO.STACK',
+  'HERO.PROFILES',
+  'CASE.PROBLEM',
+  'CASE.ROLE',
+  'CASE.DECISIONS',
+  'CASE.RESULT',
+  'CASE.LINKS',
+  'CASE.MORE',
+  'CONTACT_SENT.TITLE',
+];
+
+const byRoute = new Map(pages.map((p) => [p.route, p]));
+const langPages = pages.filter((p) => LANGS.includes(p.route.split('/')[1]));
+for (const page of pages) {
+  const lang = page.route.split('/')[1];
+  const expected = LANGS.includes(lang) ? lang : 'es';
+  const actual = page.html.match(/<html[^>]*\slang="([^"]*)"/)?.[1];
+  if (actual !== expected) throw new Error(`postbuild: ${page.route} has html[lang]="${actual}", expected "${expected}"`);
+}
+for (const page of langPages) {
+  const [, lang, ...rest] = page.route.split('/');
+  const path = rest.length ? '/' + rest.join('/') : '';
+  const noindex = page.robots.includes('noindex');
+  if (path === '/contact/sent') {
+    if (!noindex) throw new Error(`postbuild: ${page.route} must be noindex`);
+    continue;
+  }
+  if (noindex) throw new Error(`postbuild: ${page.route} is noindex; every language must be indexable`);
+  if (lang === 'es') continue;
+
+  const titles = headings(page.html);
+  for (const key of TITLE_KEYS) {
+    const es = t('es', key);
+    if (es !== t(lang, key) && titles.includes(es)) {
+      throw new Error(`postbuild: ${page.route} shows the Spanish title "${es}" (${key})`);
+    }
+  }
+  const own = path === '' ? 'WORK.TITLE' : 'CASE.DECISIONS';
+  if (!titles.includes(t(lang, own))) {
+    throw new Error(`postbuild: ${page.route} lacks its ${lang} title "${t(lang, own)}" (${own})`);
+  }
+  const esPage = byRoute.get(`/es${path}`);
+  if (!esPage || description(page.html) === description(esPage.html)) {
+    throw new Error(`postbuild: ${page.route} has the Spanish description; its content is not translated`);
+  }
+}
 
 const indexable = pages.filter(
   (p) => p.canonical && !p.robots.includes('noindex') && new URL(p.canonical).pathname === p.route,
@@ -43,6 +117,12 @@ const indexable = pages.filter(
 if (indexable.length === 0) throw new Error('postbuild: no indexable prerendered page found');
 
 const indexableUrls = new Set(indexable.map((p) => p.canonical));
+for (const page of indexable) {
+  const missing = [...LANGS, 'x-default'].filter(
+    (hreflang) => !page.alternates.some((a) => a.hreflang === hreflang && indexableUrls.has(a.href)),
+  );
+  if (missing.length) throw new Error(`postbuild: ${page.route} lacks indexable hreflang ${missing.join(', ')}`);
+}
 const origin = new URL(indexable[0].canonical).origin;
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
