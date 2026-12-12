@@ -1,40 +1,30 @@
-<app-shell>
+<app-shell [mainHref]="path() + '#main'">
   <app-nav
     shellHeader
     [dark]="theme.isDark()"
     [showHeaderShadow]="showHeaderShadow"
     [activeSection]="activeSection"
-    [links]="navLinks"
-    [language]="language"
+    [links]="navLinksForLang()"
+    [homeHref]="'/' + language()"
+    [language]="language()"
     [languages]="languages"
     (languageChange)="setLanguage($event)"
     (toggleTheme)="theme.toggle()"
   ></app-nav>
 
-  <app-hero
-    [profile]="content.profile"
-    [metric]="content.heroMetrics[0]"
-    workHref="#portfolio"
-  />
-  <!-- <app-testimonials [testimonials]="testimonials"></app-testimonials> -->
-  <app-portfolio [projects]="projects"></app-portfolio>
-  <app-experience [entries]="content.experience" />
-  <app-stack [groups]="content.stack" />
-  <app-teaching [entries]="content.teaching" />
-  <app-contact></app-contact>
   <router-outlet />
 
   <app-footer
     shellFooter
     title="Leiber Bertel"
     [subtitle]="'HERO.TITLE' | translate"
-    [links]="footerLinks"
+    [links]="footerLinksForLang()"
     [socials]="footerSocials"
   ></app-footer>
 </app-shell>
 
 <a
-  href="#"
+  [href]="path() + '#top'"
   class="scrollup"
   id="scroll-up"
   [class.show-scroll]="showScrollUp"

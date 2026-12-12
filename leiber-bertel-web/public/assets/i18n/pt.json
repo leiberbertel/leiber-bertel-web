@@ -117,5 +117,25 @@
       "11": "nov.",
       "12": "dez."
     }
+  },
+  "CASE": {
+    "BACK": "Voltar ao início",
+    "CONTEXT": "Contexto",
+    "PROBLEM": "Problema",
+    "ROLE": "Meu papel",
+    "DECISIONS": "Decisões técnicas",
+    "STACK": "Stack",
+    "RESULT": "Resultado",
+    "LINKS": "Links"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Mensagem enviada",
+    "TEXT": "Obrigado pelo contato. Responderei em breve.",
+    "BACK": "Voltar ao início"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Página não encontrada",
+    "TEXT": "A página que você procura não existe ou mudou de endereço.",
+    "BACK": "Ir para o início"
   }
 }

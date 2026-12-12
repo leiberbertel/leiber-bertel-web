@@ -2,34 +2,24 @@ import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
   HostListener,
+  computed,
   inject,
 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { filter, map } from 'rxjs';
+import { LANG_LABELS, SUPPORTED_LANGS, isLang, switchLangUrl } from './core/i18n/langs';
 import { I18nService } from './core/services/i18n.service';
 import { ThemeService } from './core/services/theme.service';
 import { AppShellComponent } from './layout/app-shell.component';
 import { IconComponent } from './shared/icons/icon.component';
-import { ContactComponent } from './features/contact/contact.component';
 import {
   FooterComponent,
   FooterLink,
   FooterSocial,
 } from './features/footer/footer.component';
-import { CONTENT_ES } from './content/content.es';
-import { ExperienceComponent } from './features/experience/experience.component';
-import { HeroComponent } from './features/hero/hero.component';
 import { NavComponent, NavLink } from './features/nav/nav.component';
-import {
-  PortfolioComponent,
-  PortfolioProject,
-} from './features/portfolio/portfolio.component';
-import { StackComponent } from './features/stack/stack.component';
-import { TeachingComponent } from './features/teaching/teaching.component';
-import {
-  TestimonialsComponent,
-  Testimonial,
-} from './features/testimonials/testimonials.component';
 
 @Component({
   selector: 'app-root',
@@ -38,14 +28,7 @@ import {
     AppShellComponent,
     RouterOutlet,
     NavComponent,
-    HeroComponent,
     TranslatePipe,
-    ExperienceComponent,
-    StackComponent,
-    TeachingComponent,
-    TestimonialsComponent,
-    PortfolioComponent,
-    ContactComponent,
     FooterComponent,
     IconComponent,
   ],
@@ -55,22 +38,28 @@ import {
 })
 export class AppComponent {
   readonly theme = inject(ThemeService);
+  private readonly router = inject(Router);
+  readonly language = inject(I18nService).lang;
   activeSection = 'home';
   showHeaderShadow = false;
   showScrollUp = false;
-  language = '';
 
-  languages = [
-    { code: 'es', label: 'Español' },
-    { code: 'en', label: 'English' },
-    { code: 'pt', label: 'Português' },
-    { code: 'fr', label: 'Français' },
-  ];
+  languages = SUPPORTED_LANGS.map((code) => ({ code, label: LANG_LABELS[code] }));
 
-  /** Typed content (spec ADR-4). Phase 4 picks it per language route. */
-  readonly content = CONTENT_ES;
+  /** Current path without query or fragment, the base for in-page links (see `withPath`). */
+  readonly path = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects.split(/[?#]/)[0]),
+    ),
+    { initialValue: '/' },
+  );
 
-  navLinks: NavLink[] = [
+  /** Section links point at the home page of the current language, from any page. */
+  readonly navLinksForLang = computed(() => withPath(this.navLinks, `/${this.language()}`));
+  readonly footerLinksForLang = computed(() => withPath(this.footerLinks, `/${this.language()}`));
+
+  private readonly navLinks: NavLink[] = [
     { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
     {
       id: 'portfolio',
@@ -93,52 +82,7 @@ export class AppComponent {
     },
   ];
 
-  testimonials: Testimonial[] = [
-    {
-      name: 'María González',
-      role: 'TESTIMONIALS.MESSAGES.0.ROLE',
-      message: 'TESTIMONIALS.MESSAGES.0.TEXT',
-    },
-    {
-      name: 'Carlos Díaz',
-      role: 'TESTIMONIALS.MESSAGES.1.ROLE',
-      message: 'TESTIMONIALS.MESSAGES.1.TEXT',
-    },
-    {
-      name: 'Ana Ruiz',
-      role: 'TESTIMONIALS.MESSAGES.2.ROLE',
-      message: 'TESTIMONIALS.MESSAGES.2.TEXT',
-    },
-  ];
-
-  projects: PortfolioProject[] = [
-    {
-      title: 'To Do List',
-      description: 'PORTFOLIO.PROJECTS.0.DESCRIPTION',
-      image: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/portfolio1.png',
-      alt: 'PORTFOLIO.PROJECTS.0.ALT',
-      link: 'https://github.com/leiberbertel/to_do_App',
-      cta: 'PORTFOLIO.CTA',
-    },
-    {
-      title: 'Tablero Financiero Interactivo',
-      description: 'PORTFOLIO.PROJECTS.1.DESCRIPTION',
-      image: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/portfolio2.png',
-      alt: 'PORTFOLIO.PROJECTS.1.ALT',
-      link: 'https://github.com/leiberbertel/financial_dashboard_dash',
-      cta: 'PORTFOLIO.CTA',
-    },
-    {
-      title: 'The Django Blogger',
-      description: 'PORTFOLIO.PROJECTS.2.DESCRIPTION',
-      image: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/portfolio3.png',
-      alt: 'PORTFOLIO.PROJECTS.2.ALT',
-      link: 'https://github.com/leiberbertel/dj-blogger',
-      cta: 'PORTFOLIO.CTA',
-    },
-  ];
-
-  footerLinks: FooterLink[] = [
+  private readonly footerLinks: FooterLink[] = [
     { label: 'NAV.EXPERIENCE', href: '#experience' },
     { label: 'NAV.PORTFOLIO', href: '#portfolio' },
     { label: 'NAV.CONTACT', href: '#contact' },
@@ -157,10 +101,6 @@ export class AppComponent {
     },
   ];
 
-  constructor(private i18n: I18nService) {
-    this.language = this.i18n.currentLang || 'es';
-  }
-
   @HostListener('window:scroll')
   onScroll() {
     const scrollY = window.scrollY;
@@ -176,8 +116,18 @@ export class AppComponent {
     });
   }
 
+  /** The language switcher opens the same page in the other language. */
   setLanguage(lang: string) {
-    this.i18n.use(lang);
-    this.language = this.i18n.currentLang || 'es';
+    if (isLang(lang) && lang !== this.language()) {
+      this.router.navigateByUrl(switchLangUrl(this.router.url, lang));
+    }
   }
+}
+
+/**
+ * With `<base href="/">` a bare `#about` resolves to `/#about` (the root redirect),
+ * so fragment links get the page path in front.
+ */
+function withPath<T extends { href: string }>(links: readonly T[], path: string): T[] {
+  return links.map((link) => (link.href.startsWith('#') ? { ...link, href: path + link.href } : link));
 }
