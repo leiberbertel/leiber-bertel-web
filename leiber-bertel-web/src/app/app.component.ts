@@ -16,7 +16,7 @@ import { AppShellComponent } from './layout/app-shell.component';
 import { IconComponent } from './shared/icons/icon.component';
 import { getContent } from './content';
 import { FooterComponent } from './features/footer/footer.component';
-import { NavComponent, NavLink } from './features/nav/nav.component';
+import { NavComponent } from './features/nav/nav.component';
 
 @Component({
   selector: 'app-root',
@@ -52,32 +52,7 @@ export class AppComponent {
     { initialValue: '/' },
   );
 
-  /** Section links point at the home page of the current language, from any page. */
-  readonly navLinksForLang = computed(() => withPath(this.navLinks, `/${this.language()}`));
   readonly content = computed(() => getContent(this.language()));
-
-  private readonly navLinks: NavLink[] = [
-    { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
-    {
-      id: 'portfolio',
-      href: '#portfolio',
-      label: 'NAV.PORTFOLIO',
-      icon: 'image',
-    },
-    {
-      id: 'experience',
-      href: '#experience',
-      label: 'NAV.EXPERIENCE',
-      icon: 'briefcase',
-    },
-    { id: 'stack', href: '#stack', label: 'NAV.STACK', icon: 'code' },
-    {
-      id: 'contact',
-      href: '#contact',
-      label: 'NAV.CONTACT',
-      icon: 'send',
-    },
-  ];
 
   @HostListener('window:scroll')
   onScroll() {
@@ -100,12 +75,4 @@ export class AppComponent {
       this.router.navigateByUrl(switchLangUrl(this.router.url, lang));
     }
   }
-}
-
-/**
- * With `<base href="/">` a bare `#about` resolves to `/#about` (the root redirect),
- * so fragment links get the page path in front.
- */
-function withPath<T extends { href: string }>(links: readonly T[], path: string): T[] {
-  return links.map((link) => (link.href.startsWith('#') ? { ...link, href: path + link.href } : link));
 }

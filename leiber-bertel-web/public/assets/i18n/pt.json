@@ -10,7 +10,10 @@
     "SCROLL_TOP": "Voltar ao topo",
     "SKIP": "Pular para o conteúdo",
     "EXPERIENCE": "Experiência",
-    "STACK": "Stack"
+    "STACK": "Stack",
+    "LABEL": "Principal",
+    "WORK": "Trabalhos",
+    "MENU": "Menu"
   },
   "HERO": {
     "TITLE": "Desenvolvedor Full-Stack e Móvel",

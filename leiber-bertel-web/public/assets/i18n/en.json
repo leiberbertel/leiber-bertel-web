@@ -10,7 +10,10 @@
     "SCROLL_TOP": "Back to top",
     "SKIP": "Skip to content",
     "EXPERIENCE": "Experience",
-    "STACK": "Stack"
+    "STACK": "Stack",
+    "LABEL": "Main",
+    "WORK": "Work",
+    "MENU": "Menu"
   },
   "HERO": {
     "TITLE": "Full-Stack and Mobile Developer",

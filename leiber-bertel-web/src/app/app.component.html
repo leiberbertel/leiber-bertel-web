@@ -2,10 +2,6 @@
   <app-nav
     shellHeader
     [dark]="theme.isDark()"
-    [showHeaderShadow]="showHeaderShadow"
-    [activeSection]="activeSection"
-    [links]="navLinksForLang()"
-    [homeHref]="'/' + language()"
     [language]="language()"
     [languages]="languages"
     (languageChange)="setLanguage($event)"
