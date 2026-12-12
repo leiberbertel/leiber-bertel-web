@@ -14,13 +14,7 @@
 
   <router-outlet />
 
-  <app-footer
-    shellFooter
-    title="Leiber Bertel"
-    [subtitle]="'HERO.TITLE' | translate"
-    [links]="footerLinksForLang()"
-    [socials]="footerSocials"
-  ></app-footer>
+  <app-footer shellFooter [profile]="content().profile" />
 </app-shell>
 
 <a

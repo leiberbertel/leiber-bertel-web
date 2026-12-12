@@ -69,28 +69,32 @@
     }
   },
   "CONTACT": {
-    "TITLE": "¡Hablemos!",
-    "SUBTITLE": "Mi bandeja de entrada siempre está abierta. <br />Si tienes alguna pregunta sobre mis servicios, o simplemente quieres saludarme<br />no dudes en contactarme.",
-    "LOCATION": {
-      "TITLE": "Ubicación",
-      "SUBTITLE": "Colombia - Medellín"
-    },
+    "TITLE": "Hablemos",
+    "INTRO": "¿Tienes un puesto, un proyecto o una pregunta? Escríbeme por LinkedIn o déjame un mensaje aquí.",
+    "LINKEDIN": "Escríbeme por LinkedIn",
     "FORM": {
+      "TITLE": "Envíame un mensaje",
+      "REQUIRED_NOTE": "Los campos con * son obligatorios.",
       "NAME": "Nombre",
-      "EMAIL": "Correo",
-      "REASON": "Proyecto",
+      "EMAIL": "Tu correo",
+      "REASON": "Asunto",
       "MESSAGE": "Mensaje",
-      "SUBMIT": "Enviar mensaje"
+      "SUBMIT": "Enviar mensaje",
+      "SUBMITTING": "Enviando…",
+      "TRAP": "No llenes este campo"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Advertencia",
-      "WARNING_TEXT": "Por favor completa todos los campos.",
-      "SUCCESS_TITLE": "¡Te escribiré pronto!",
-      "SUCCESS_TEXT": "Gracias por tu interés en contactarme."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Escribe tu nombre.",
+      "EMAIL_REQUIRED": "Escribe tu correo para poder responderte.",
+      "EMAIL_INVALID": "Revisa tu correo: parece incompleto.",
+      "REASON_REQUIRED": "Cuéntame el asunto en pocas palabras.",
+      "MESSAGE_REQUIRED": "Escribe tu mensaje.",
+      "TOO_LONG": "Usa como máximo {{max}} caracteres."
+    },
+    "SEND_ERROR": "No se pudo enviar el mensaje. Lo que escribiste sigue aquí: inténtalo de nuevo o escríbeme por LinkedIn."
   },
   "FOOTER": {
-    "COPY": "Hecho con⚡"
+    "PROFILES": "Perfiles"
   },
   "LINKS": {
     "LINKEDIN": "LinkedIn",
