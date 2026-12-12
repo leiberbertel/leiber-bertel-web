@@ -50,6 +50,14 @@ The current site is the Bedimcode template ported to Angular 19. It does not ref
 - **Removed:** Unicons CDN (replaced by inline SVG with only the icons used), SweetAlert2 (replaced by inline feedback) and Poppins via `@import` (replaced by the font chosen in the design step, self-hosted with `preload` and `font-display: swap`).
 - **Stays:** Formspree.
 
+### ADR-4: Content vs UI strings
+- **Context:** UI strings are translated with ngx-translate JSON files. The portfolio content (profile, cases, experience, stack, teaching, metrics) is structured, needs compile-time checks (for example, every metric has a source) and must be available at prerender (ADR-1).
+- **Options:**
+  - A) Everything in the JSON files, with runtime validation of the structure.
+  - B) UI strings in the JSON files, plus typed content in `content.{lang}.ts`.
+- **Decision:** **B.**
+- **Consequences:** phase 6 translates in two places, and both are checked: JSON key parity in CI, and each content file is typed as `PortfolioContent`, so a missing field fails the build. UI labels (section titles, buttons, link labels) never go in content files; links carry a `kind` and the UI takes the label from an i18n key.
+
 ## 4. Information architecture
 
 One page per language plus case study pages:
@@ -106,6 +114,7 @@ Context → problem → my role → technical decisions → stack → result (me
 - **FR makes business sense:** the Côte d'Ivoire case (French-speaking).
 - **CI check:** key parity across the 4 JSON files and no HTML inside translations (today `[innerHTML]` is used with `<br>`; it is removed).
 - Proper names and brand names with `translate="no"`.
+- **Two sources per language (ADR-4):** UI strings in `{lang}.json` and content in `content.{lang}.ts`; both are translated and checked.
 
 ## 7. Visual direction (decided with comps, not in this spec)
 
