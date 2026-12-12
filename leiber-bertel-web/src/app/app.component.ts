@@ -61,25 +61,19 @@ export class AppComponent {
 
   private readonly navLinks: NavLink[] = [
     { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
-    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'user' },
-    {
-      id: 'skills',
-      href: '#skills',
-      label: 'NAV.SKILLS',
-      icon: 'file-text',
-    },
-    {
-      id: 'services',
-      href: '#services',
-      label: 'NAV.SERVICES',
-      icon: 'briefcase',
-    },
     {
       id: 'portfolio',
       href: '#portfolio',
       label: 'NAV.PORTFOLIO',
       icon: 'image',
     },
+    {
+      id: 'experience',
+      href: '#experience',
+      label: 'NAV.EXPERIENCE',
+      icon: 'briefcase',
+    },
+    { id: 'stack', href: '#stack', label: 'NAV.STACK', icon: 'code' },
     {
       id: 'contact',
       href: '#contact',
@@ -89,7 +83,7 @@ export class AppComponent {
   ];
 
   private readonly footerLinks: FooterLink[] = [
-    { label: 'NAV.SERVICES', href: '#services' },
+    { label: 'NAV.EXPERIENCE', href: '#experience' },
     { label: 'NAV.PORTFOLIO', href: '#portfolio' },
     { label: 'NAV.CONTACT', href: '#contact' },
   ];

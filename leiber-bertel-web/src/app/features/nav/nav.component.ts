@@ -102,9 +102,8 @@ export interface NavLink {
             (click)="toggleTheme.emit()"
             >
             <app-icon name="moon" />
-            <span>{{
-              (dark ? 'NAV.THEME_LIGHT' : 'NAV.THEME_DARK') | translate
-            }}</span>
+            <!-- Constant label; aria-pressed carries the state (on = dark). -->
+            <span>{{ 'NAV.THEME_DARK' | translate }}</span>
           </button>
           @if (!navMenuOpen) {
             <button

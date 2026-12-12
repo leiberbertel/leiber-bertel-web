@@ -1,103 +1,28 @@
 {
   "NAV": {
     "HOME": "Início",
-    "ABOUT": "Sobre mim",
-    "SKILLS": "Habilidades",
-    "SERVICES": "Serviços",
     "PORTFOLIO": "Portfólio",
     "CONTACT": "Contato",
     "THEME_DARK": "Tema escuro",
-    "THEME_LIGHT": "Tema claro",
     "LANGUAGE": "Mudar idioma",
     "MENU_OPEN": "Abrir menu",
     "MENU_CLOSE": "Fechar menu",
     "SCROLL_TOP": "Voltar ao topo",
-    "SKIP": "Pular para o conteúdo"
+    "SKIP": "Pular para o conteúdo",
+    "EXPERIENCE": "Experiência",
+    "STACK": "Stack"
   },
   "HERO": {
-    "NAME": "Oi! Sou Leiber",
     "TITLE": "Desenvolvedor Full-Stack e Móvel",
-    "SUBTITLE": "Desenvolvedor Full-Stack e Móvel",
-    "DESCRIPTION": "Backend, Frontend e Apps Android/iOS. <br/>Arquitetura limpa.<br /> Foco no produto",
-    "CTA": "Fale comigo",
-    "SCROLL": "Role para baixo",
-    "IMAGE_ALT": "Foto de perfil de Leiber"
-  },
-  "ABOUT": {
-    "TITLE": "Conheça-me um pouco...",
-    "SUBTITLE": "Lema de vida",
-    "TAGLINE": "Nunca pare de aprender",
-    "DESCRIPTION": "Desenvolvedor de software full-stack e móvel com experiência na criação de aplicações robustas e escaláveis. Trabalho em backend, frontend e aplicações Android e iOS, com foco em arquitetura, qualidade e produto.",
-    "STATS": {
-      "EXPERIENCE": "Anos <br />de experiência",
-      "PROJECTS": "Projetos <br />concluídos",
-      "COMPANIES": "Empresas <br />onde atuei"
-    },
-    "CV": "Baixar CV"
-  },
-  "SKILLS": {
-    "TITLE": "Habilidades",
-    "SUBTITLE": "Meu nível técnico",
-    "CATEGORIES": {
-      "FRONTEND": {
-        "TITLE": "Desenvolvedor Frontend",
-        "SUBTITLE": "Mais de 2 anos"
-      },
-      "BACKEND": {
-        "TITLE": "Desenvolvedor Backend",
-        "SUBTITLE": "Mais de 2 anos"
-      },
-      "DATA": {
-        "TITLE": "Analista de dados",
-        "SUBTITLE": "Mais de 11 meses"
-      },
-      "MOBILE": {
-        "TITLE": "Desenvolvedor Móvel",
-        "SUBTITLE": "Mais de 8 meses"
-      }
-    }
-  },
-  "SERVICES": {
-    "TITLE": "Meus serviços",
-    "SUBTITLE": "Minhas diferentes facetas",
-    "VIEW_MORE": "Ver mais",
-    "CLOSE": "Fechar",
-    "FRONTEND": {
-      "TITLE": "Desenvolvedor <br />frontend",
-      "BULLETS": {
-        "0": "Projeto e desenvolvo interfaces modernas, claras e centradas na experiência do usuário.",
-        "1": "Construo aplicações web orientadas ao usuário, otimizando usabilidade, desempenho e acessibilidade.",
-        "2": "Traduzo necessidades de negócio em soluções visuais funcionais e eficientes.",
-        "3": "Melhoro e mantenho interfaces existentes para oferecer uma melhor experiência a usuários e clientes."
-      }
-    },
-    "BACKEND": {
-      "TITLE": "Desenvolvedor <br />backend",
-      "BULLETS": {
-        "0": "Projeto e desenvolvo a lógica de negócio e a arquitetura que suporta aplicações escaláveis.",
-        "1": "Implemento soluções seguras e sustentáveis, preparadas para crescer a longo prazo.",
-        "2": "Otimizo serviços e APIs para melhorar desempenho, estabilidade e eficiência.",
-        "3": "Gerencio o armazenamento e processamento de dados garantindo integridade e disponibilidade."
-      }
-    },
-    "MOBILE": {
-      "TITLE": "Desenvolvedor <br />Mobile",
-      "BULLETS": {
-        "0": "Projetar e implementar arquiteturas escaláveis utilizando Clean Architecture e padrões BLoC/MVVM para Flutter e Kotlin.",
-        "1": "Monitorar a estabilidade e o desempenho do aplicativo por meio do Firebase Crashlytics para resolver proativamente problemas em tempo de execução e ANRs.",
-        "2": "Orquestrar todo o processo de publicação na Apple App Store e Google Play Store, garantindo conformidade com as diretrizes das plataformas.",
-        "3": "Desenvolver uma estratégia abrangente de testes que inclua testes Unitários, de Integração e de Usabilidade para garantir uma UI/UX de alta qualidade.",
-        "4": "Integrar serviços em nuvem do Firebase para aprimorar a sincronização de dados em tempo real e os recursos de engajamento do usuário."
-      }
-    },
-    "DATA": {
-      "TITLE": "Analista <br />de dados",
-      "BULLETS": {
-        "0": "Extrair e processar todo tipo de dados.",
-        "1": "Analisar os dados com as ferramentas adequadas.",
-        "2": "Gerar relatórios com as informações relevantes.",
-        "3": "Compartilhar com a direção os resultados obtidos."
-      }
+    "VIEW_WORK": "Ver trabalho",
+    "ACTIONS": "Ações",
+    "STACK": "Stack principal",
+    "PROFILES": "Perfis",
+    "FACTS": {
+      "NOW": "Hoje",
+      "BASE": "Base",
+      "AVAILABILITY": "Disponibilidade",
+      "SINCE": "desde"
     }
   },
   "TESTIMONIALS": {
@@ -115,68 +40,6 @@
       "2": {
         "ROLE": "Data Analyst",
         "TEXT": "Seu apoio em visualizações e dashboards nos ajudou a comunicar descobertas importantes."
-      }
-    }
-  },
-  "QUALIFICATION": {
-    "TITLE": "Formação",
-    "SUBTITLE": "Minha trajetória pessoal",
-    "TABS": {
-      "EDUCATION": "Educação",
-      "WORK": "Trabalho"
-    },
-    "EDUCATION": {
-      "BACHELOR": {
-        "TITLE": "Ensino médio em ciências",
-        "SUBTITLE": "Colômbia - Colegio Álvaro Araujo Noguera",
-        "CALENDAR": "2018 - 2020"
-      },
-      "BACKEND": {
-        "TITLE": "Backend Developer com Python e Django",
-        "SUBTITLE": "Colômbia - Platzi",
-        "CALENDAR": "2021 - 2023"
-      },
-      "FULLSTACK": {
-        "TITLE": "Desenvolvimento Full-Stack com Java + Spring",
-        "SUBTITLE": "Colômbia - Oracle Next Education",
-        "CALENDAR": "2022 - 2023"
-      },
-      "SOFTWARE": {
-        "TITLE": "Técnico em Programação de Software",
-        "SUBTITLE": "Colômbia - SENA",
-        "CALENDAR": "2023 - 2024"
-      },
-      "UNIVERSITY": {
-        "TITLE": "Bacharelado em Engenharia de Software",
-        "SUBTITLE": "Colômbia - Politécnico Grancolombiano",
-        "CALENDAR": "2025 - 2027"
-      }
-    },
-    "WORK": {
-      "BIZAGI": {
-        "TITLE": "Desenvolvedor Full Stack",
-        "SUBTITLE": "Bizagi - Remoto",
-        "CALENDAR": "2026 - Atualmente"
-      },
-      "SOFTWARE": {
-        "TITLE": "Desenvolvedor de Software (Mobile e Web)",
-        "SUBTITLE": "Quipux - Medellín, Antioquia",
-        "CALENDAR": "2023 - 2026"
-      },
-      "FULLSTACK": {
-        "TITLE": "Developer full-stack",
-        "SUBTITLE": "Autônomo - Medellín, Antioquia",
-        "CALENDAR": "2022 - 2023"
-      },
-      "LOGISTICS": {
-        "TITLE": "Operador de Logística",
-        "SUBTITLE": "Utah Textil - Colômbia, Antioquia",
-        "CALENDAR": "2021 - 2022"
-      },
-      "ADMIN": {
-        "TITLE": "Operador Administrativo",
-        "SUBTITLE": "Sistervarly - Colômbia, Cesar",
-        "CALENDAR": "2019 - 2021"
       }
     }
   },
@@ -228,6 +91,32 @@
   },
   "FOOTER": {
     "COPY": "Feito com⚡"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Experiência",
+    "PRESENT": "atual"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Ensino e comunidade"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "jan.",
+      "02": "fev.",
+      "03": "mar.",
+      "04": "abr.",
+      "05": "mai.",
+      "06": "jun.",
+      "07": "jul.",
+      "08": "ago.",
+      "09": "set.",
+      "10": "out.",
+      "11": "nov.",
+      "12": "dez."
+    }
   },
   "CASE": {
     "BACK": "Voltar ao início",
