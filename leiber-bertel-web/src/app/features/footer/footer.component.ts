@@ -23,7 +23,7 @@ export interface FooterSocial {
       <div class="footer__bg">
         <div class="footer__container container grid">
           <div>
-            <h1 class="footer__title">{{ title }}</h1>
+            <p class="footer__title">{{ title }}</p>
             <span class="footer__subtitle">{{ subtitle }}</span>
           </div>
 

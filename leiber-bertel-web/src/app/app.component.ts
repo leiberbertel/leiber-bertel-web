@@ -10,31 +10,22 @@ import { I18nService } from './core/services/i18n.service';
 import { ThemeService } from './core/services/theme.service';
 import { AppShellComponent } from './layout/app-shell.component';
 import { IconComponent } from './shared/icons/icon.component';
-import { AboutComponent, AboutData } from './features/about/about.component';
 import { ContactComponent } from './features/contact/contact.component';
 import {
   FooterComponent,
   FooterLink,
   FooterSocial,
 } from './features/footer/footer.component';
-import { HeroComponent, HeroData } from './features/hero/hero.component';
+import { CONTENT_ES } from './content/content.es';
+import { ExperienceComponent } from './features/experience/experience.component';
+import { HeroComponent } from './features/hero/hero.component';
 import { NavComponent, NavLink } from './features/nav/nav.component';
 import {
   PortfolioComponent,
   PortfolioProject,
 } from './features/portfolio/portfolio.component';
-import {
-  QualificationComponent,
-  QualificationItem,
-} from './features/qualification/qualification.component';
-import {
-  ServicesComponent,
-  ServiceCard,
-} from './features/services/services.component';
-import {
-  SkillsComponent,
-  SkillCategory,
-} from './features/skills/skills.component';
+import { StackComponent } from './features/stack/stack.component';
+import { TeachingComponent } from './features/teaching/teaching.component';
 import {
   TestimonialsComponent,
   Testimonial,
@@ -48,11 +39,10 @@ import {
     RouterOutlet,
     NavComponent,
     HeroComponent,
-    AboutComponent,
     TranslatePipe,
-    SkillsComponent,
-    QualificationComponent,
-    ServicesComponent,
+    ExperienceComponent,
+    StackComponent,
+    TeachingComponent,
     TestimonialsComponent,
     PortfolioComponent,
     ContactComponent,
@@ -77,21 +67,11 @@ export class AppComponent {
     { code: 'fr', label: 'Français' },
   ];
 
+  /** Typed content (spec ADR-4). Phase 4 picks it per language route. */
+  readonly content = CONTENT_ES;
+
   navLinks: NavLink[] = [
     { id: 'home', href: '#home', label: 'NAV.HOME', icon: 'home' },
-    { id: 'about', href: '#about', label: 'NAV.ABOUT', icon: 'user' },
-    {
-      id: 'skills',
-      href: '#skills',
-      label: 'NAV.SKILLS',
-      icon: 'file-text',
-    },
-    {
-      id: 'services',
-      href: '#services',
-      label: 'NAV.SERVICES',
-      icon: 'briefcase',
-    },
     {
       id: 'portfolio',
       href: '#portfolio',
@@ -99,213 +79,17 @@ export class AppComponent {
       icon: 'image',
     },
     {
+      id: 'experience',
+      href: '#experience',
+      label: 'NAV.EXPERIENCE',
+      icon: 'briefcase',
+    },
+    { id: 'stack', href: '#stack', label: 'NAV.STACK', icon: 'code' },
+    {
       id: 'contact',
       href: '#contact',
       label: 'NAV.CONTACT',
       icon: 'send',
-    },
-  ];
-
-  heroData: HeroData = {
-    name: 'HERO.NAME',
-    title: 'HERO.TITLE',
-    subtitle: 'HERO.SUBTITLE',
-    description: 'HERO.DESCRIPTION',
-    ctaLabel: 'HERO.CTA',
-    ctaHref: '#contact',
-    scrollLabel: 'HERO.SCROLL',
-    scrollHref: '#about',
-    imageSrc: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/perfil.png',
-    imageAlt: 'HERO.IMAGE_ALT',
-    social: [
-      {
-        icon: 'linkedin',
-        href: 'https://www.linkedin.com/in/leiber-bertel/',
-        label: 'LinkedIn',
-      },
-      {
-        icon: 'graduation-cap',
-        href: 'https://platzi.com/p/leiberbertel/',
-        label: 'Platzi',
-      },
-      {
-        icon: 'github',
-        href: 'https://github.com/leiberbertel',
-        label: 'GitHub',
-      },
-    ],
-  };
-
-  aboutData: AboutData = {
-    image: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/img/about.jpeg',
-    description: 'ABOUT.DESCRIPTION',
-    stats: [
-      { value: '03+', label: 'ABOUT.STATS.EXPERIENCE' },
-      { value: '30+', label: 'ABOUT.STATS.PROJECTS' },
-      { value: '02+', label: 'ABOUT.STATS.COMPANIES' },
-    ],
-    cvLink: 'https://plhmjzol7fhqdza8.public.blob.vercel-storage.com/pdf/leiber_bertel_curriculum.pdf',
-    cvLabel: 'ABOUT.CV',
-  };
-
-  skillsCategories: SkillCategory[] = [
-    {
-      id: 'backend',
-      title: 'SKILLS.CATEGORIES.BACKEND.TITLE',
-      subtitle: 'SKILLS.CATEGORIES.BACKEND.SUBTITLE',
-      icon: 'server',
-      skills: [
-        { name: 'Python', level: '80%', barClass: 'skills__python' },
-        { name: 'Django', level: '70%', barClass: 'skills__django' },
-        { name: 'Java', level: '90%', barClass: 'skills__html' },
-        { name: 'MySQL', level: '75%', barClass: 'skills__mysql' },
-        { name: 'Node.js', level: '70%', barClass: 'skills__aws' },
-        { name: 'Spring framework', level: '70%', barClass: 'skills__aws' },
-        { name: 'MongoDB', level: '70%', barClass: 'skills__aws' },
-        { name: 'Docker', level: '70%', barClass: 'skills__js' },
-      ],
-    },
-    {
-      id: 'frontend',
-      title: 'SKILLS.CATEGORIES.FRONTEND.TITLE',
-      subtitle: 'SKILLS.CATEGORIES.FRONTEND.SUBTITLE',
-      icon: 'braces',
-      skills: [
-        { name: 'HTML', level: '90%', barClass: 'skills__html' },
-        { name: 'CSS', level: '75%', barClass: 'skills__css' },
-        { name: 'JavaScript', level: '90%', barClass: 'skills__python' },
-        { name: 'Vue', level: '70%', barClass: 'skills__vue' },
-        { name: 'Angular', level: '90%', barClass: 'skills__vue' },
-        { name: 'Git & Github', level: '90%', barClass: 'skills__git' },
-      ],
-    },
-    {
-      id: 'mobile',
-      title: 'SKILLS.CATEGORIES.MOBILE.TITLE',
-      subtitle: 'SKILLS.CATEGORIES.MOBILE.SUBTITLE',
-      icon: 'smartphone',
-      skills: [
-        { name: 'Flutter', level: '80%', barClass: 'skills__flutter' },
-        { name: 'Kotlin', level: '70%', barClass: 'skills__kotlin' },
-        {
-          name: 'Jetpack Compose',
-          level: '65%',
-          barClass: 'skills__jetpackcompose',
-        },
-        {
-          name: 'Firebase Crashlytics',
-          level: '70%',
-          barClass: 'skills__firebaseCrashlytics',
-        },
-      ],
-    },
-  ];
-
-  education: QualificationItem[] = [
-    {
-      title: 'QUALIFICATION.EDUCATION.UNIVERSITY.TITLE',
-      subtitle: 'QUALIFICATION.EDUCATION.UNIVERSITY.SUBTITLE',
-      calendar: 'QUALIFICATION.EDUCATION.UNIVERSITY.CALENDAR',
-      start: 2025,
-      end: 2027,
-    },
-    {
-      title: 'QUALIFICATION.EDUCATION.BACHELOR.TITLE',
-      subtitle: 'QUALIFICATION.EDUCATION.BACHELOR.SUBTITLE',
-      calendar: 'QUALIFICATION.EDUCATION.BACHELOR.CALENDAR',
-      start: 2018,
-      end: 2020,
-    },
-    {
-      title: 'QUALIFICATION.EDUCATION.BACKEND.TITLE',
-      subtitle: 'QUALIFICATION.EDUCATION.BACKEND.SUBTITLE',
-      calendar: 'QUALIFICATION.EDUCATION.BACKEND.CALENDAR',
-      start: 2021,
-      end: 2023,
-    },
-    {
-      title: 'QUALIFICATION.EDUCATION.FULLSTACK.TITLE',
-      subtitle: 'QUALIFICATION.EDUCATION.FULLSTACK.SUBTITLE',
-      calendar: 'QUALIFICATION.EDUCATION.FULLSTACK.CALENDAR',
-      start: 2022,
-      end: 2023,
-    },
-    {
-      title: 'QUALIFICATION.EDUCATION.SOFTWARE.TITLE',
-      subtitle: 'QUALIFICATION.EDUCATION.SOFTWARE.SUBTITLE',
-      calendar: 'QUALIFICATION.EDUCATION.SOFTWARE.CALENDAR',
-      start: 2023,
-      end: 2024,
-    },
-  ];
-
-  work: QualificationItem[] = [
-    {
-      title: 'QUALIFICATION.WORK.BIZAGI.TITLE',
-      subtitle: 'QUALIFICATION.WORK.BIZAGI.SUBTITLE',
-      calendar: 'QUALIFICATION.WORK.BIZAGI.CALENDAR',
-      start: 2026,
-      end: null,
-    },
-    {
-      title: 'QUALIFICATION.WORK.SOFTWARE.TITLE',
-      subtitle: 'QUALIFICATION.WORK.SOFTWARE.SUBTITLE',
-      calendar: 'QUALIFICATION.WORK.SOFTWARE.CALENDAR',
-      start: 2023,
-      end: 2026,
-    },
-    {
-      title: 'QUALIFICATION.WORK.FULLSTACK.TITLE',
-      subtitle: 'QUALIFICATION.WORK.FULLSTACK.SUBTITLE',
-      calendar: 'QUALIFICATION.WORK.FULLSTACK.CALENDAR',
-      start: 2022,
-      end: 2023,
-    },
-    {
-      title: 'QUALIFICATION.WORK.LOGISTICS.TITLE',
-      subtitle: 'QUALIFICATION.WORK.LOGISTICS.SUBTITLE',
-      calendar: 'QUALIFICATION.WORK.LOGISTICS.CALENDAR',
-      start: 2021,
-      end: 2022,
-    },
-    {
-      title: 'QUALIFICATION.WORK.ADMIN.TITLE',
-      subtitle: 'QUALIFICATION.WORK.ADMIN.SUBTITLE',
-      calendar: 'QUALIFICATION.WORK.ADMIN.CALENDAR',
-      start: 2019,
-      end: 2021,
-    },
-  ];
-
-  services: ServiceCard[] = [
-    {
-      icon: 'code',
-      title: 'SERVICES.FRONTEND.TITLE',
-      bullets: [
-        'SERVICES.FRONTEND.BULLETS.0',
-        'SERVICES.FRONTEND.BULLETS.1',
-        'SERVICES.FRONTEND.BULLETS.2',
-        'SERVICES.FRONTEND.BULLETS.3',
-      ],
-    },
-    {
-      icon: 'server',
-      title: 'SERVICES.BACKEND.TITLE',
-      bullets: [
-        'SERVICES.BACKEND.BULLETS.0',
-        'SERVICES.BACKEND.BULLETS.1',
-        'SERVICES.BACKEND.BULLETS.2',
-        'SERVICES.BACKEND.BULLETS.3',
-      ],
-    },
-    {
-      icon: 'smartphone',
-      title: 'SERVICES.MOBILE.TITLE',
-      bullets: [
-        'SERVICES.MOBILE.BULLETS.0',
-        'SERVICES.MOBILE.BULLETS.1',
-        'SERVICES.MOBILE.BULLETS.2',
-      ],
     },
   ];
 
@@ -355,7 +139,7 @@ export class AppComponent {
   ];
 
   footerLinks: FooterLink[] = [
-    { label: 'NAV.SERVICES', href: '#services' },
+    { label: 'NAV.EXPERIENCE', href: '#experience' },
     { label: 'NAV.PORTFOLIO', href: '#portfolio' },
     { label: 'NAV.CONTACT', href: '#contact' },
   ];
