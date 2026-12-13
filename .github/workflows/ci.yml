@@ -13,12 +13,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  # The repo pins no Node version (.nvmrc or engines) and Vercel's project setting is not
-  # visible from the repo. 24.x is the LTS inside Angular 19's supported range
-  # (^18.19.1 || ^20.11.1 || >=22) and the one the checks were developed on.
-  NODE_VERSION: 24
-
 defaults:
   run:
     working-directory: leiber-bertel-web
@@ -33,7 +27,8 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          # Same major as `engines.node` in package.json, which Vercel builds with.
+          node-version-file: leiber-bertel-web/.nvmrc
           cache: npm
           cache-dependency-path: leiber-bertel-web/package-lock.json
 

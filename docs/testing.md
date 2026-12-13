@@ -2,7 +2,9 @@
 
 Every pull request to `development` or `main` runs `.github/workflows/ci.yml`: unit tests, the
 production build (with its postbuild checks), then E2E, axe and Lighthouse against the static build
-served locally. Each gate below can be run the same way on your machine, from `leiber-bertel-web/`:
+served locally. Each gate below can be run the same way on your machine, from `leiber-bertel-web/`,
+with Node 24 (`nvm use` reads `.nvmrc`). CI reads the same `.nvmrc`, and Vercel builds with the
+major in `engines.node` of `package.json`; change both together.
 
 ```bash
 npm ci
