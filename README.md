@@ -17,6 +17,7 @@ Personal portfolio migrated from plain HTML/CSS/JS to Angular 19 with standalone
 - npm run build: generates the production build in `dist/`.
 - npm test: runs Angular unit tests.
 - npm run watch: incremental build for development.
+- npm run e2e / npm run lhci: E2E, accessibility and Lighthouse checks against the build; see [docs/testing.md](docs/testing.md).
 
 ## Key Features
 - Responsive navigation with hamburger menu, scroll shadow, and back-to-top button.
