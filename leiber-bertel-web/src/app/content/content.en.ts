@@ -133,8 +133,9 @@ export const CONTENT_EN: PortfolioContent = {
       decisions: [
         'An AI agent system to carry out the redesign and the migration.',
         'Native Kotlin with Jetpack Compose for the UI.',
+        'Local storage with SQLite for frequent lookups: faster responses, available without depending on the network.',
       ],
-      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'AI agents'],
+      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'AI agents'],
       result: 'The migration, estimated at 3 weeks, was done in 1.',
       metric: { value: '3 → 1 weeks', label: 'against the migration estimate', source: 'owner' },
       confidentialityNote: 'Distributed as an APK outside the app stores: description only, no screenshots.',
@@ -156,6 +157,7 @@ export const CONTENT_EN: PortfolioContent = {
       decisions: [
         'Native Kotlin with Jetpack Compose for the UI.',
         'NFC lookups of titles and other documents on the Famoco devices used in Côte d’Ivoire.',
+        'Resilient integration with an external national service that failed often: timeouts, retries and a circuit breaker so its errors stayed isolated, the rest of the app kept working and users got clear feedback.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Documents are looked up by reading them over NFC on Famoco devices in Côte d’Ivoire.',

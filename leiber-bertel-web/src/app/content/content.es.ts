@@ -137,8 +137,9 @@ export const CONTENT_ES: PortfolioContent = {
       decisions: [
         'Un sistema de agentes de IA para hacer el rediseño y la migración.',
         'Kotlin nativo con Jetpack Compose para la interfaz.',
+        'Almacenamiento local con SQLite para consultas frecuentes: respuestas más rápidas y disponibles sin depender de la red.',
       ],
-      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'Agentes de IA'],
+      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'Agentes de IA'],
       result: 'La migración, estimada en 3 semanas, quedó lista en 1.',
       metric: { value: '3 → 1 semanas', label: 'en el tiempo estimado de la migración', source: 'owner' },
       confidentialityNote:
@@ -161,6 +162,7 @@ export const CONTENT_ES: PortfolioContent = {
       decisions: [
         'Kotlin nativo con Jetpack Compose para la interfaz.',
         'Consulta por NFC de títulos y otros documentos en los dispositivos Famoco que se usan en Costa de Marfil.',
+        'Integración resiliente con un servicio externo nacional que fallaba con frecuencia: timeouts, reintentos y circuit breaker para que sus errores quedaran aislados, el resto de la app siguiera funcionando y el usuario recibiera un aviso claro.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Los documentos se consultan leyéndolos por NFC desde los dispositivos Famoco en Costa de Marfil.',
