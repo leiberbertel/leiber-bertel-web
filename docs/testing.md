@@ -20,8 +20,11 @@ npx playwright install chromium   # once, or after a Playwright upgrade
 | Performance | `npm run lhci`, then `node scripts/lhci-summary.mjs` | the budgets below |
 
 E2E, axe and Lighthouse need a fresh `npm run build`: they test `dist/leiber-bertel-web/browser`.
-They start `scripts/serve-dist.mjs`, which serves it the way Vercel does with `vercel.json` (no
-trailing slash, `404.html` for unknown paths, gzip). To browse the build yourself:
+They start `scripts/serve-dist.mjs`, which serves it the way Vercel does: it follows the `routes`
+in `vercel.json` (no trailing slash, `404.html` with status 404 for unknown paths), then appends
+the Angular preset's SPA fallback to `/index.html` that Vercel adds on its own, and gzips. So a
+missing 404 catch-all in `vercel.json` fails the E2E tests here as it would serve 200 in
+production. To browse the build yourself:
 `npm run serve:dist` (http://localhost:4300).
 
 ## E2E (`e2e/*.spec.ts`)
@@ -31,7 +34,8 @@ Playwright, Chromium only. Selectors are roles and the UI strings come from
 with route interception; the real endpoint is never called.
 
 - `routing.spec.ts`: `/` redirects by browser language (es, en); an unknown path shows the 404 page
-  and keeps its URL; home in es and en has one H1 and the work section; a case tile opens its case
+  and keeps its URL; unknown paths answer HTTP 404 with a noindex not-found page while sitemap,
+  robots and pages answer 200; home in es and en has one H1 and the work section; a case tile opens its case
   page; the language switcher keeps the same page.
 - `header.spec.ts`: mobile menu opens, Escape closes it and returns focus; the theme persists across
   reload and `data-theme` is already right when `<body>` is parsed (no flash).
