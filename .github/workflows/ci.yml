@@ -106,5 +106,7 @@ jobs:
         with:
           name: lighthouse-reports
           path: leiber-bertel-web/.lighthouseci/
+          # The folder starts with a dot, which upload-artifact skips by default.
+          include-hidden-files: true
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: error
