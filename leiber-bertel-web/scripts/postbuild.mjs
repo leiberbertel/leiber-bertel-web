@@ -7,6 +7,7 @@
 //   section titles and their own content (description), not a copy of the Spanish page.
 // - robots.txt: allows everything and points at the sitemap.
 // - 404.html: the prerendered /404 page, served by Vercel for unknown URLs.
+// - Google Search Console verification file: present at the root with its exact content.
 // - The language redirect goes into the prerendered `/` only, and the build fails if any other
 //   page (404.html included) could redirect, or if the redirect picks the wrong language.
 import { existsSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -198,4 +199,11 @@ for (const file of others.filter((f) => existsSync(f))) {
   if (marker) throw new Error(`postbuild: ${relative(OUT, file)} contains a redirect (${marker})`);
 }
 
-console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html, root redirect checked`);
+// Search Console verifies the site by fetching this file; deleting or editing it drops the verification.
+const GOOGLE_VERIFICATION = 'google3c95d9fec209bff8.html';
+const googleFile = join(OUT, GOOGLE_VERIFICATION);
+if (!existsSync(googleFile) || readFileSync(googleFile, 'utf8') !== `google-site-verification: ${GOOGLE_VERIFICATION}`) {
+  throw new Error(`postbuild: ${GOOGLE_VERIFICATION} is missing or changed; Search Console needs it verbatim`);
+}
+
+console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html, root redirect, Search Console file checked`);

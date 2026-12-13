@@ -36,3 +36,4 @@ Personal portfolio migrated from plain HTML/CSS/JS to Angular 19 with standalone
 ## Deployment Notes
 - The production output is located in `leiber-bertel-web/dist/` after running `npm run build`.
 - If you add or change text, update the four translations in `public/assets/i18n/`.
+- Keep `public/google3c95d9fec209bff8.html` exactly as is: Google Search Console fetches it to verify the site, so removing or editing it loses the verification (`scripts/postbuild.mjs` fails the build if it changes).
