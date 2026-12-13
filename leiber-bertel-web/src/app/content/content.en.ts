@@ -156,7 +156,7 @@ export const CONTENT_EN: PortfolioContent = {
       decisions: [
         'Native Kotlin with Jetpack Compose for the UI.',
         'NFC lookups of titles and other documents on the Famoco devices used in Côte d’Ivoire.',
-        'Integration with an external national service that failed often, built to fail gracefully: its errors stayed isolated, the rest of the app kept working and users got clear feedback.',
+        'Resilient integration with an external national service that failed often: timeouts, retries and a circuit breaker so its errors stayed isolated, the rest of the app kept working and users got clear feedback.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Documents are looked up by reading them over NFC on Famoco devices in Côte d’Ivoire.',
