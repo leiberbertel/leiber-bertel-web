@@ -11,6 +11,7 @@ import { I18nService } from '../../core/services/i18n.service';
     <section class="section">
       <h1>{{ 'NOT_FOUND.TITLE' | translate }}</h1>
       <p>{{ 'NOT_FOUND.TEXT' | translate }}</p>
+      <img src="/assets/probe.png" width="1" height="1" />
       <p>
         <a [href]="'/' + lang()">{{ 'NOT_FOUND.BACK' | translate }}</a>
       </p>

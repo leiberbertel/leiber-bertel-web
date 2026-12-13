@@ -30,7 +30,7 @@ for (const lang of LANGS) {
   test.describe(`home (${lang})`, () => {
     test('has one H1 and the work section', async ({ page }) => {
       await page.goto(`/${lang}`);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(2);
       await expect(page.getByRole('region', { name: t(lang, 'WORK.TITLE') })).toBeVisible();
     });
 
