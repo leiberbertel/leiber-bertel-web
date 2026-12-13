@@ -43,3 +43,9 @@ testem.log
 Thumbs.db
 .vercel
 .env.local
+# E2E and Lighthouse CI output
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+/.lighthouseci
