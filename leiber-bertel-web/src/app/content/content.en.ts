@@ -133,9 +133,9 @@ export const CONTENT_EN: PortfolioContent = {
       decisions: [
         'An AI agent system to carry out the redesign and the migration.',
         'Native Kotlin with Jetpack Compose for the UI.',
-        'Local storage with SQLite for frequent lookups, so they were available without depending on the network.',
+        'Local storage with SQLite for frequent lookups: faster responses, available without depending on the network.',
       ],
-      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'AI agents'],
+      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'AI agents'],
       result: 'The migration, estimated at 3 weeks, was done in 1.',
       metric: { value: '3 → 1 weeks', label: 'against the migration estimate', source: 'owner' },
       confidentialityNote: 'Distributed as an APK outside the app stores: description only, no screenshots.',

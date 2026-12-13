@@ -137,9 +137,9 @@ export const CONTENT_ES: PortfolioContent = {
       decisions: [
         'Un sistema de agentes de IA para hacer el rediseño y la migración.',
         'Kotlin nativo con Jetpack Compose para la interfaz.',
-        'Almacenamiento local con SQLite para consultas frecuentes, de modo que estuvieran disponibles sin depender de la red.',
+        'Almacenamiento local con SQLite para consultas frecuentes: respuestas más rápidas y disponibles sin depender de la red.',
       ],
-      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'Agentes de IA'],
+      stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'Agentes de IA'],
       result: 'La migración, estimada en 3 semanas, quedó lista en 1.',
       metric: { value: '3 → 1 semanas', label: 'en el tiempo estimado de la migración', source: 'owner' },
       confidentialityNote:
