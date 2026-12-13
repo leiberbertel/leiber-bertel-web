@@ -45,10 +45,14 @@ test.describe('unknown paths answer HTTP 404 with a noindex not-found page', () 
   }
 });
 
-test('pages, sitemap.xml and robots.txt answer 200', async ({ request }) => {
-  for (const path of ['/es', '/en/contact/sent', '/sitemap.xml', '/robots.txt', '/404.html']) {
+const GOOGLE_VERIFICATION = 'google3c95d9fec209bff8.html';
+
+test('pages, sitemap.xml, robots.txt and root files answer 200', async ({ request }) => {
+  for (const path of ['/es', '/en/contact/sent', '/sitemap.xml', '/robots.txt', '/404.html', `/${GOOGLE_VERIFICATION}`]) {
     expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
   }
+  const google = await request.get(`/${GOOGLE_VERIFICATION}`, { maxRedirects: 0 });
+  expect(await google.text()).toBe(`google-site-verification: ${GOOGLE_VERIFICATION}`);
 });
 
 for (const lang of LANGS) {

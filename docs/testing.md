@@ -35,8 +35,8 @@ with route interception; the real endpoint is never called.
 
 - `routing.spec.ts`: `/` redirects by browser language (es, en); an unknown path shows the 404 page
   and keeps its URL; unknown paths answer HTTP 404 with a noindex not-found page while sitemap,
-  robots and pages answer 200; home in es and en has one H1 and the work section; a case tile opens its case
-  page; the language switcher keeps the same page.
+  robots, pages and the Google verification file answer 200; home in es and en has one H1 and the
+  work section; a case tile opens its case page; the language switcher keeps the same page.
 - `header.spec.ts`: mobile menu opens, Escape closes it and returns focus; the theme persists across
   reload and `data-theme` is already right when `<body>` is parsed (no flash).
 - `contact.spec.ts`: per-field validation, mocked success to `/{lang}/contact/sent`, mocked failure
