@@ -133,6 +133,7 @@ export const CONTENT_EN: PortfolioContent = {
       decisions: [
         'An AI agent system to carry out the redesign and the migration.',
         'Native Kotlin with Jetpack Compose for the UI.',
+        'Local storage with SQLite for frequent lookups, so they were available without depending on the network.',
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'Android', 'AI agents'],
       result: 'The migration, estimated at 3 weeks, was done in 1.',
