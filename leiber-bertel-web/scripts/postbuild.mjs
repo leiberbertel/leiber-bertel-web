@@ -6,7 +6,9 @@
 //   language is indexable (only contact/sent is noindex); EN/PT/FR pages show no Spanish
 //   section titles and their own content (description), not a copy of the Spanish page.
 // - robots.txt: allows everything and points at the sitemap.
-// - 404.html: the prerendered /404 page, served by Vercel for unknown URLs.
+// - 404.html: the prerendered /404 page (noindex, not-found title), served by Vercel with a 404
+//   status for unknown URLs through the catch-all at the end of vercel.json `routes`.
+// - Google Search Console verification file: present at the root with its exact content.
 // - The language redirect goes into the prerendered `/` only, and the build fails if any other
 //   page (404.html included) could redirect, or if the redirect picks the wrong language.
 import { existsSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -152,6 +154,24 @@ if (!existsSync(notFound)) throw new Error('postbuild: /404 was not prerendered'
 renameSync(notFound, join(OUT, '404.html'));
 rmSync(join(OUT, '404'), { recursive: true });
 
+// 404.html must never be indexed, and Vercel must serve it with a 404 status: the Angular preset
+// (detected from package.json even with `"framework": null`) appends a catch-all to /index.html
+// after the filesystem, so vercel.json has to catch unknown paths first.
+const notFoundHtml = readFileSync(join(OUT, '404.html'), 'utf8');
+const notFoundRobots = attr(tags(notFoundHtml, 'meta name="robots"')[0] ?? '', 'content') ?? '';
+if (!notFoundRobots.includes('noindex')) throw new Error('postbuild: 404.html must be noindex');
+const notFoundTitle = notFoundHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+if (!text(notFoundTitle).startsWith(t('es', 'NOT_FOUND.TITLE'))) {
+  throw new Error(`postbuild: 404.html has the title "${notFoundTitle}", not the not-found title`);
+}
+const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const routes = vercel.routes ?? [];
+const fsIndex = routes.findIndex((r) => r.handle === 'filesystem');
+const catchAll = routes.at(-1);
+if (fsIndex === -1 || fsIndex !== routes.length - 2 || catchAll.status !== 404 || catchAll.dest !== '/404.html') {
+  throw new Error('postbuild: vercel.json routes must end with { handle: filesystem } and a 404 catch-all to /404.html');
+}
+
 const sitemap = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
 const SITEMAP_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 if (!sitemap.startsWith(SITEMAP_HEAD)) {
@@ -198,4 +218,11 @@ for (const file of others.filter((f) => existsSync(f))) {
   if (marker) throw new Error(`postbuild: ${relative(OUT, file)} contains a redirect (${marker})`);
 }
 
-console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html, root redirect checked`);
+// Search Console verifies the site by fetching this file; deleting or editing it drops the verification.
+const GOOGLE_VERIFICATION = 'google3c95d9fec209bff8.html';
+const googleFile = join(OUT, GOOGLE_VERIFICATION);
+if (!existsSync(googleFile) || readFileSync(googleFile, 'utf8') !== `google-site-verification: ${GOOGLE_VERIFICATION}`) {
+  throw new Error(`postbuild: ${GOOGLE_VERIFICATION} is missing or changed; Search Console needs it verbatim`);
+}
+
+console.log(`postbuild: sitemap.xml (${urls.length} URLs), robots.txt, 404.html, root redirect, Search Console file checked`);
