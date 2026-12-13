@@ -1,36 +1,29 @@
-import { Injectable } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable, map, take } from 'rxjs';
+import { DEFAULT_LANG, Lang, SUPPORTED_LANGS } from '../i18n/langs';
 
+/**
+ * The active language. It comes from the route (`/{lang}/...`), never from storage
+ * or the browser: the route resolvers call `use()` before a page renders.
+ */
 @Injectable({ providedIn: 'root' })
 export class I18nService {
-  readonly defaultLang = 'es';
-  readonly supportedLangs = ['es', 'en', 'pt', 'fr'];
+  private readonly translate = inject(TranslateService);
+  private readonly document = inject(DOCUMENT);
+  private readonly current = signal<Lang>(DEFAULT_LANG);
 
-  constructor(private translate: TranslateService) {
-    translate.addLangs(this.supportedLangs);
-    translate.setDefaultLang(this.defaultLang);
+  readonly lang = this.current.asReadonly();
 
-    const storedLang = localStorage.getItem('lang');
-    const browserLang = translate.getBrowserLang();
-    const initialLang = this.resolveLang(storedLang || browserLang);
-
-    this.use(initialLang);
+  constructor() {
+    this.translate.addLangs([...SUPPORTED_LANGS]);
   }
 
-  use(lang: string) {
-    const nextLang = this.resolveLang(lang);
-    this.translate.use(nextLang);
-    localStorage.setItem('lang', nextLang);
-  }
-
-  get currentLang() {
-    return this.translate.currentLang || this.translate.getDefaultLang();
-  }
-
-  private resolveLang(lang?: string | null) {
-    if (lang && this.supportedLangs.includes(lang)) {
-      return lang;
-    }
-    return this.defaultLang;
+  /** Switches the UI strings and `html[lang]`; emits once the strings are loaded. */
+  use(lang: Lang): Observable<Lang> {
+    this.current.set(lang);
+    this.document.documentElement.setAttribute('lang', lang);
+    return this.translate.use(lang).pipe(take(1), map(() => lang));
   }
 }

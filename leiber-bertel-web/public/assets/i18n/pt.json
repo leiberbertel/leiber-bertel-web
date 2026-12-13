@@ -1,104 +1,35 @@
 {
   "NAV": {
-    "HOME": "Início",
-    "ABOUT": "Sobre mim",
-    "SKILLS": "Habilidades",
-    "SERVICES": "Serviços",
-    "PORTFOLIO": "Portfólio",
-    "CONTACT": "Contato"
+    "CONTACT": "Contato",
+    "THEME_DARK": "Tema escuro",
+    "LANGUAGE": "Mudar idioma",
+    "SKIP": "Pular para o conteúdo",
+    "EXPERIENCE": "Experiência",
+    "STACK": "Stack",
+    "LABEL": "Principal",
+    "WORK": "Trabalhos",
+    "MENU": "Menu"
   },
   "HERO": {
-    "NAME": "Oi! Sou Leiber",
-    "TITLE": "Desenvolvedor Full-Stack e Móvel",
-    "SUBTITLE": "Desenvolvedor Full-Stack e Móvel",
-    "DESCRIPTION": "Backend, Frontend e Apps Android/iOS. <br/>Arquitetura limpa.<br /> Foco no produto",
-    "CTA": "Fale comigo",
-    "SCROLL": "Role para baixo",
-    "IMAGE_ALT": "Foto de perfil de Leiber"
-  },
-  "ABOUT": {
-    "TITLE": "Conheça-me um pouco...",
-    "SUBTITLE": "Lema de vida",
-    "TAGLINE": "Nunca pare de aprender",
-    "DESCRIPTION": "Desenvolvedor de software full-stack e móvel com experiência na criação de aplicações robustas e escaláveis. Trabalho em backend, frontend e aplicações Android e iOS, com foco em arquitetura, qualidade e produto.",
-    "STATS": {
-      "EXPERIENCE": "Anos <br />de experiência",
-      "PROJECTS": "Projetos <br />concluídos",
-      "COMPANIES": "Empresas <br />onde atuei"
-    },
-    "CV": "Baixar CV"
-  },
-  "SKILLS": {
-    "TITLE": "Habilidades",
-    "SUBTITLE": "Meu nível técnico",
-    "CATEGORIES": {
-      "FRONTEND": {
-        "TITLE": "Desenvolvedor Frontend",
-        "SUBTITLE": "Mais de 2 anos"
-      },
-      "BACKEND": {
-        "TITLE": "Desenvolvedor Backend",
-        "SUBTITLE": "Mais de 2 anos"
-      },
-      "DATA": {
-        "TITLE": "Analista de dados",
-        "SUBTITLE": "Mais de 11 meses"
-      },
-      "MOBILE": {
-        "TITLE": "Desenvolvedor Móvel",
-        "SUBTITLE": "Mais de 8 meses"
-      }
-    }
-  },
-  "SERVICES": {
-    "TITLE": "Meus serviços",
-    "SUBTITLE": "Minhas diferentes facetas",
-    "VIEW_MORE": "Ver mais",
-    "FRONTEND": {
-      "TITLE": "Desenvolvedor <br />frontend",
-      "BULLETS": {
-        "0": "Projeto e desenvolvo interfaces modernas, claras e centradas na experiência do usuário.",
-        "1": "Construo aplicações web orientadas ao usuário, otimizando usabilidade, desempenho e acessibilidade.",
-        "2": "Traduzo necessidades de negócio em soluções visuais funcionais e eficientes.",
-        "3": "Melhoro e mantenho interfaces existentes para oferecer uma melhor experiência a usuários e clientes."
-      }
-    },
-    "BACKEND": {
-      "TITLE": "Desenvolvedor <br />backend",
-      "BULLETS": {
-        "0": "Projeto e desenvolvo a lógica de negócio e a arquitetura que suporta aplicações escaláveis.",
-        "1": "Implemento soluções seguras e sustentáveis, preparadas para crescer a longo prazo.",
-        "2": "Otimizo serviços e APIs para melhorar desempenho, estabilidade e eficiência.",
-        "3": "Gerencio o armazenamento e processamento de dados garantindo integridade e disponibilidade."
-      }
-    },
-    "MOBILE": {
-      "TITLE": "Desenvolvedor <br />Mobile",
-      "BULLETS": {
-        "0": "Projetar e implementar arquiteturas escaláveis utilizando Clean Architecture e padrões BLoC/MVVM para Flutter e Kotlin.",
-        "1": "Monitorar a estabilidade e o desempenho do aplicativo por meio do Firebase Crashlytics para resolver proativamente problemas em tempo de execução e ANRs.",
-        "2": "Orquestrar todo o processo de publicação na Apple App Store e Google Play Store, garantindo conformidade com as diretrizes das plataformas.",
-        "3": "Desenvolver uma estratégia abrangente de testes que inclua testes Unitários, de Integração e de Usabilidade para garantir uma UI/UX de alta qualidade.",
-        "4": "Integrar serviços em nuvem do Firebase para aprimorar a sincronização de dados em tempo real e os recursos de engajamento do usuário."
-      }
-    },
-    "DATA": {
-      "TITLE": "Analista <br />de dados",
-      "BULLETS": {
-        "0": "Extrair e processar todo tipo de dados.",
-        "1": "Analisar os dados com as ferramentas adequadas.",
-        "2": "Gerar relatórios com as informações relevantes.",
-        "3": "Compartilhar com a direção os resultados obtidos."
-      }
+    "TITLE": "Desenvolvedor Full Stack e Mobile",
+    "VIEW_WORK": "Ver trabalhos",
+    "ACTIONS": "Ações",
+    "STACK": "Stack principal",
+    "PROFILES": "Perfis",
+    "FACTS": {
+      "NOW": "Atualmente",
+      "BASE": "Base",
+      "AVAILABILITY": "Disponibilidade",
+      "SINCE": "desde"
     }
   },
   "TESTIMONIALS": {
     "TITLE": "Depoimentos",
-    "SUBTITLE": "O que dizem sobre meu trabalho",
+    "SUBTITLE": "O que dizem sobre o meu trabalho",
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "Seu foco em backend nos permitiu escalar sem atritos e com entregas rápidas."
+        "TEXT": "O foco dele em backend nos permitiu escalar sem atritos e com entregas rápidas."
       },
       "1": {
         "ROLE": "Tech Lead",
@@ -106,119 +37,105 @@
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "Seu apoio em visualizações e dashboards nos ajudou a comunicar descobertas importantes."
-      }
-    }
-  },
-  "QUALIFICATION": {
-    "TITLE": "Formação",
-    "SUBTITLE": "Minha trajetória pessoal",
-    "TABS": {
-      "EDUCATION": "Educação",
-      "WORK": "Trabalho"
-    },
-    "EDUCATION": {
-      "BACHELOR": {
-        "TITLE": "Ensino médio em ciências",
-        "SUBTITLE": "Colômbia - Colegio Álvaro Araujo Noguera",
-        "CALENDAR": "2018 - 2020"
-      },
-      "BACKEND": {
-        "TITLE": "Backend Developer com Python e Django",
-        "SUBTITLE": "Colômbia - Platzi",
-        "CALENDAR": "2021 - 2023"
-      },
-      "FULLSTACK": {
-        "TITLE": "Desenvolvimento Full-Stack com Java + Spring",
-        "SUBTITLE": "Colômbia - Oracle Next Education",
-        "CALENDAR": "2022 - 2023"
-      },
-      "SOFTWARE": {
-        "TITLE": "Técnico em Programação de Software",
-        "SUBTITLE": "Colômbia - SENA",
-        "CALENDAR": "2023 - 2024"
-      },
-      "UNIVERSITY": {
-        "TITLE": "Bacharelado em Engenharia de Software",
-        "SUBTITLE": "Colômbia - Politécnico Grancolombiano",
-        "CALENDAR": "2025 - 2027"
-      }
-    },
-    "WORK": {
-      "BIZAGI": {
-        "TITLE": "Desenvolvedor Full Stack",
-        "SUBTITLE": "Bizagi - Remoto",
-        "CALENDAR": "2026 - Atualmente"
-      },
-      "SOFTWARE": {
-        "TITLE": "Desenvolvedor de Software (Mobile e Web)",
-        "SUBTITLE": "Quipux - Medellín, Antioquia",
-        "CALENDAR": "2023 - 2026"
-      },
-      "FULLSTACK": {
-        "TITLE": "Developer full-stack",
-        "SUBTITLE": "Autônomo - Medellín, Antioquia",
-        "CALENDAR": "2022 - 2023"
-      },
-      "LOGISTICS": {
-        "TITLE": "Operador de Logística",
-        "SUBTITLE": "Utah Textil - Colômbia, Antioquia",
-        "CALENDAR": "2021 - 2022"
-      },
-      "ADMIN": {
-        "TITLE": "Operador Administrativo",
-        "SUBTITLE": "Sistervarly - Colômbia, Cesar",
-        "CALENDAR": "2019 - 2021"
-      }
-    }
-  },
-  "PORTFOLIO": {
-    "TITLE": "Projetos",
-    "SUBTITLE": "Ao longo da minha trajetória como desenvolvedor de software, tive a oportunidade de trabalhar em projetos incríveis e desafiadores. <br />Estes são alguns que quero compartilhar",
-    "CTA": "Github",
-    "EMPTY": "Nenhum projeto para exibir no momento.",
-    "NAV": {
-      "PREV": "Mostrar projeto anterior",
-      "NEXT": "Mostrar proximo projeto",
-      "GOTO": "Ir para o projeto {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Aplicativo de lista de tarefas com cadastro, login, busca e CRUD completo em Django.",
-        "ALT": "Aplicativo de tarefas em Django"
-      },
-      "1": {
-        "DESCRIPTION": "Dashboard financeiro configurável com Plotly Dash em Python para carregar, filtrar e visualizar dados.",
-        "ALT": "Dashboard financeiro interativo"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsivo com criação de posts, suporte a imagens e testes automatizados. Construído com Django e Bootstrap.",
-        "ALT": "Blog responsivo em Django"
+        "TEXT": "O apoio dele em visualizações e dashboards nos ajudou a comunicar descobertas importantes."
       }
     }
   },
   "CONTACT": {
-    "TITLE": "Vamos conversar!",
-    "SUBTITLE": "Minha caixa de entrada está sempre aberta. <br />Se tiver alguma dúvida sobre meus serviços ou só quiser dizer oi,<br />fique à vontade para me contatar.",
-    "LOCATION": {
-      "TITLE": "Localização",
-      "SUBTITLE": "Colômbia - Medellín"
-    },
+    "TITLE": "Vamos conversar",
+    "INTRO": "Tem uma vaga, um projeto ou uma pergunta? Fale comigo no LinkedIn ou deixe uma mensagem aqui.",
+    "LINKEDIN": "Fale comigo no LinkedIn",
     "FORM": {
+      "TITLE": "Envie uma mensagem",
+      "REQUIRED_NOTE": "Os campos com * são obrigatórios.",
       "NAME": "Nome",
-      "EMAIL": "Email",
-      "REASON": "Projeto",
+      "EMAIL": "Seu e-mail",
+      "REASON": "Assunto",
       "MESSAGE": "Mensagem",
-      "SUBMIT": "Enviar mensagem"
+      "SUBMIT": "Enviar mensagem",
+      "SUBMITTING": "Enviando…",
+      "TRAP": "Não preencha este campo"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Aviso",
-      "WARNING_TEXT": "Por favor preencha todos os campos.",
-      "SUCCESS_TITLE": "Vou responder em breve!",
-      "SUCCESS_TEXT": "Obrigado pelo interesse em falar comigo."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Digite seu nome.",
+      "EMAIL_REQUIRED": "Digite seu e-mail para que eu possa responder.",
+      "EMAIL_INVALID": "Verifique seu e-mail: parece incompleto.",
+      "REASON_REQUIRED": "Conte o assunto em poucas palavras.",
+      "MESSAGE_REQUIRED": "Escreva sua mensagem.",
+      "TOO_LONG": "Use no máximo {{max}} caracteres."
+    },
+    "SEND_ERROR": "Não foi possível enviar a mensagem. O que você escreveu continua aqui: tente de novo ou fale comigo no LinkedIn."
   },
   "FOOTER": {
-    "COPY": "Feito com⚡"
+    "PROFILES": "Perfis"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Baixar CV (em espanhol)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Repositório",
+    "DEMO": "Demo"
+  },
+  "WORK": {
+    "TITLE": "Trabalhos selecionados",
+    "READ_CASE": "Ler o estudo de caso",
+    "OWN_PROJECT": "Projeto pessoal"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Experiência",
+    "PRESENT": "atual"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Ensino e comunidade"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "jan.",
+      "02": "fev.",
+      "03": "mar.",
+      "04": "abr.",
+      "05": "maio",
+      "06": "jun.",
+      "07": "jul.",
+      "08": "ago.",
+      "09": "set.",
+      "10": "out.",
+      "11": "nov.",
+      "12": "dez."
+    }
+  },
+  "CASE": {
+    "BACK": "Voltar aos trabalhos selecionados",
+    "PROBLEM": "Problema",
+    "ROLE": "Meu papel",
+    "DECISIONS": "Decisões técnicas",
+    "STACK": "Stack",
+    "RESULT": "Resultado",
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Fonte: CV",
+      "OWNER": "Fonte: medição própria"
+    },
+    "SCREENSHOTS": "Capturas de tela",
+    "MORE": "Mais estudos de caso",
+    "PREVIOUS": "Caso anterior",
+    "NEXT": "Próximo caso"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Mensagem enviada",
+    "TEXT": "Obrigado pelo contato. Respondo em breve.",
+    "BACK": "Voltar ao início"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Página não encontrada",
+    "TEXT": "A página que você procura não existe ou mudou de endereço.",
+    "BACK": "Ir para o início"
   }
 }

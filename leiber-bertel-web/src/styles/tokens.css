@@ -1,0 +1,149 @@
+/*
+ * Design tokens: the single source for the "Ficha Bento" design system.
+ * Values come from docs/design/DESIGN.md; when they disagree, DESIGN.md wins.
+ *
+ * Breakpoints (DESIGN.md §6). Custom properties cannot be used inside media
+ * queries, so these are constants: write the numbers in the queries and keep
+ * them in sync with this list.
+ *   sm  480px (30rem)  container width of the vitrina stage, not the viewport
+ *   md  768px          hero bento 6 columns; cases 2 columns
+ *   lg  1100px         hero bento 12 columns; cases 6-column grid
+ *   xl  1120px         the page reaches --max (70rem, gutters included); nothing else changes
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Color roles (light) */
+  --surface: #E7E9EE;
+  --surface-2: #FFFFFF;
+  --text: #111318;
+  --text-muted: #4A4F5B;
+  --ink: #111318;
+  --on-ink: #F2F3F6;
+  --on-ink-muted: #AEB3BF;
+  --accent: #FFD12E;
+  --on-accent: #1A1500;
+  --border: #7A808E;
+  --hairline: #CDD1D9;
+  --focus: #111318;
+
+  /* Vitrina illustration only; never for text or UI (light) */
+  --bezel: #111318;
+  --screen: #F6F7F9;
+  --screen-item: #FFFFFF;
+  --skeleton: #E1E4EA;
+  --skeleton-hi: #F3F4F7;
+  --app-green: #0B7A4E;
+  --app-orange: #F77F00;
+  --shadow-device: 0 28px 56px -28px rgb(17 19 24 / 0.45);
+
+  /* Typography */
+  --font: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  --step--1: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);  /* 13-14 labels, chips */
+  --step-0: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);       /* 15-16 body, buttons */
+  --step-1: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);  /* 17-19 tile and case subheadings, lead */
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);      /* 20-26 role line, metric numbers */
+  --step-3: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);       /* 26-34 section titles, hero proof */
+  --step-4: clamp(2rem, 1.6rem + 1.8vw, 3rem);             /* 32-48 case title (H1) */
+  --step-display: clamp(2.75rem, 1.8rem + 4.6vw, 5.5rem);  /* 44-88 the name only */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.75rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
+  --space-9: 5rem;
+
+  /* Fluid layout spacing */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --tile-gap: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
+  --tile-pad: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  --section-space: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  --control-h: 44px;
+  --chip-gap: 0.625rem 0.5rem;   /* rows 10px, chips 8px */
+  --chip-pad: 0.3125rem 0.75rem; /* 5px 12px */
+  --max: 70rem;
+
+  /* Radii */
+  --radius-tile: 18px;
+  --radius-inner: 12px;
+  --radius-m: 10px;
+  --radius-s: 6px;
+  --radius-pill: 999px;
+
+  /* Z-index */
+  --z-tag: 2;
+  --z-menu: 10; /* Header language list over the page */
+  --z-skip: 100;
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-wipe: 700ms;
+  --dur-shimmer: 1400ms;
+  --ease-wipe: cubic-bezier(.7, 0, .2, 1);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/*
+ * Dark tokens are written twice (DESIGN.md §12): once for the OS preference
+ * when no explicit choice is stored, once for an explicit data-theme="dark".
+ * Every token is repeated so each dark block is complete.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --surface: #0D0E12;
+    --surface-2: #1A1C22;
+    --text: #F1F2F5;
+    --text-muted: #A8ADBA;
+    --ink: #EEF0F4;
+    --on-ink: #111318;
+    --on-ink-muted: #4A4F5B;
+    --accent: #FFD12E;
+    --on-accent: #1A1500;
+    --border: #666C7A;
+    --hairline: #2A2D35;
+    --focus: #FFD12E;
+
+    --bezel: #30333C;
+    --screen: #15171C;
+    --screen-item: #20232A;
+    --skeleton: #272A32;
+    --skeleton-hi: #3A3E48;
+    --app-green: #1FA36B;
+    --app-orange: #F77F00;
+    --shadow-device: 0 28px 56px -28px rgb(0 0 0 / 0.85);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: #0D0E12;
+  --surface-2: #1A1C22;
+  --text: #F1F2F5;
+  --text-muted: #A8ADBA;
+  --ink: #EEF0F4;
+  --on-ink: #111318;
+  --on-ink-muted: #4A4F5B;
+  --accent: #FFD12E;
+  --on-accent: #1A1500;
+  --border: #666C7A;
+  --hairline: #2A2D35;
+  --focus: #FFD12E;
+
+  --bezel: #30333C;
+  --screen: #15171C;
+  --screen-item: #20232A;
+  --skeleton: #272A32;
+  --skeleton-hi: #3A3E48;
+  --app-green: #1FA36B;
+  --app-orange: #F77F00;
+  --shadow-device: 0 28px 56px -28px rgb(0 0 0 / 0.85);
+}

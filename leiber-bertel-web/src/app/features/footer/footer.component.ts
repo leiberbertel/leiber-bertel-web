@@ -1,53 +1,103 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LINK_LABEL_KEYS, Profile } from '../../content/content.model';
 
-export interface FooterLink {
-  label: string;
-  href: string;
-}
-
-export interface FooterSocial {
-  href: string;
-  icon: string;
-}
-
+/**
+ * Site footer: name, role and the profile links from content, labelled from i18n.
+ * There is deliberately no email. Theme and language live in the header.
+ */
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="footer">
-      <div class="footer__bg">
-        <div class="footer__container container grid">
-          <div>
-            <h1 class="footer__title">{{ title }}</h1>
-            <span class="footer__subtitle">{{ subtitle }}</span>
-          </div>
-
-          <ul class="footer__links">
-            <li *ngFor="let link of links">
-              <a [href]="link.href" class="footer__link">{{ link.label | translate }}</a>
-            </li>
-          </ul>
-
-          <div class="footer__socials">
-            <a *ngFor="let social of socials" [href]="social.href" target="_blank" class="footer__social">
-              <i class="{{ social.icon }}"></i>
-            </a>
-          </div>
+      <div class="wrap">
+        <div class="who">
+          <p class="name">{{ profile().name }}</p>
+          <p class="role" lang="en">{{ profile().role }}</p>
         </div>
 
-        <p class="footer__copy">
-          &#169; {{ title }}. {{ 'FOOTER.COPY' | translate }}
-        </p>
+        <nav [attr.aria-label]="'FOOTER.PROFILES' | translate">
+          <ul class="links">
+            @for (link of profile().links; track link.kind) {
+              <li>
+                @if (link.kind === 'cv') {
+                  <a [href]="link.url" download>{{ labelKeys.cv | translate }}</a>
+                } @else {
+                  <a [href]="link.url" rel="me">{{ labelKeys[link.kind] | translate }}</a>
+                }
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <p class="copy">© {{ profile().name }}</p>
       </div>
     </footer>
   `,
+  styles: `
+    :host {
+      display: block;
+    }
+    .wrap {
+      display: grid;
+      gap: var(--space-4);
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: var(--space-6) var(--gutter) var(--space-5);
+    }
+    .name {
+      font-weight: 800;
+      font-stretch: 125%;
+      font-size: var(--step-1);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .role {
+      margin-top: var(--space-1);
+      font-size: var(--step--1);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      font-weight: 600;
+    }
+    .copy {
+      font-size: var(--step--1);
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .wrap {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+      }
+      .links {
+        justify-content: flex-end;
+      }
+      .copy {
+        grid-column: 1 / -1;
+      }
+    }
+  `,
 })
 export class FooterComponent {
-  @Input() title = '';
-  @Input() subtitle = '';
-  @Input() links: FooterLink[] = [];
-  @Input() socials: FooterSocial[] = [];
+  readonly profile = input.required<Profile>();
+
+  protected readonly labelKeys = LINK_LABEL_KEYS;
 }

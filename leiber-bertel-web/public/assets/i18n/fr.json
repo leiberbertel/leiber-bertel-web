@@ -1,95 +1,26 @@
 {
   "NAV": {
-    "HOME": "Accueil",
-    "ABOUT": "À propos de moi",
-    "SKILLS": "Compétences",
-    "SERVICES": "Services",
-    "PORTFOLIO": "Portfolio",
-    "CONTACT": "Contact"
+    "CONTACT": "Contact",
+    "THEME_DARK": "Thème sombre",
+    "LANGUAGE": "Changer de langue",
+    "SKIP": "Aller au contenu",
+    "EXPERIENCE": "Expérience",
+    "STACK": "Stack",
+    "LABEL": "Principale",
+    "WORK": "Projets",
+    "MENU": "Menu"
   },
   "HERO": {
-    "NAME": "Salut ! Je suis Leiber",
-    "TITLE": "Développeur Full-Stack et Mobile",
-    "SUBTITLE": "Développeur Full-Stack et Mobile",
-    "DESCRIPTION": "Backend, Frontend et applications Android/iOS. <br/>Architecture épurée. <br/> Approche axée sur le produit.",
-    "CTA": "Contactez-moi",
-    "SCROLL": "Faire défiler vers le bas",
-    "IMAGE_ALT": "Photo de profil de Leiber"
-  },
-  "ABOUT": {
-    "TITLE": "Apprenez à me connaître un peu...",
-    "SUBTITLE": "Devise de vie",
-    "TAGLINE": "Ne jamais arrêter d’apprendre",
-    "DESCRIPTION": "Développeur logiciel full-stack et mobile expérimenté dans la création d'applications robustes et évolutives. Je travaille sur le backend, le frontend et les applications Android et iOS, en mettant l'accent sur l'architecture, la qualité et le produit.",
-    "STATS": {
-      "EXPERIENCE": "Années <br />d’expérience",
-      "PROJECTS": "Projets <br />réalisés",
-      "COMPANIES": "Entreprises <br />où j’ai travaillé"
-    },
-    "CV": "Télécharger le CV"
-  },
-  "SKILLS": {
-    "TITLE": "Compétences",
-    "SUBTITLE": "Mon niveau technique",
-    "CATEGORIES": {
-      "FRONTEND": {
-        "TITLE": "Développeur Frontend",
-        "SUBTITLE": "Plus de 2 ans"
-      },
-      "BACKEND": {
-        "TITLE": "Développeur Backend",
-        "SUBTITLE": "Plus de 2 ans"
-      },
-      "DATA": {
-        "TITLE": "Analyste de données",
-        "SUBTITLE": "Plus de 11 mois"
-      },
-      "MOBILE": {
-        "TITLE": "Développeur Mobile",
-        "SUBTITLE": "Plus de 8 mois"
-      }
-    }
-  },
-  "SERVICES": {
-    "TITLE": "Mes services",
-    "SUBTITLE": "Mes différentes facettes",
-    "VIEW_MORE": "Voir plus",
-    "FRONTEND": {
-      "TITLE": "Développeur <br />frontend",
-      "BULLETS": {
-        "0": "Je conçois et développe des interfaces modernes, claires et centrées sur l'expérience utilisateur.",
-        "1": "Je construis des applications web axées sur l'utilisateur, en optimisant l'utilisabilité, les performances et l'accessibilité.",
-        "2": "Je traduis les besoins commerciaux en solutions visuelles fonctionnelles et efficaces.",
-        "3": "J'améliore et maintiens les interfaces existantes pour offrir une meilleure expérience aux utilisateurs et clients."
-      }
-    },
-    "BACKEND": {
-      "TITLE": "Développeur <br />backend",
-      "BULLETS": {
-        "0": "Je conçois et développe la logique métier et l'architecture qui prend en charge des applications évolutives.",
-        "1": "Je mets en œuvre des solutions sécurisées et maintenables, préparées pour une croissance à long terme.",
-        "2": "J'optimise les services et les API pour améliorer les performances, la stabilité et l'efficacité.",
-        "3": "Je gère le stockage et le traitement des données en garantissant l'intégrité et la disponibilité."
-      }
-    },
-    "MOBILE": {
-      "TITLE": "Développeur <br />Mobile",
-      "BULLETS": {
-        "0": "Concevoir et implémenter des architectures évolutives en utilisant Clean Architecture et les patterns BLoC/MVVM pour Flutter et Kotlin.",
-        "1": "Surveiller la stabilité et les performances de l’application via Firebase Crashlytics afin de résoudre de manière proactive les erreurs d’exécution et les ANR.",
-        "2": "Orchestrer l’ensemble du processus de déploiement sur l’Apple App Store et le Google Play Store, en assurant le respect des directives de chaque plateforme.",
-        "3": "Développer une stratégie de tests complète couvrant les tests unitaires, d’intégration et d’utilisabilité afin de garantir une UI/UX de haute qualité.",
-        "4": "Intégrer les services cloud de Firebase pour améliorer la synchronisation des données en temps réel et les fonctionnalités d’interaction utilisateur."
-      }
-    },
-    "DATA": {
-      "TITLE": "Analyste <br />de données",
-      "BULLETS": {
-        "0": "Extraire et traiter tous types de données.",
-        "1": "Analyser l’ensemble des données à l’aide des outils appropriés.",
-        "2": "Élaborer des rapports à partir des données pertinentes.",
-        "3": "Communiquer à la direction les résultats obtenus."
-      }
+    "TITLE": "Développeur Full Stack et Mobile",
+    "VIEW_WORK": "Voir mes projets",
+    "ACTIONS": "Actions",
+    "STACK": "Stack principale",
+    "PROFILES": "Profils",
+    "FACTS": {
+      "NOW": "Actuellement",
+      "BASE": "Basé à",
+      "AVAILABILITY": "Disponibilité",
+      "SINCE": "depuis"
     }
   },
   "TESTIMONIALS": {
@@ -98,127 +29,113 @@
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "Son approche backend nous a permis de monter en charge sans friction et avec des livraisons rapides."
+        "TEXT": "Son approche backend nous a permis de monter en charge sans friction et de livrer rapidement."
       },
       "1": {
         "ROLE": "Tech Lead",
-        "TEXT": "Excellent équilibre entre qualité du code et rapidité ; il propose toujours des améliorations utiles."
+        "TEXT": "Un excellent équilibre entre qualité du code et rapidité ; il propose toujours des améliorations utiles."
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "Son soutien sur les visualisations et les dashboards nous a aidés à communiquer des insights clés."
-      }
-    }
-  },
-  "QUALIFICATION": {
-    "TITLE": "Parcours",
-    "SUBTITLE": "Mon parcours personnel",
-    "TABS": {
-      "EDUCATION": "Formation",
-      "WORK": "Expérience"
-    },
-    "EDUCATION": {
-      "BACHELOR": {
-        "TITLE": "Baccalauréat scientifique",
-        "SUBTITLE": "Colombie - Collège Álvaro Araujo Noguera",
-        "CALENDAR": "2018 - 2020"
-      },
-      "BACKEND": {
-        "TITLE": "Développeur Backend avec Python et Django",
-        "SUBTITLE": "Colombie - Platzi",
-        "CALENDAR": "2021 - 2023"
-      },
-      "FULLSTACK": {
-        "TITLE": "Développement Full-Stack avec Java + Spring",
-        "SUBTITLE": "Colombie - Oracle Next Education",
-        "CALENDAR": "2022 - 2023"
-      },
-      "SOFTWARE": {
-        "TITLE": "Technicien en programmation logicielle",
-        "SUBTITLE": "Colombie - SENA",
-        "CALENDAR": "2023 - 2024"
-      },
-      "UNIVERSITY": {
-        "TITLE": "Licence en ingénierie logicielle",
-        "SUBTITLE": "Colombie - Politécnico Grancolombiano",
-        "CALENDAR": "2025 - 2027"
-      }
-    },
-    "WORK": {
-      "BIZAGI": {
-        "TITLE": "Développeur Full Stack",
-        "SUBTITLE": "Bizagi - À distance",
-        "CALENDAR": "2026 - Aujourd’hui"
-      },
-      "SOFTWARE": {
-        "TITLE": "Développeur logiciel (Mobile et Web)",
-        "SUBTITLE": "Quipux - Medellín, Antioquia",
-        "CALENDAR": "2023 - 2026"
-      },
-      "FULLSTACK": {
-        "TITLE": "Développeur full-stack",
-        "SUBTITLE": "Indépendant - Medellín, Antioquia",
-        "CALENDAR": "2022 - 2023"
-      },
-      "LOGISTICS": {
-        "TITLE": "Opérateur logistique",
-        "SUBTITLE": "Utah Textil - Colombie, Antioquia",
-        "CALENDAR": "2021 - 2022"
-      },
-      "ADMIN": {
-        "TITLE": "Agent administratif",
-        "SUBTITLE": "Sistervarly - Colombie, César",
-        "CALENDAR": "2019 - 2021"
-      }
-    }
-  },
-  "PORTFOLIO": {
-    "TITLE": "Projets",
-    "SUBTITLE": "Tout au long de mon parcours en tant que développeur logiciel, j’ai eu l’opportunité de travailler sur des projets incroyables et stimulants. <br />Voici quelques projets que j’aimerais partager",
-    "CTA": "Github",
-    "EMPTY": "Il n’y a pas encore de projets à afficher.",
-    "NAV": {
-      "PREV": "Afficher le projet précédent",
-      "NEXT": "Afficher le projet suivant",
-      "GOTO": "Aller au projet {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "Application de gestion de tâches avec inscription utilisateur, connexion, recherche et CRUD complet, développée avec Django.",
-        "ALT": "Application de tâches en Django"
-      },
-      "1": {
-        "DESCRIPTION": "Tableau de bord financier configurable avec Plotly Dash en Python pour charger, filtrer et visualiser des données.",
-        "ALT": "Tableau de bord financier interactif"
-      },
-      "2": {
-        "DESCRIPTION": "Blog responsive avec création d’articles, support des images et tests automatisés. Construit avec Django et Bootstrap.",
-        "ALT": "Blog Django responsive"
+        "TEXT": "Son aide sur les visualisations et les tableaux de bord nous a permis de communiquer des résultats clés."
       }
     }
   },
   "CONTACT": {
-    "TITLE": "Discutons !",
-    "SUBTITLE": "Ma boîte de réception est toujours ouverte. <br />Si vous avez des questions sur mes services ou si vous souhaitez simplement me dire bonjour,<br />n’hésitez pas à me contacter.",
-    "LOCATION": {
-      "TITLE": "Localisation",
-      "SUBTITLE": "Colombie - Medellín"
-    },
+    "TITLE": "Parlons-en",
+    "INTRO": "Un poste, un projet ou une question ? Écrivez-moi sur LinkedIn ou laissez-moi un message ici.",
+    "LINKEDIN": "Écrivez-moi sur LinkedIn",
     "FORM": {
+      "TITLE": "Envoyez-moi un message",
+      "REQUIRED_NOTE": "Les champs marqués * sont obligatoires.",
       "NAME": "Nom",
-      "EMAIL": "E-mail",
-      "REASON": "Projet",
+      "EMAIL": "Votre e-mail",
+      "REASON": "Objet",
       "MESSAGE": "Message",
-      "SUBMIT": "Envoyer le message"
+      "SUBMIT": "Envoyer le message",
+      "SUBMITTING": "Envoi en cours…",
+      "TRAP": "Ne remplissez pas ce champ"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Avertissement",
-      "WARNING_TEXT": "Veuillez compléter tous les champs.",
-      "SUCCESS_TITLE": "Je vous répondrai très bientôt !",
-      "SUCCESS_TEXT": "Merci de l’intérêt que vous me portez."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Indiquez votre nom.",
+      "EMAIL_REQUIRED": "Indiquez votre e-mail pour que je puisse vous répondre.",
+      "EMAIL_INVALID": "Vérifiez votre e-mail : il semble incomplet.",
+      "REASON_REQUIRED": "Indiquez l’objet en quelques mots.",
+      "MESSAGE_REQUIRED": "Écrivez votre message.",
+      "TOO_LONG": "{{max}} caractères maximum."
+    },
+    "SEND_ERROR": "Le message n’a pas pu être envoyé. Ce que vous avez écrit est toujours là : réessayez ou écrivez-moi sur LinkedIn."
   },
   "FOOTER": {
-    "COPY": "Réalisé avec⚡"
+    "PROFILES": "Profils"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Télécharger le CV (en espagnol)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Dépôt",
+    "DEMO": "Démo"
+  },
+  "WORK": {
+    "TITLE": "Projets sélectionnés",
+    "READ_CASE": "Lire l’étude de cas",
+    "OWN_PROJECT": "Projet personnel"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Expérience",
+    "PRESENT": "aujourd’hui"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Enseignement et communauté"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "janv.",
+      "02": "févr.",
+      "03": "mars",
+      "04": "avr.",
+      "05": "mai",
+      "06": "juin",
+      "07": "juil.",
+      "08": "août",
+      "09": "sept.",
+      "10": "oct.",
+      "11": "nov.",
+      "12": "déc."
+    }
+  },
+  "CASE": {
+    "BACK": "Retour aux projets sélectionnés",
+    "PROBLEM": "Problème",
+    "ROLE": "Mon rôle",
+    "DECISIONS": "Décisions techniques",
+    "STACK": "Stack",
+    "RESULT": "Résultat",
+    "LINKS": "Liens",
+    "SOURCE": {
+      "CV": "Source : CV",
+      "OWNER": "Source : mesure interne"
+    },
+    "SCREENSHOTS": "Captures d’écran",
+    "MORE": "Autres études de cas",
+    "PREVIOUS": "Étude de cas précédente",
+    "NEXT": "Étude de cas suivante"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Message envoyé",
+    "TEXT": "Merci pour votre message. Je vous répondrai rapidement.",
+    "BACK": "Retour à l’accueil"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page introuvable",
+    "TEXT": "La page que vous cherchez n’existe pas ou a changé d’adresse.",
+    "BACK": "Aller à l’accueil"
   }
 }

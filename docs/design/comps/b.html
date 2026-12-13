@@ -1,0 +1,246 @@
+<!doctype html>
+<!--
+  Direction B: "Orquídea" (warm, centered, orchid magenta)
+
+  Rationale: a calmer, human read for a profile that also teaches and runs internal AI
+  training. The orchid accent nods to Medellín (city of flowers) without turning into
+  decoration, and the off-white has a cool pink cast rather than cream, so it avoids the
+  cream + serif + terracotta cliché. A contemporary text serif with optical sizes carries
+  the name and the value phrase; a sans built for legibility carries everything practical
+  (meta, buttons, card details). The layout is a single centered column with a generous
+  measure, so it reads like a letter of introduction. The case card is the one rounded,
+  tinted object on the page, with a phone-shaped placeholder where a store screenshot
+  would go once permission exists.
+
+  Fonts: Literata (display, optical size 7..72, weights 500/600) and Atkinson Hyperlegible
+  Next (body and UI, weights 400/600). Production would self-host both.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp B · Orquídea</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF6F9">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var s = null;
+    try { s = localStorage.getItem('comp-theme'); } catch (e) {}
+    var t = q || s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens ===== */
+  :root {
+    color-scheme: light;
+    /* color roles (light) */
+    --surface: #FBF6F9;
+    --surface-2: #F3E7EE;
+    --text: #261A23;
+    --text-muted: #5D4D59;
+    --accent: #9B1B5A;
+    --on-accent: #FFFFFF;
+    --border: #8A7785;
+    --focus: #9B1B5A;
+
+    /* type */
+    --font-display: "Literata", Georgia, serif;
+    --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --step--1: clamp(0.875rem, 0.86rem + 0.1vw, 0.9375rem);
+    --step-0: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+    --step-display: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+
+    /* spacing (4px base) */
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 7rem;
+
+    /* radius: soft, by hierarchy */
+    --radius-s: 6px; --radius-m: 12px; --radius-l: 28px; --radius-pill: 999px;
+    --shadow-card: 0 1px 0 rgb(38 26 35 / 0.06);
+    --z-header: 10;
+
+    /* breakpoints (reference): sm 480, md 768, lg 1024, xl 1440 */
+    --dur-fast: 140ms; --dur-base: 260ms; --dur-slow: 700ms;
+    --ease: cubic-bezier(.3, .6, .2, 1);
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+    --measure: 44rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1A1219; --surface-2: #261A25; --text: #F5EBF1; --text-muted: #C4B1BE;
+      --accent: #F29AC6; --on-accent: #2B0C1C; --border: #826F7E; --focus: #F29AC6;
+      --shadow-card: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1A1219; --surface-2: #261A25; --text: #F5EBF1; --text-muted: #C4B1BE;
+    --accent: #F29AC6; --on-accent: #2B0C1C; --border: #826F7E; --focus: #F29AC6;
+    --shadow-card: none;
+  }
+
+  /* ===== Base ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6;
+    transition: background-color var(--dur-base), color var(--dur-base);
+  }
+  a { color: var(--accent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-s); }
+  .col { max-width: var(--measure); margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: var(--space-4); top: -4rem; background: var(--accent); color: var(--on-accent); padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); }
+  .skip:focus { top: var(--space-4); }
+
+  header { padding: var(--space-4) var(--gutter); display: flex; justify-content: flex-end; }
+  .theme-toggle {
+    font: inherit; font-size: var(--step--1); color: var(--text); background: transparent;
+    border: 1px solid var(--border); border-radius: var(--radius-pill);
+    min-height: 44px; padding: 0 var(--space-4); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2);
+  }
+
+  /* ===== Hero ===== */
+  .hero { text-align: center; padding-block: var(--space-7) var(--space-8); }
+  .hero.col { max-width: 72rem; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; }
+  .h1-name { display: block; font-size: var(--step-display); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+  .h1-role { display: block; margin-top: var(--space-4); font-family: var(--font-body); font-weight: 600; font-size: var(--step-1); color: var(--accent); }
+  .value { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.3; margin: var(--space-6) auto 0; max-width: 26ch; text-wrap: balance; }
+  .meta { margin: var(--space-5) 0 0; color: var(--text-muted); }
+  .stack { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-1) var(--space-3); color: var(--text-muted); font-size: var(--step--1); }
+  .stack li + li::before { content: "/"; margin-right: var(--space-3); color: var(--border); }
+  .proof {
+    display: inline-block; margin: var(--space-6) 0 0; padding: var(--space-3) var(--space-5);
+    background: var(--surface-2); border-radius: var(--radius-m); font-weight: 600; text-wrap: balance;
+  }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5);
+    border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; color: var(--text);
+    border: 1px solid var(--border); transition: background-color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--text); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .btn-icon { width: 48px; padding: 0; justify-content: center; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* ===== Work ===== */
+  .work { padding-block: var(--space-7) var(--space-9); }
+  .work .inner { max-width: 64rem; margin-inline: auto; padding-inline: var(--gutter); }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); text-align: center; margin: 0 0 var(--space-6); }
+  .case {
+    background: var(--surface-2); border-radius: var(--radius-l); box-shadow: var(--shadow-card);
+    padding: var(--space-5); display: grid; gap: var(--space-6); align-items: center;
+  }
+  .case h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.15; margin: 0; }
+  .case .ctx { margin: var(--space-3) 0 0; }
+  .case .role { margin: var(--space-4) 0 0; color: var(--text-muted); font-size: var(--step--1); }
+  .case .result { margin: var(--space-5) 0 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-1); line-height: 1.35; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+  .phone {
+    justify-self: center; width: min(140px, 45%); aspect-ratio: 9 / 18.5; border-radius: 34px;
+    border: 2px solid var(--border); background: var(--surface); display: grid; place-items: center;
+    padding: var(--space-5); text-align: center; color: var(--text-muted); font-size: var(--step--1);
+  }
+  @media (min-width: 768px) {
+    .case { grid-template-columns: 1fr 15rem; padding: var(--space-7); }
+    .phone { width: min(220px, 100%); }
+  }
+
+  /* ===== Motion: one fade-in of the hero column ===== */
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .hero { animation: fade var(--dur-slow) var(--ease) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+  <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>
+    <span>Tema oscuro</span>
+  </button>
+</header>
+
+<main id="main">
+  <section class="hero col" aria-labelledby="hero-title">
+    <h1 id="hero-title">
+      <span class="h1-name">Leiber Abraham Bertel Semprún</span>
+      <span class="h1-role">AI-First Full Stack Developer</span>
+    </h1>
+    <p class="value">Diseño y construyo software escalable con agentes de IA y automatización: APIs, web y mobile.</p>
+    <p class="meta"><span translate="no">Bizagi</span> · Medellín, Colombia · Remoto o híbrido</p>
+    <ul class="stack" aria-label="Tecnologías principales">
+      <li>Java</li><li>Spring Boot</li><li>Flutter</li><li>Kotlin Multiplatform</li>
+    </ul>
+    <p class="proof">−60&nbsp;% en tiempos de entrega con multi-agentes y SDD</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#trabajo">Ver trabajo</a>
+      <a class="btn" href="#" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4L11 12.6V3zM5 19h14v2H5z"/></svg>
+        Descargar CV
+      </a>
+      <a class="btn btn-icon" href="https://www.linkedin.com/in/leiber-bertel/" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>
+      </a>
+      <a class="btn btn-icon" href="https://github.com/leiberbertel" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="work" id="trabajo" aria-labelledby="work-title">
+    <div class="inner">
+      <h2 id="work-title">Trabajo seleccionado</h2>
+      <article class="case">
+        <div>
+          <h3 translate="no">CGI Servicios Digitales</h3>
+          <p class="ctx">App de movilidad ciudadana para Côte d'Ivoire, hecha en Flutter para Android e iOS y publicada en App Store y Play Store.</p>
+          <p class="role">Desarrollo mobile Flutter en Quipux · Flutter, Dart, Android, iOS</p>
+          <p class="result">−40&nbsp;% en tiempos de espera gracias a la carga progresiva y la paginación.</p>
+          <div class="links">
+            <a href="#">Leer el caso</a>
+            <a href="#">App Store</a>
+            <a href="#">Google Play</a>
+          </div>
+        </div>
+        <div class="phone" role="img" aria-label="Espacio reservado para una captura de la app">Captura de la app, pendiente de permiso</div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var dark = root.dataset.theme === 'dark';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.querySelector('span').textContent = dark ? 'Tema claro' : 'Tema oscuro';
+      meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--surface').trim());
+    }
+    btn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('comp-theme', root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>

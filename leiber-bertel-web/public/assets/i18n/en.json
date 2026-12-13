@@ -1,95 +1,26 @@
 {
   "NAV": {
-    "HOME": "Home",
-    "ABOUT": "About",
-    "SKILLS": "Skills",
-    "SERVICES": "Services",
-    "PORTFOLIO": "Portfolio",
-    "CONTACT": "Contact"
+    "CONTACT": "Contact",
+    "THEME_DARK": "Dark theme",
+    "LANGUAGE": "Change language",
+    "SKIP": "Skip to content",
+    "EXPERIENCE": "Experience",
+    "STACK": "Stack",
+    "LABEL": "Main",
+    "WORK": "Work",
+    "MENU": "Menu"
   },
   "HERO": {
-    "NAME": "Hi! I'm Leiber",
-    "TITLE": "Full-Stack and Mobile Developer",
-    "SUBTITLE": "Full-Stack and Mobile Developer",
-    "DESCRIPTION": "Backend, Frontend, and Android/iOS Apps. <br/>Clean architecture. <br/>Product focus.",
-    "CTA": "Contact me",
-    "SCROLL": "Scroll down",
-    "IMAGE_ALT": "Profile photo of Leiber"
-  },
-  "ABOUT": {
-    "TITLE": "Get to know me...",
-    "SUBTITLE": "Life motto",
-    "TAGLINE": "Never stop learning",
-    "DESCRIPTION": "Full-stack and mobile software developer with experience in creating robust and scalable applications. I work on backend, frontend, and Android and iOS applications, with a focus on architecture, quality, and product.",
-    "STATS": {
-      "EXPERIENCE": "Years <br />of experience",
-      "PROJECTS": "Projects <br />completed",
-      "COMPANIES": "Companies <br />I have worked with"
-    },
-    "CV": "Download resume"
-  },
-  "SKILLS": {
-    "TITLE": "Skills",
-    "SUBTITLE": "My technical level",
-    "CATEGORIES": {
-      "FRONTEND": {
-        "TITLE": "Frontend Developer",
-        "SUBTITLE": "More than 2 years"
-      },
-      "BACKEND": {
-        "TITLE": "Backend Developer",
-        "SUBTITLE": "More than 2 years"
-      },
-      "DATA": {
-        "TITLE": "Data analyst",
-        "SUBTITLE": "More than 11 months"
-      },
-      "MOBILE": {
-        "TITLE": "Mobile Developer ",
-        "SUBTITLE": "More than 8 months"
-      }
-    }
-  },
-  "SERVICES": {
-    "TITLE": "My services",
-    "SUBTITLE": "My different facets",
-    "VIEW_MORE": "See more",
-    "FRONTEND": {
-      "TITLE": "Frontend <br />Developer",
-      "BULLETS": {
-        "0": "I design and develop modern, clear, and user experience-centered interfaces.",
-        "1": "I build user-oriented web applications, optimizing usability, performance, and accessibility.",
-        "2": "I translate business needs into functional and efficient visual solutions.",
-        "3": "I improve and maintain existing interfaces to provide a better experience for users and clients."
-      }
-    },
-    "BACKEND": {
-      "TITLE": "Backend <br />Developer",
-      "BULLETS": {
-        "0": "I design and develop business logic and architecture that supports scalable applications.",
-        "1": "I implement secure and maintainable solutions, prepared for long-term growth.",
-        "2": "I optimize services and APIs to improve performance, stability, and efficiency.",
-        "3": "I manage data storage and processing, ensuring integrity and availability."
-      }
-    },
-    "MOBILE": {
-      "TITLE": "Mobile <br />Developer",
-      "BULLETS": {
-        "0": "Design and implement scalable architectures using Clean Architecture and BLoC/MVVM patterns for Flutter and Kotlin.",
-        "1": "Monitor app stability and performance via Firebase Crashlytics to proactively resolve runtime issues and ANRs.",
-        "2": "Orchestrate the end-to-end deployment process on Apple App Store and Google Play Store, ensuring compliance with platform guidelines.",
-        "3": "Develop a comprehensive testing strategy covering Unit, Integration, and Usability tests to guarantee high-quality UI/UX.",
-        "4": "Integrate Firebase cloud services to enhance real-time data synchronization and user engagement features."
-      }
-    },
-    "DATA": {
-      "TITLE": "Data <br />analyst",
-      "BULLETS": {
-        "0": "Extract and process all kinds of data.",
-        "1": "Analyze data with the right tools.",
-        "2": "Create reports with the relevant insights.",
-        "3": "Share results with leadership in a clear way."
-      }
+    "TITLE": "Full Stack and Mobile Developer",
+    "VIEW_WORK": "View my work",
+    "ACTIONS": "Actions",
+    "STACK": "Core stack",
+    "PROFILES": "Profiles",
+    "FACTS": {
+      "NOW": "Now",
+      "BASE": "Based in",
+      "AVAILABILITY": "Availability",
+      "SINCE": "since"
     }
   },
   "TESTIMONIALS": {
@@ -98,127 +29,113 @@
     "MESSAGES": {
       "0": {
         "ROLE": "Product Manager",
-        "TEXT": "His backend focus let us scale without friction and deliver quickly."
+        "TEXT": "His backend focus let us scale smoothly and ship fast."
       },
       "1": {
         "ROLE": "Tech Lead",
-        "TEXT": "Great balance between code quality and speed; he always suggests useful improvements."
+        "TEXT": "A great balance between code quality and speed; he always suggests useful improvements."
       },
       "2": {
         "ROLE": "Data Analyst",
-        "TEXT": "His support on visualizations and dashboards helped us communicate key findings."
-      }
-    }
-  },
-  "QUALIFICATION": {
-    "TITLE": "Background",
-    "SUBTITLE": "My personal journey",
-    "TABS": {
-      "EDUCATION": "Education",
-      "WORK": "Work"
-    },
-    "EDUCATION": {
-      "BACHELOR": {
-        "TITLE": "High school diploma",
-        "SUBTITLE": "Colombia - Colegio Álvaro Araujo Noguera",
-        "CALENDAR": "2018 - 2020"
-      },
-      "BACKEND": {
-        "TITLE": "Backend Developer with Python and Django",
-        "SUBTITLE": "Colombia - Platzi",
-        "CALENDAR": "2021 - 2023"
-      },
-      "FULLSTACK": {
-        "TITLE": "Full-Stack Development with Java + Spring",
-        "SUBTITLE": "Colombia - Oracle Next Education",
-        "CALENDAR": "2022 - 2023"
-      },
-      "SOFTWARE": {
-        "TITLE": "Software Programming Technician",
-        "SUBTITLE": "Colombia - SENA",
-        "CALENDAR": "2023 - 2024"
-      },
-      "UNIVERSITY": {
-        "TITLE": "Bachelor's Degree in Software Engineering",
-        "SUBTITLE": "Colombia - Politécnico Grancolombiano",
-        "CALENDAR": "2025 - 2027"
-      }
-    },
-    "WORK": {
-      "BIZAGI": {
-        "TITLE": "Full Stack Developer",
-        "SUBTITLE": "Bizagi - Remote",
-        "CALENDAR": "2026 - Present"
-      },
-      "SOFTWARE": {
-        "TITLE": "Software Developer (Mobile and Web)",
-        "SUBTITLE": "Quipux - Medellín, Antioquia",
-        "CALENDAR": "2023 - 2026"
-      },
-      "FULLSTACK": {
-        "TITLE": "Full-stack Developer",
-        "SUBTITLE": "Freelance - Medellín, Antioquia",
-        "CALENDAR": "2022 - 2023"
-      },
-      "LOGISTICS": {
-        "TITLE": "Logistics Operator",
-        "SUBTITLE": "Utah Textil - Colombia, Antioquia",
-        "CALENDAR": "2021 - 2022"
-      },
-      "ADMIN": {
-        "TITLE": "Administrative Operator",
-        "SUBTITLE": "Sistervarly - Colombia, Cesar",
-        "CALENDAR": "2019 - 2021"
-      }
-    }
-  },
-  "PORTFOLIO": {
-    "TITLE": "Projects",
-    "SUBTITLE": "Throughout my journey as a software developer, I've had the chance to work on incredible and challenging projects. <br />Here are a few I would like to share",
-    "CTA": "Github",
-    "EMPTY": "No projects to show right now.",
-    "NAV": {
-      "PREV": "Show previous project",
-      "NEXT": "Show next project",
-      "GOTO": "Go to project {{index}}"
-    },
-    "PROJECTS": {
-      "0": {
-        "DESCRIPTION": "To-do list app with user signup, login, search, and full CRUD built with Django.",
-        "ALT": "Django to-do application"
-      },
-      "1": {
-        "DESCRIPTION": "Configurable financial dashboard with Plotly Dash in Python to load, filter, and visualize data.",
-        "ALT": "Interactive financial dashboard"
-      },
-      "2": {
-        "DESCRIPTION": "Responsive blog with post creation, image support, and automated tests. Built with Django and Bootstrap.",
-        "ALT": "Responsive blog in Django"
+        "TEXT": "His help with visualizations and dashboards let us communicate key findings."
       }
     }
   },
   "CONTACT": {
-    "TITLE": "Let's talk!",
-    "SUBTITLE": "My inbox is always open. <br />If you have any questions about my services or just want to say hi,<br />feel free to reach out.",
-    "LOCATION": {
-      "TITLE": "Location",
-      "SUBTITLE": "Colombia - Medellín"
-    },
+    "TITLE": "Let’s talk",
+    "INTRO": "Have a role, a project or a question? Message me on LinkedIn or leave me a message here.",
+    "LINKEDIN": "Message me on LinkedIn",
     "FORM": {
+      "TITLE": "Send me a message",
+      "REQUIRED_NOTE": "Fields marked * are required.",
       "NAME": "Name",
-      "EMAIL": "Email",
-      "REASON": "Project",
+      "EMAIL": "Your email",
+      "REASON": "Subject",
       "MESSAGE": "Message",
-      "SUBMIT": "Send message"
+      "SUBMIT": "Send message",
+      "SUBMITTING": "Sending…",
+      "TRAP": "Leave this field empty"
     },
-    "ALERTS": {
-      "WARNING_TITLE": "Warning",
-      "WARNING_TEXT": "Please complete all fields.",
-      "SUCCESS_TITLE": "I'll write back soon!",
-      "SUCCESS_TEXT": "Thanks for your interest in contacting me."
-    }
+    "ERRORS": {
+      "NAME_REQUIRED": "Enter your name.",
+      "EMAIL_REQUIRED": "Enter your email so I can reply.",
+      "EMAIL_INVALID": "Check your email: it looks incomplete.",
+      "REASON_REQUIRED": "Tell me the subject in a few words.",
+      "MESSAGE_REQUIRED": "Write your message.",
+      "TOO_LONG": "Use {{max}} characters at most."
+    },
+    "SEND_ERROR": "The message could not be sent. What you wrote is still here: try again or message me on LinkedIn."
   },
   "FOOTER": {
-    "COPY": "Made with⚡"
+    "PROFILES": "Profiles"
+  },
+  "LINKS": {
+    "LINKEDIN": "LinkedIn",
+    "GITHUB": "GitHub",
+    "TWITTER": "Twitter / X",
+    "PLATZI": "Platzi",
+    "CV": "Download CV (Spanish)",
+    "APP_STORE": "App Store",
+    "PLAY_STORE": "Google Play",
+    "REPO": "Repository",
+    "DEMO": "Demo"
+  },
+  "WORK": {
+    "TITLE": "Selected work",
+    "READ_CASE": "Read the case study",
+    "OWN_PROJECT": "Personal project"
+  },
+  "EXPERIENCE": {
+    "TITLE": "Experience",
+    "PRESENT": "present"
+  },
+  "STACK": {
+    "TITLE": "Stack"
+  },
+  "TEACHING": {
+    "TITLE": "Teaching and community"
+  },
+  "DATES": {
+    "MONTHS": {
+      "01": "Jan",
+      "02": "Feb",
+      "03": "Mar",
+      "04": "Apr",
+      "05": "May",
+      "06": "Jun",
+      "07": "Jul",
+      "08": "Aug",
+      "09": "Sep",
+      "10": "Oct",
+      "11": "Nov",
+      "12": "Dec"
+    }
+  },
+  "CASE": {
+    "BACK": "Back to selected work",
+    "PROBLEM": "Problem",
+    "ROLE": "My role",
+    "DECISIONS": "Technical decisions",
+    "STACK": "Stack",
+    "RESULT": "Result",
+    "LINKS": "Links",
+    "SOURCE": {
+      "CV": "Source: CV",
+      "OWNER": "Source: own measurement"
+    },
+    "SCREENSHOTS": "Screenshots",
+    "MORE": "More case studies",
+    "PREVIOUS": "Previous case study",
+    "NEXT": "Next case study"
+  },
+  "CONTACT_SENT": {
+    "TITLE": "Message sent",
+    "TEXT": "Thanks for getting in touch. I’ll get back to you soon.",
+    "BACK": "Back to home"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page not found",
+    "TEXT": "The page you are looking for does not exist or has moved.",
+    "BACK": "Go to home"
   }
 }

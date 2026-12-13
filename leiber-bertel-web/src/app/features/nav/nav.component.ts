@@ -1,98 +1,111 @@
-import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  HostListener,
-  Input,
-  Output,
+  ElementRef,
+  computed,
+  input,
+  output,
+  signal,
+  viewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Lang } from '../../core/i18n/langs';
+import { IconComponent } from '../../shared/icons/icon.component';
 
-export interface NavLink {
-  id: string;
-  href: string;
-  label: string;
-  icon: string;
-}
+/** Home sections the header links to, in page order. */
+const SECTIONS = [
+  { id: 'work', label: 'NAV.WORK' },
+  { id: 'experience', label: 'NAV.EXPERIENCE' },
+  { id: 'stack', label: 'NAV.STACK' },
+  { id: 'contact', label: 'NAV.CONTACT' },
+] as const;
 
+/**
+ * Site header: name, section links, language switcher and theme toggle.
+ * Below `lg` the links and controls sit in a disclosure panel opened by the menu
+ * button; from `lg` they are inline and the button is hidden. The header is not
+ * sticky (DESIGN.md §5).
+ */
 @Component({
   selector: 'app-nav',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:click)': 'langMenuOpen.set(false)',
+  },
   template: `
-    <header class="header" id="header" [class.scroll-header]="showHeaderShadow">
-      <nav class="nav container">
-        <a href="#" class="nav__logo">Leiber Bertel</a>
+    <header class="header">
+      <nav class="nav" [attr.aria-label]="'NAV.LABEL' | translate" (keydown.escape)="onEscape()">
+        <a class="nav__name" [href]="homeHref()">Leiber Bertel</a>
 
-        <div class="nav__menu" id="nav-menu" [class.show-menu]="navMenuOpen">
-          <ul class="nav__list grid">
-            <li class="nav__item" *ngFor="let link of links">
-              <a
-                [href]="link.href"
-                class="nav__link"
-                [class.active-link]="activeSection === link.id"
-                (click)="handleLinkClick()"
-              >
-                <i class="{{ link.icon }} nav__icon"></i
-                >{{ link.label | translate }}
-              </a>
-            </li>
+        <button
+          #menuButton
+          type="button"
+          class="nav__toggle pill"
+          aria-controls="nav-panel"
+          [attr.aria-expanded]="menuOpen()"
+          (click)="toggleMenu()"
+        >
+          <app-icon [name]="menuOpen() ? 'x' : 'menu'" />
+          <span>{{ 'NAV.MENU' | translate }}</span>
+        </button>
+
+        <div class="nav__panel" id="nav-panel" [class.is-open]="menuOpen()">
+          <ul class="nav__links">
+            @for (link of links(); track link.id) {
+              <li>
+                <a class="nav__link" [href]="link.href" (click)="closeMenu()">{{
+                  link.label | translate
+                }}</a>
+              </li>
+            }
           </ul>
-          <i
-            class="uil uil-times nav__close"
-            id="nav-close"
-            (click)="closeMenu()"
-          ></i>
-        </div>
 
-        <div class="nav__btns">
-          <div
-            class="nav__lang"
-            style="position: relative;"
-            (click)="$event.stopPropagation()"
-            *ngIf="!navMenuOpen"
-          >
+          <div class="nav__controls">
+            <div class="lang" (click)="$event.stopPropagation()">
+              <button
+                #langButton
+                type="button"
+                class="pill"
+                aria-controls="lang-menu"
+                [attr.aria-expanded]="langMenuOpen()"
+                (click)="langMenuOpen.set(!langMenuOpen())"
+              >
+                <app-icon name="globe" />
+                <span class="sr-only">{{ 'NAV.LANGUAGE' | translate }}: </span>
+                <span class="lang__code">{{ language().toUpperCase() }}</span>
+              </button>
+              @if (langMenuOpen()) {
+                <ul class="lang__menu" id="lang-menu">
+                  @for (option of languages(); track option.code) {
+                    <li>
+                      <button
+                        type="button"
+                        class="lang__option"
+                        [attr.lang]="option.code"
+                        [attr.aria-current]="option.code === language() ? 'true' : null"
+                        (click)="selectLanguage(option.code)"
+                      >
+                        {{ option.label }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+
             <button
               type="button"
-              class="nav__lang-trigger lang-btn"
-              aria-label="Change language"
-              (click)="toggleLangMenu()"
+              class="pill"
+              id="theme-button"
+              [attr.aria-pressed]="dark()"
+              (click)="toggleTheme.emit()"
             >
-              <i class="uil uil-globe"></i>
+              <app-icon name="moon" />
+              <!-- Constant label; aria-pressed carries the state (on = dark). -->
+              <span>{{ 'NAV.THEME_DARK' | translate }}</span>
             </button>
-            <ul *ngIf="langMenuOpen" class="nav__lang-menu animate">
-              <li *ngFor="let lang of languages" class="lang-options">
-                <button
-                  type="button"
-                  (click)="selectLanguage(lang.code)"
-                  style="
-                    width: 100%;
-                    text-align: left;
-                    background: transparent;
-                    border: none;
-                    padding: 0.5rem 0.75rem;
-                    cursor: pointer;
-                  "
-                  [style.fontWeight]="language === lang.code ? '600' : '400'"
-                >
-                  {{ lang.label }}
-                </button>
-              </li>
-            </ul>
-          </div>
-          <i
-            class="uil change-theme"
-            id="theme-button"
-            [ngClass]="dark ? 'uil-moon' : 'uil-sun'"
-            (click)="toggleTheme.emit()"
-          ></i>
-          <div
-            class="nav__toggle"
-            id="nav-toggle"
-            (click)="toggleMenu($event)"
-            *ngIf="!navMenuOpen"
-          >
-            <i class="uil uil-apps"></i>
           </div>
         </div>
       </nav>
@@ -101,44 +114,51 @@ export interface NavLink {
   styleUrl: './nav.component.css',
 })
 export class NavComponent {
-  @Input() dark = false;
-  @Input() showHeaderShadow = false;
-  @Input() activeSection = 'home';
-  @Input() links: NavLink[] = [];
-  @Input() language = 'es';
-  @Input() languages: { code: string; label: string }[] = [];
-  @Output() toggleTheme = new EventEmitter<void>();
-  @Output() languageChange = new EventEmitter<string>();
+  readonly dark = input(false);
+  readonly language = input.required<Lang>();
+  readonly languages = input<{ code: string; label: string }[]>([]);
+  readonly toggleTheme = output<void>();
+  readonly languageChange = output<string>();
 
-  langMenuOpen = false;
-  navMenuOpen = false;
+  readonly menuOpen = signal(false);
+  readonly langMenuOpen = signal(false);
 
-  @HostListener('document:click')
-  closeLangMenu() {
-    this.langMenuOpen = false;
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly langButton = viewChild<ElementRef<HTMLButtonElement>>('langButton');
+
+  readonly homeHref = computed(() => `/${this.language()}`);
+
+  /**
+   * Section links always point at the home page of the current language, so they
+   * work from any page. A bare `#stack` would resolve against `<base href="/">`.
+   */
+  readonly links = computed(() =>
+    SECTIONS.map((section) => ({ ...section, href: `${this.homeHref()}#${section.id}` })),
+  );
+
+  toggleMenu() {
+    this.menuOpen.update((open) => !open);
+    this.langMenuOpen.set(false);
   }
 
-  toggleLangMenu() {
-    this.langMenuOpen = !this.langMenuOpen;
+  closeMenu() {
+    this.menuOpen.set(false);
+    this.langMenuOpen.set(false);
   }
 
   selectLanguage(code: string) {
     this.languageChange.emit(code);
-    this.langMenuOpen = false;
-  }
-
-  toggleMenu(event?: MouseEvent) {
-    this.navMenuOpen = !this.navMenuOpen;
-    this.langMenuOpen = false;
-    event?.stopPropagation();
-  }
-
-  closeMenu() {
-    this.navMenuOpen = false;
-    this.langMenuOpen = false;
-  }
-
-  handleLinkClick() {
     this.closeMenu();
+  }
+
+  /** Escape closes the innermost open layer and returns focus to the button that opened it. */
+  onEscape() {
+    if (this.langMenuOpen()) {
+      this.langMenuOpen.set(false);
+      this.langButton()?.nativeElement.focus();
+    } else if (this.menuOpen()) {
+      this.menuOpen.set(false);
+      this.menuButton().nativeElement.focus();
+    }
   }
 }

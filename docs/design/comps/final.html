@@ -1,0 +1,446 @@
+<!doctype html>
+<!--
+  Final direction: C3 "Ficha · Bento" + C4's vitrina for the featured case
+
+  Rationale: the owner picked C3 as the base for the whole site. The hero is C3's bento
+  unchanged: the name tile, the yellow proof tile, the ink facts tile, stack, actions and
+  profiles. "Trabajo seleccionado" opens with the featured case (CGI Servicios Digitales)
+  as C4's vitrina, rebuilt in C3's tokens: a full-width tile whose stage holds a phone drawn
+  only with CSS, and the −40 % metric pinned to the loading rows with a leader line. The
+  metric is a yellow proof label, so yellow keeps one meaning: proof. The deep green and the
+  orange dot live only inside the phone screen (they are the app's colors, not the site's).
+  Regular cases are C3's tiles, three per row on wide screens, two on tablets, one on phones.
+
+  Motion: two moments, both once. The hero proof tile's yellow wipes in from the left; the
+  skeleton rows in the phone shimmer three times and stop. Nothing else animates, and both
+  are off under prefers-reduced-motion.
+
+  Fonts: Archivo (one variable family; display at width 125 and weight 800, body at width 100
+  and weights 400/500/600). Google Fonts here for review only; production self-hosts (ADR-3).
+  The design system derived from this file is docs/design/DESIGN.md.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp final · Ficha Bento con vitrina</title>
+<meta name="author" content="Leiber Abraham Bertel Semprún">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E9EE">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var s = null;
+    try { s = localStorage.getItem('comp-theme'); } catch (e) {}
+    var t = q || s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;125,800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens ===== */
+  :root {
+    color-scheme: light;
+    --surface: #E7E9EE;       /* page ground between tiles; vitrina stage */
+    --surface-2: #FFFFFF;     /* quiet tile */
+    --text: #111318;
+    --text-muted: #4A4F5B;
+    --ink: #111318;           /* heavy tile, primary action */
+    --on-ink: #F2F3F6;
+    --on-ink-muted: #AEB3BF;
+    --accent: #FFD12E;        /* proof fill only */
+    --on-accent: #1A1500;
+    --border: #7A808E;
+    --hairline: #CDD1D9;      /* decorative rings on the stage */
+    --focus: #111318;
+    /* vitrina illustration only */
+    --bezel: #111318;
+    --screen: #F6F7F9;
+    --screen-item: #FFFFFF;
+    --skeleton: #E1E4EA;
+    --skeleton-hi: #F3F4F7;
+    --app-green: #0B7A4E;
+    --app-orange: #F77F00;
+    --shadow-device: 0 28px 56px -28px rgb(17 19 24 / 0.45);
+
+    --font: "Archivo", system-ui, sans-serif;
+    --step--1: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
+    --step-0: clamp(0.9375rem, 0.92rem + 0.15vw, 1.0625rem);
+    --step-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+    --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+    --step-3: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+    --step-display: clamp(3.5rem, 1.4rem + 7.4vw, 9rem);
+
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --space-5: 1.25rem; --space-6: 1.75rem; --space-7: 2.5rem; --space-8: 3.5rem; --space-9: 5rem;
+
+    --radius-tile: 22px; --radius-inner: 16px; --radius-m: 12px; --radius-s: 6px; --radius-pill: 999px;
+    --tile-gap: clamp(0.5rem, 0.3rem + 0.8vw, 0.875rem);
+    --tile-pad: clamp(1.125rem, 0.8rem + 1.4vw, 2rem);
+    --z-tag: 2; --z-skip: 100;
+
+    /* breakpoints (reference): sm 480, md 768, lg 1100, xl 1440 */
+    --dur-fast: 120ms; --dur-wipe: 700ms; --dur-shimmer: 1400ms;
+    --ease-wipe: cubic-bezier(.7, 0, .2, 1);
+    --ease: cubic-bezier(.4, 0, .2, 1);
+    --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+    --max: 90rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #0D0E12; --surface-2: #1A1C22; --text: #F1F2F5; --text-muted: #A8ADBA;
+      --ink: #EEF0F4; --on-ink: #111318; --on-ink-muted: #4A4F5B;
+      --accent: #FFD12E; --on-accent: #1A1500; --border: #666C7A; --hairline: #2A2D35; --focus: #FFD12E;
+      --bezel: #30333C; --screen: #15171C; --screen-item: #20232A; --skeleton: #272A32; --skeleton-hi: #3A3E48;
+      --app-green: #1FA36B; --app-orange: #F77F00; --shadow-device: 0 28px 56px -28px rgb(0 0 0 / 0.85);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #0D0E12; --surface-2: #1A1C22; --text: #F1F2F5; --text-muted: #A8ADBA;
+    --ink: #EEF0F4; --on-ink: #111318; --on-ink-muted: #4A4F5B;
+    --accent: #FFD12E; --on-accent: #1A1500; --border: #666C7A; --hairline: #2A2D35; --focus: #FFD12E;
+    --bezel: #30333C; --screen: #15171C; --screen-item: #20232A; --skeleton: #272A32; --skeleton-hi: #3A3E48;
+    --app-green: #1FA36B; --app-orange: #F77F00; --shadow-device: 0 28px 56px -28px rgb(0 0 0 / 0.85);
+  }
+
+  /* ===== Base ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--surface); color: var(--text); font-family: var(--font); font-size: var(--step-0); line-height: 1.5; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-s); }
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: var(--space-4); top: -4rem; background: var(--ink); color: var(--on-ink); padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); z-index: var(--z-skip); }
+  .skip:focus { top: var(--space-4); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  header .wrap { display: flex; justify-content: flex-end; padding-block: var(--space-3); }
+  .theme-toggle {
+    font: inherit; font-size: var(--step--1); font-weight: 500; color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius-pill);
+    min-height: 44px; padding: 0 var(--space-4); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2);
+  }
+
+  /* ===== Tiles and controls ===== */
+  .tile { border-radius: var(--radius-tile); padding: var(--tile-pad); background: var(--surface-2); min-width: 0; }
+  .t-ink { background: var(--ink); color: var(--on-ink); }
+
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chips li { border: 1px solid var(--border); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-weight: 500; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 52px; padding: 0 var(--space-4);
+    border-radius: var(--radius-m); font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--border);
+    transition: background-color var(--dur-fast);
+  }
+  .btn:hover { background: var(--surface); }
+  .btn-primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .btn-primary:hover { background: var(--ink); text-decoration: underline; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+
+  /* ===== Hero bento ===== */
+  .bento { display: grid; gap: var(--tile-gap); grid-template-columns: 1fr; }
+
+  .t-name { display: grid; align-content: end; gap: var(--space-5); min-height: clamp(18rem, 40vw, 30rem); }
+  h1 { margin: 0; }
+  .h1-name { display: block; font-weight: 800; font-stretch: 125%; font-size: var(--step-display); line-height: 0.86; letter-spacing: -0.04em; }
+  .h1-role { display: block; margin-top: var(--space-4); font-weight: 600; font-stretch: 100%; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.1; }
+  .value { margin: 0; font-size: var(--step-1); line-height: 1.4; max-width: 40ch; color: var(--text-muted); }
+
+  .t-proof { position: relative; isolation: isolate; color: var(--on-accent); display: grid; align-content: space-between; gap: var(--space-5); background: transparent; }
+  .t-proof::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent);
+    animation: wipe var(--dur-wipe) var(--ease-wipe) 150ms both;
+  }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0 round var(--radius-tile)); } to { clip-path: inset(0 0 0 0 round var(--radius-tile)); } }
+  .t-proof .big { margin: 0; font-weight: 800; font-stretch: 125%; font-size: var(--step-3); line-height: 0.95; letter-spacing: -0.03em; }
+  .t-proof .big span { display: block; font-weight: 600; font-stretch: 100%; font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.3; margin-top: var(--space-3); }
+  .t-proof .where { margin: 0; font-size: var(--step--1); font-weight: 500; }
+
+  .t-facts dl { margin: 0; display: grid; gap: var(--space-4); }
+  .t-facts dt { color: var(--on-ink-muted); font-size: var(--step--1); }
+  .t-facts dd { margin: 0; font-weight: 600; font-size: var(--step-1); line-height: 1.25; }
+
+  .t-stack h2, .t-cta h2 { margin: 0 0 var(--space-4); font-size: var(--step-0); font-weight: 600; }
+  .t-cta { display: grid; gap: var(--space-2); align-content: start; }
+
+  @media (min-width: 768px) {
+    .bento { grid-template-columns: repeat(6, 1fr); }
+    .t-name { grid-column: span 6; }
+    .t-proof, .t-facts, .t-stack, .t-cta { grid-column: span 3; }
+    .t-cta-wide { grid-column: span 6; }
+  }
+  @media (min-width: 1100px) {
+    .bento { grid-template-columns: repeat(12, 1fr); }
+    .t-name { grid-column: 1 / span 8; grid-row: span 2; }
+    .t-proof { grid-column: 9 / span 4; }
+    .t-facts { grid-column: 9 / span 4; }
+    .t-stack { grid-column: 1 / span 4; }
+    .t-cta { grid-column: 5 / span 4; }
+    .t-cta-wide { grid-column: 9 / span 4; }
+  }
+
+  /* ===== Work ===== */
+  .work { padding-block: var(--space-8) var(--space-9); }
+  .work > h2 { font-weight: 800; font-stretch: 125%; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1; margin: 0 0 var(--space-5); }
+  .cases { display: grid; gap: var(--tile-gap); grid-template-columns: minmax(0, 1fr); }
+  .cases h3 { margin: 0; font-weight: 800; font-stretch: 125%; font-size: var(--step-2); line-height: 1; letter-spacing: -0.03em; }
+  .ctx { margin: var(--space-3) 0 0; color: var(--text-muted); max-width: 46ch; }
+  .role { margin: var(--space-3) 0 0; font-size: var(--step--1); font-weight: 500; }
+  .metric strong, .tag strong { display: block; font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
+
+  /* regular case tile (C3) */
+  .case { display: grid; grid-template-rows: 1fr auto auto; gap: var(--tile-gap); padding: var(--tile-gap); }
+  .case .head { padding: var(--space-4); }
+  .case .metric { margin: 0; border-radius: var(--radius-inner); background: var(--accent); color: var(--on-accent); padding: var(--space-5); font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+  .case .metric strong { font-size: var(--step-3); margin-bottom: var(--space-2); }
+  .case .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0 var(--space-4) var(--space-3); }
+  .case .links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+
+  /* featured case: the vitrina (C4, in C3's tokens) */
+  .vitrina { display: grid; gap: var(--tile-gap); padding: var(--tile-gap); grid-template-areas: "head" "stage" "links"; }
+  .vitrina .head { grid-area: head; padding: var(--space-4); }
+  .vitrina .links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
+  .vitrina .ctx { max-width: 52ch; }
+  .stage {
+    grid-area: stage; container: vitrina / inline-size; background: var(--surface); border-radius: var(--radius-inner);
+    padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem); overflow: hidden;
+  }
+  .rig {
+    --phone-w: clamp(140px, 48cqw, 200px); --phone-x: 0px; --lead: 2rem;
+    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+  }
+  .rig::before, .rig::after { /* decorative rings centered on the phone */
+    content: ""; position: absolute; z-index: 0; top: 50%; left: calc(var(--phone-x) + var(--phone-w) / 2);
+    width: calc(var(--phone-w) * 1.7); aspect-ratio: 1; border: 1px solid var(--hairline); border-radius: 50%; transform: translate(-50%, -50%);
+  }
+  .rig::after { width: calc(var(--phone-w) * 2.7); }
+
+  .phone {
+    position: relative; z-index: 1; width: var(--phone-w); aspect-ratio: 9 / 19; font-size: calc(var(--phone-w) / 20);
+    background: var(--bezel); border-radius: 3.2em; padding: 0.8em; box-shadow: var(--shadow-device);
+  }
+  .screen { height: 100%; border-radius: 2.4em; background: var(--screen); overflow: hidden; display: flex; flex-direction: column; }
+  .notch { width: 34%; height: 1.2em; margin: 0.5em auto 0; border-radius: var(--radius-pill); background: var(--bezel); flex: none; }
+  .appbar { background: var(--app-green); margin-top: 0.7em; padding: 1em 1em 1.4em; display: grid; gap: 0.9em; flex: none; }
+  .appbar .row { display: flex; align-items: center; gap: 0.7em; }
+  .dot { width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--app-orange); flex: none; }
+  .bar { height: 0.7em; width: 55%; border-radius: 0.35em; background: rgb(255 255 255 / 0.85); }
+  .search { height: 2.1em; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.95); }
+  .list { padding: 0.9em; display: grid; gap: 0.7em; flex: 1; align-content: start; }
+  .item { display: flex; gap: 0.7em; align-items: center; background: var(--screen-item); border-radius: 0.9em; padding: 0.7em; }
+  .item .ico { width: 2.2em; height: 2.2em; border-radius: 0.7em; background: var(--app-green); flex: none; }
+  .item:nth-child(2) .ico { background: var(--app-orange); }
+  .item .lines { flex: 1; display: grid; gap: 0.45em; }
+  .item .l1 { height: 0.6em; width: 80%; border-radius: 0.3em; background: var(--text); opacity: 0.7; }
+  .item .l2 { height: 0.5em; width: 55%; border-radius: 0.25em; background: var(--text-muted); opacity: 0.55; }
+  .sk { height: 3.6em; border-radius: 0.9em; background: var(--skeleton); position: relative; overflow: hidden; }
+  .sk::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, var(--skeleton-hi) 50%, transparent 100%);
+    transform: translateX(-100%); animation: shimmer var(--dur-shimmer) var(--ease) 400ms 3;
+  }
+  @keyframes shimmer { to { transform: translateX(100%); } }
+  .pager { display: flex; justify-content: center; gap: 0.45em; padding: 0.7em 0 1.2em; flex: none; }
+  .pager i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--skeleton); }
+  .pager i:first-child { width: 1.4em; border-radius: 0.25em; background: var(--app-green); }
+
+  /* the metric, pinned to the loading rows; real text, not part of the illustration */
+  .tag {
+    position: relative; z-index: var(--z-tag); margin: calc(var(--phone-w) * -0.4) 0 0; width: min(17rem, calc(100% - 2rem));
+    background: var(--accent); color: var(--on-accent); border: 2px solid var(--text); border-radius: var(--radius-m);
+    padding: var(--space-3) var(--space-4); font-weight: 600; font-size: var(--step--1); line-height: 1.35;
+  }
+  .tag strong { font-size: var(--step-2); margin-bottom: var(--space-1); }
+  .tag::before { /* leader line up to the skeleton rows */
+    content: ""; position: absolute; bottom: 100%; left: 50%; width: 2px; height: calc(var(--phone-w) * 0.3); margin-left: -1px; background: var(--text);
+  }
+  .tag::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + var(--phone-w) * 0.3 - 5px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); }
+
+  @container vitrina (min-width: 30rem) {
+    .rig { --phone-w: clamp(180px, 36cqw, 232px); --phone-x: clamp(1.5rem, 9cqw, 5rem); --lead: clamp(1.5rem, 5cqw, 3rem); align-items: flex-start; }
+    .phone { margin-left: var(--phone-x); }
+    .tag {
+      position: absolute; top: 57%; margin: 0; left: calc(var(--phone-x) + var(--phone-w) + var(--lead));
+      width: min(15rem, calc(100cqw - var(--phone-x) - var(--phone-w) - var(--lead) - 1rem));
+    }
+    .tag::before { bottom: auto; top: 1.25rem; left: auto; right: 100%; width: calc(var(--lead) + var(--phone-w) * 0.3); height: 2px; margin: -1px 0 0; }
+    .tag::after { bottom: auto; top: calc(1.25rem - 5px); left: auto; right: calc(100% + var(--lead) + var(--phone-w) * 0.3 - 5px); margin: 0; }
+  }
+
+  @media (min-width: 768px) {
+    .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vitrina { grid-column: 1 / -1; }
+    .case:nth-child(2n):last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1100px) {
+    .cases { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .vitrina { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: "stage ." "stage head" "stage links" "stage ."; }
+    .vitrina .head { padding: var(--space-6) var(--space-5) var(--space-4); }
+    .vitrina .links { padding: 0 var(--space-5) var(--space-5); }
+    .case, .case:nth-child(2n):last-child { grid-column: span 2; }
+    .case:nth-child(3n+2):nth-last-child(2), .case:nth-child(3n+2):nth-last-child(2) + .case { grid-column: span 3; }
+    .case:nth-child(3n+2):last-child { grid-column: 1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+  <div class="wrap">
+    <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>
+      <span>Tema oscuro</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="bento" aria-labelledby="hero-title">
+    <div class="tile t-name">
+      <h1 id="hero-title">
+        <span class="h1-name">Leiber Bertel</span>
+        <span class="h1-role">AI-First Full Stack Developer</span>
+      </h1>
+      <p class="value">Diseño y construyo software escalable con agentes de IA y automatización: APIs, web y mobile.</p>
+    </div>
+
+    <div class="tile t-proof">
+      <p class="big">−60&nbsp;%<span>en tiempos de entrega con <span style="white-space: nowrap">multi-agentes</span> y SDD</span></p>
+      <p class="where">Releases en <span translate="no">Quipux</span>, con skills bajo SDD</p>
+    </div>
+
+    <div class="tile t-ink t-facts">
+      <dl>
+        <div><dt>Hoy</dt><dd><span translate="no">Bizagi</span>, desde nov. 2026</dd></div>
+        <div><dt>Base</dt><dd>Medellín, Colombia</dd></div>
+        <div><dt>Modalidad</dt><dd>Remoto o híbrido</dd></div>
+      </dl>
+    </div>
+
+    <div class="tile t-stack">
+      <h2>Stack principal</h2>
+      <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Flutter</li><li>Kotlin Multiplatform</li></ul>
+    </div>
+
+    <div class="tile t-cta">
+      <h2 class="sr-only">Acciones</h2>
+      <a class="btn btn-primary" href="#trabajo">Ver trabajo</a>
+      <a class="btn" href="#" download>Descargar CV
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4L11 12.6V3zM5 19h14v2H5z"/></svg>
+      </a>
+    </div>
+
+    <div class="tile t-cta t-cta-wide">
+      <h2>Perfiles</h2>
+      <div class="btn-row">
+        <a class="btn" href="https://www.linkedin.com/in/leiber-bertel/">LinkedIn
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/leiberbertel">GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="trabajo" aria-labelledby="work-title">
+    <h2 id="work-title">Trabajo seleccionado</h2>
+    <div class="cases">
+      <article class="tile vitrina" aria-labelledby="case-cgi">
+        <div class="head">
+          <h3 id="case-cgi" translate="no">CGI Servicios Digitales</h3>
+          <p class="ctx">App de movilidad ciudadana para Côte d'Ivoire, en Flutter para Android e iOS, publicada en App Store y Play Store.</p>
+          <p class="role">Desarrollo mobile en <span translate="no">Quipux</span> · Flutter, Dart, Android, iOS</p>
+        </div>
+        <div class="stage">
+          <div class="rig">
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="notch"></div>
+                <div class="appbar">
+                  <div class="row"><span class="dot"></span><span class="bar"></span></div>
+                  <div class="search"></div>
+                </div>
+                <div class="list">
+                  <div class="item"><span class="ico"></span><span class="lines"><span class="l1"></span><span class="l2"></span></span></div>
+                  <div class="item"><span class="ico"></span><span class="lines"><span class="l1" style="width:65%"></span><span class="l2"></span></span></div>
+                  <div class="item"><span class="ico"></span><span class="lines"><span class="l1" style="width:72%"></span><span class="l2" style="width:40%"></span></span></div>
+                  <div class="sk"></div>
+                  <div class="sk"></div>
+                </div>
+                <div class="pager"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <p class="tag"><strong>−40&nbsp;%</strong>en tiempos de espera con carga progresiva y paginación</p>
+          </div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="#" aria-describedby="case-cgi">Leer el caso</a>
+          <a class="btn" href="#">App Store</a>
+          <a class="btn" href="#">Google Play</a>
+        </div>
+      </article>
+
+      <article class="tile case" aria-labelledby="case-platform">
+        <div class="head">
+          <h3 id="case-platform">Plataforma <span translate="no">Quipux</span></h3>
+          <p class="ctx">Modernización de la plataforma: Java 8 a 21, AngularJS 1.5 a Angular 19 con module federation, y ajuste de SQL.</p>
+          <p class="role">Full stack · Java, Spring Boot, Angular, SQL</p>
+        </div>
+        <p class="metric"><strong>&lt;5&nbsp;s</strong>en consultas que tardaban 4 min, tras el ajuste de SQL</p>
+        <div class="links"><a href="#" aria-describedby="case-platform">Leer el caso</a></div>
+      </article>
+
+      <article class="tile case" aria-labelledby="case-agents">
+        <div class="head">
+          <h3 id="case-agents"><span style="white-space: nowrap">Multi-agentes</span> con SDD</h3>
+          <p class="ctx">Agentes con skills bajo Spec-Driven Development para el ciclo de releases de la plataforma.</p>
+          <p class="role">IA aplicada en <span translate="no">Quipux</span> · agentes, skills, SDD</p>
+        </div>
+        <p class="metric"><strong>−60&nbsp;%</strong>en tiempos de entrega de releases</p>
+        <div class="links"><a href="#" aria-describedby="case-agents">Leer el caso</a></div>
+      </article>
+
+      <article class="tile case" aria-labelledby="case-yards">
+        <div class="head">
+          <h3 id="case-yards">Patios y Grúas</h3>
+          <p class="ctx">App nativa para la operación de patios y grúas (<span lang="fr">fourrière</span>), distribuida por APK.</p>
+          <p class="role">Desarrollo mobile en <span translate="no">Quipux</span> · Kotlin, Jetpack Compose</p>
+        </div>
+        <div class="links"><a href="#" aria-describedby="case-yards">Leer el caso</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var dark = root.dataset.theme === 'dark';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.querySelector('span').textContent = dark ? 'Tema claro' : 'Tema oscuro';
+      meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--surface').trim());
+    }
+    btn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('comp-theme', root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
