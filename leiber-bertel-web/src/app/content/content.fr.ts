@@ -93,7 +93,7 @@ export const CONTENT_FR: PortfolioContent = {
       result:
         'Des requêtes qui prenaient jusqu’à 4 minutes s’exécutent en moins de 5 secondes, et un processus manuel de 4 heures ne prend plus que 2 minutes.',
       metric: { value: '4 min → <5 s', label: 'sur le temps de réponse des requêtes', source: 'cv' },
-      confidentialityNote: 'Système interne : ni captures d’écran ni code propriétaire.',
+      confidentiality: 'internal',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -118,7 +118,7 @@ export const CONTENT_FR: PortfolioContent = {
       stack: ['Claude Code', 'GitHub Copilot', 'OpenCode', 'Agents d’IA', 'SDD'],
       result: 'Les délais de livraison des versions ont baissé de 60 %.',
       metric: { value: '−60 %', label: 'sur les délais de livraison des versions', source: 'cv' },
-      confidentialityNote: 'Outil interne : description uniquement, sans code ni captures d’écran.',
+      confidentiality: 'internal',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -141,8 +141,7 @@ export const CONTENT_FR: PortfolioContent = {
       stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'Agents d’IA'],
       result: 'La migration, estimée à 3 semaines, a été terminée en 1 semaine.',
       metric: { value: '3 → 1 semaines', label: 'par rapport à l’estimation de la migration', source: 'owner' },
-      confidentialityNote:
-        'Distribuée en APK, hors des stores d’applications : description uniquement, sans captures d’écran.',
+      confidentiality: 'apk',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -165,8 +164,7 @@ export const CONTENT_FR: PortfolioContent = {
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Les documents se consultent par lecture NFC sur les terminaux Famoco en Côte d’Ivoire.',
-      confidentialityNote:
-        'Distribuée en APK, hors des stores d’applications : description uniquement, sans captures d’écran.',
+      confidentiality: 'apk',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],

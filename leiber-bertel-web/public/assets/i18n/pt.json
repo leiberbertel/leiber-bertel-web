@@ -126,6 +126,10 @@
       "CV": "Fonte: CV",
       "OWNER": "Fonte: medição própria"
     },
+    "CONFIDENTIALITY": {
+      "INTERNAL": "Projeto interno: por confidencialidade não posso mostrar código nem capturas de tela. Aqui explico o problema, a arquitetura e o resultado.",
+      "APK": "Distribuído por APK, fora das lojas. Aqui explico o problema, a arquitetura e o resultado."
+    },
     "SCREENSHOTS": "Capturas de tela",
     "MORE": "Mais estudos de caso",
     "PREVIOUS": "Caso anterior",

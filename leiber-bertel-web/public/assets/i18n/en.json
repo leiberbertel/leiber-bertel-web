@@ -126,6 +126,10 @@
       "CV": "Source: CV",
       "OWNER": "Source: own measurement"
     },
+    "CONFIDENTIALITY": {
+      "INTERNAL": "Internal project: for confidentiality reasons I can’t show code or screenshots. Here I explain the problem, the architecture and the result.",
+      "APK": "Distributed as an APK, outside the app stores. Here I explain the problem, the architecture and the result."
+    },
     "SCREENSHOTS": "Screenshots",
     "MORE": "More case studies",
     "PREVIOUS": "Previous case study",
