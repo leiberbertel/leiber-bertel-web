@@ -27,6 +27,7 @@
   --border: #7A808E;
   --hairline: #CDD1D9;
   --focus: #111318;
+  --required: #B42318;
 
   /* Vitrina illustration only; never for text or UI (light) */
   --bezel: #111318;
@@ -110,6 +111,7 @@
     --border: #666C7A;
     --hairline: #2A2D35;
     --focus: #FFD12E;
+    --required: #F97066;
 
     --bezel: #30333C;
     --screen: #15171C;
@@ -137,6 +139,7 @@
   --border: #666C7A;
   --hairline: #2A2D35;
   --focus: #FFD12E;
+  --required: #F97066;
 
   --bezel: #30333C;
   --screen: #15171C;

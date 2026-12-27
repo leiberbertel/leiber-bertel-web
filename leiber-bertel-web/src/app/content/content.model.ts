@@ -84,6 +84,15 @@ export interface Screenshot {
 
 export type CaseOrigin = 'work' | 'own';
 
+/** Why a case has no links or screenshots: an internal project, or an app shared only as an APK. */
+export type Confidentiality = 'internal' | 'apk';
+
+/** i18n key of the note shown for each kind of confidential case. */
+export const CONFIDENTIALITY_NOTE_KEYS: Readonly<Record<Confidentiality, string>> = {
+  internal: 'CASE.CONFIDENTIALITY.INTERNAL',
+  apk: 'CASE.CONFIDENTIALITY.APK',
+};
+
 interface CaseStudyBase {
   /** URL segment for `/{lang}/work/{slug}`: lowercase, digits and single hyphens. */
   readonly slug: string;
@@ -110,7 +119,6 @@ export interface PublicCaseStudy extends CaseStudyBase {
   /** Owner permission to show screenshots. `screenshots` must stay empty while it is `false`. */
   readonly screenshotsAllowed: boolean;
   readonly screenshots: readonly Screenshot[];
-  readonly confidentialityNote?: string;
 }
 
 /** Confidential case: description only, never links or screenshots. */
@@ -119,7 +127,7 @@ export interface ConfidentialCaseStudy extends CaseStudyBase {
   readonly links: readonly [];
   readonly screenshotsAllowed: false;
   readonly screenshots: readonly [];
-  readonly confidentialityNote: string;
+  readonly confidentiality: Confidentiality;
 }
 
 export type CaseStudy = PublicCaseStudy | ConfidentialCaseStudy;

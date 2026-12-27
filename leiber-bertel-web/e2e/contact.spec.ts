@@ -54,6 +54,18 @@ for (const lang of LANGS) {
       expect(calls.posts).toBe(0);
     });
 
+    test('the send button fits its content, with the icon next to the label', async ({ page }) => {
+      for (const width of [375, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const gap = await submit(page, lang).evaluate((button) => {
+          const label = document.createRange();
+          label.selectNodeContents(button.firstChild!);
+          return button.querySelector('app-icon')!.getBoundingClientRect().left - label.getBoundingClientRect().right;
+        });
+        expect(gap, `gap at ${width}px`).toBeCloseTo(8, 0);
+      }
+    });
+
     test('a successful submit goes to the sent page', async ({ page }) => {
       const calls = await mockFormspree(page, 200);
       await fillForm(page, lang);

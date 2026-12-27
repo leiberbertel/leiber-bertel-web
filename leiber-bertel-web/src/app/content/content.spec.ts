@@ -6,7 +6,13 @@ import { CONTENT_EN } from './content.en';
 import { CONTENT_ES } from './content.es';
 import { CONTENT_FR } from './content.fr';
 import { CONTENT_PT } from './content.pt';
-import { LINK_LABEL_KEYS, Metric, OWN_PROJECT_LABEL_KEY, PortfolioContent } from './content.model';
+import {
+  CONFIDENTIALITY_NOTE_KEYS,
+  LINK_LABEL_KEYS,
+  Metric,
+  OWN_PROJECT_LABEL_KEY,
+  PortfolioContent,
+} from './content.model';
 
 const CONTENTS: Record<string, { content: PortfolioContent; i18n: unknown }> = {
   es: { content: CONTENT_ES, i18n: ES_I18N },
@@ -15,7 +21,11 @@ const CONTENTS: Record<string, { content: PortfolioContent; i18n: unknown }> = {
   fr: { content: CONTENT_FR, i18n: FR_I18N },
 };
 const URL_SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const UI_LABEL_KEYS = [...Object.values(LINK_LABEL_KEYS), OWN_PROJECT_LABEL_KEY];
+const UI_LABEL_KEYS = [
+  ...Object.values(LINK_LABEL_KEYS),
+  ...Object.values(CONFIDENTIALITY_NOTE_KEYS),
+  OWN_PROJECT_LABEL_KEY,
+];
 
 /** Resolves a dotted i18n key such as `LINKS.CV`. */
 function translate(i18n: unknown, key: string): unknown {
@@ -65,6 +75,7 @@ function invariants(content: PortfolioContent) {
       origin: c.origin,
       featured: c.featured,
       public: c.public,
+      confidentiality: c.public ? null : c.confidentiality,
       decisions: c.decisions.length,
       hasResult: c.result !== null,
       metric: metric(c.metric),
@@ -105,7 +116,6 @@ for (const [lang, { content, i18n }] of Object.entries(CONTENTS)) {
       for (const c of content.cases.filter((c) => !c.public)) {
         expect(c.links.length).withContext(`${c.slug} links`).toBe(0);
         expect(c.screenshots.length).withContext(`${c.slug} screenshots`).toBe(0);
-        expect(c.confidentialityNote).withContext(`${c.slug} note`).toBeTruthy();
       }
     });
 

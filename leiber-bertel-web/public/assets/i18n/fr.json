@@ -1,4 +1,7 @@
 {
+  "HOME": {
+    "PAGE_TITLE": "Leiber Bertel — Software Engineer"
+  },
   "NAV": {
     "CONTACT": "Contact",
     "THEME_DARK": "Thème sombre",
@@ -122,6 +125,10 @@
     "SOURCE": {
       "CV": "Source : CV",
       "OWNER": "Source : mesure interne"
+    },
+    "CONFIDENTIALITY": {
+      "INTERNAL": "Projet interne : pour des raisons de confidentialité, je ne peux montrer ni code ni captures d’écran. J’explique ici le problème, l’architecture et le résultat.",
+      "APK": "Distribuée en APK, hors des stores d’applications. J’explique ici le problème, l’architecture et le résultat."
     },
     "SCREENSHOTS": "Captures d’écran",
     "MORE": "Autres études de cas",

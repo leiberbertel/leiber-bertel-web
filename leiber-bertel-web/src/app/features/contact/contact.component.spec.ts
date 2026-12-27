@@ -106,6 +106,13 @@ describe('ContactComponent', () => {
       expect(field('email').getAttribute('autocomplete')).toBe('email');
     });
 
+    it('explains the required marker, with its asterisk styled and hidden from assistive tech', () => {
+      const note = el.querySelector('.note');
+      expect(text(note)).toBe('Los campos con * son obligatorios.');
+      expect(note!.querySelector('.mark')?.textContent).toBe('*');
+      expect(note!.getAttribute('aria-hidden')).toBe('true');
+    });
+
     it('keeps the honeypot out of the tab order and hidden from assistive tech', () => {
       const trap = el.querySelector<HTMLInputElement>('#contact-trap')!;
       expect(trap.tabIndex).toBe(-1);
