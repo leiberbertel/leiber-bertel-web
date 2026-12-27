@@ -269,6 +269,12 @@ const notBlank = Validators.pattern(/\S/);
       text-decoration: none;
       transition: background-color var(--dur-fast) var(--ease);
     }
+    /* The send button fits its content, so the label and the icon read as one piece. */
+    .form .btn {
+      display: inline-flex;
+      justify-self: start;
+      gap: var(--space-2);
+    }
     .btn:hover {
       background: var(--surface);
     }
@@ -288,12 +294,6 @@ const notBlank = Validators.pattern(/\S/);
       text-decoration: none;
     }
 
-    @media (min-width: 480px) {
-      .form .btn {
-        justify-self: start;
-        min-width: 14rem;
-      }
-    }
     @media (min-width: 768px) {
       .fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
