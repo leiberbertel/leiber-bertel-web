@@ -40,10 +40,12 @@ function seoResolver(build: (ctx: SeoContext) => PageSeo): ResolveFn<Lang> {
   };
 }
 
-export const homeSeo = seoResolver(({ lang }) => {
-  const { profile } = getContent(lang);
-  return { lang, path: '', title: `${profile.name} — ${profile.role}`, description: profile.valuePhrase };
-});
+export const homeSeo = seoResolver(({ lang, translate }) => ({
+  lang,
+  path: '',
+  title: translate.instant('HOME.PAGE_TITLE'),
+  description: getContent(lang).profile.valuePhrase,
+}));
 
 export const caseSeo = seoResolver(({ lang, route }) => {
   const { profile } = getContent(lang);

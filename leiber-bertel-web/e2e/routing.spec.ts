@@ -57,6 +57,14 @@ test('pages, sitemap.xml, robots.txt and root files answer 200', async ({ reques
 
 for (const lang of LANGS) {
   test.describe(`home (${lang})`, () => {
+    test('has the page title, also in Open Graph and the Twitter card', async ({ page }) => {
+      const title = 'Leiber Bertel — Software Engineer';
+      await page.goto(`/${lang}`);
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+      await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+    });
+
     test('has one H1 and the work section', async ({ page }) => {
       await page.goto(`/${lang}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
