@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslatePipe } from '@ngx-translate/core';
 import { adjacentCases, casePath, findCase, isShowcase } from '../../content';
 import {
+  CONFIDENTIALITY_NOTE_KEYS,
   CaseStudy,
   LINK_LABEL_KEYS,
   MetricSource,
@@ -127,8 +128,8 @@ const SOURCE_KEYS: Readonly<Record<MetricSource, string>> = {
                 </ul>
               </section>
             }
-            @if (study.confidentialityNote) {
-              <p class="tile note">{{ study.confidentialityNote }}</p>
+            @if (!study.public) {
+              <p class="tile note">{{ confidentialityKeys[study.confidentiality] | translate }}</p>
             }
           </div>
         </div>
@@ -396,6 +397,7 @@ export class CasePage {
 
   protected readonly linkLabels = LINK_LABEL_KEYS;
   protected readonly ownProjectKey = OWN_PROJECT_LABEL_KEY;
+  protected readonly confidentialityKeys = CONFIDENTIALITY_NOTE_KEYS;
   protected readonly sourceKeys = SOURCE_KEYS;
   protected readonly value = metricValue;
 

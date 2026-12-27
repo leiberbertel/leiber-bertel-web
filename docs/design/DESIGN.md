@@ -32,6 +32,7 @@ Light is the default; dark follows `prefers-color-scheme` and the toggle (sectio
 | `--border` | Control and chip borders (1px) | `#7A808E` | `#666C7A` |
 | `--hairline` | Decorative rings on the vitrina stage; never a control boundary | `#CDD1D9` | `#2A2D35` |
 | `--focus` | Focus outline | `#111318` | `#FFD12E` |
+| `--required` | Required-field asterisks only; errors use weight, an icon and text, never color alone | `#B42318` | `#F97066` |
 
 There is no link color: links inherit `--text` and are underlined. The ink plays the role an accent color plays elsewhere, so nothing competes with the yellow.
 
@@ -63,6 +64,7 @@ Computed with the WCAG relative luminance formula from the hex values above. Tex
 | `--on-ink` on `--ink` | text | **16.75** | **16.29** |
 | `--on-ink-muted` on `--ink` | text | **8.85** | **7.19** |
 | `--on-accent` on `--accent` | text | **12.52** | **12.52** |
+| `--required` on `--surface-2` | text | **6.57** | **6.11** |
 | `--border` on `--surface` | UI | **3.26** | **3.67** |
 | `--border` on `--surface-2` | UI | **3.96** | **3.24** |
 | `--focus` on `--surface` | UI | **15.30** | **13.24** |

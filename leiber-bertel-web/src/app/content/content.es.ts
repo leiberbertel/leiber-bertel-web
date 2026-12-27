@@ -93,7 +93,7 @@ export const CONTENT_ES: PortfolioContent = {
       result:
         'Consultas de hasta 4 minutos pasaron a menos de 5 segundos, y un proceso manual de 4 horas pasó a 2 minutos.',
       metric: { value: '4 min → <5 s', label: 'en tiempo de respuesta de consultas', source: 'cv' },
-      confidentialityNote: 'Sistema interno: sin capturas ni código propietario.',
+      confidentiality: 'internal',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -118,7 +118,7 @@ export const CONTENT_ES: PortfolioContent = {
       stack: ['Claude Code', 'GitHub Copilot', 'OpenCode', 'Agentes de IA', 'SDD'],
       result: 'Los tiempos de entrega de versiones bajaron un 60 %.',
       metric: { value: '−60 %', label: 'en tiempos de entrega de versiones', source: 'cv' },
-      confidentialityNote: 'Herramienta interna: solo descripción, sin código ni capturas.',
+      confidentiality: 'internal',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -142,8 +142,7 @@ export const CONTENT_ES: PortfolioContent = {
       stack: ['Kotlin', 'Jetpack Compose', 'Android', 'SQLite', 'Agentes de IA'],
       result: 'La migración, estimada en 3 semanas, quedó lista en 1.',
       metric: { value: '3 → 1 semanas', label: 'en el tiempo estimado de la migración', source: 'owner' },
-      confidentialityNote:
-        'Se distribuye por APK, fuera de las tiendas: solo descripción, sin capturas.',
+      confidentiality: 'apk',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],
@@ -166,8 +165,7 @@ export const CONTENT_ES: PortfolioContent = {
       ],
       stack: ['Kotlin', 'Jetpack Compose', 'NFC', 'Famoco', 'Android'],
       result: 'Los documentos se consultan leyéndolos por NFC desde los dispositivos Famoco en Costa de Marfil.',
-      confidentialityNote:
-        'Se distribuye por APK, fuera de las tiendas: solo descripción, sin capturas.',
+      confidentiality: 'apk',
       links: [],
       screenshotsAllowed: false,
       screenshots: [],

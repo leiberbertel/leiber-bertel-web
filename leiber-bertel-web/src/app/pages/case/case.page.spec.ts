@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import ES_I18N from '../../../../public/assets/i18n/es.json';
 import { routes } from '../../app.routes';
 import { findCase } from '../../content';
 import { CONTENT_ES } from '../../content/content.es';
@@ -76,9 +77,13 @@ describe('CasePage', () => {
     expect(text(el.querySelector('.org'))).toBe('Proyecto propio');
   });
 
-  it('shows the confidentiality note of confidential cases', () => {
+  it('shows the confidentiality note of confidential cases, and none on public ones', () => {
     render('multiagentes-sdd');
-    expect(text(el.querySelector('.note'))).toBe(findCase('es', 'multiagentes-sdd')!.confidentialityNote);
+    expect(text(el.querySelector('.note'))).toBe(ES_I18N.CASE.CONFIDENTIALITY.INTERNAL);
+    render('patios-y-gruas');
+    expect(text(el.querySelector('.note'))).toBe(ES_I18N.CASE.CONFIDENTIALITY.APK);
+    render('cgi-servicios-digitales');
+    expect(el.querySelector('.note')).toBeNull();
   });
 
   it('renders no images for any case in the content (no placeholders)', () => {
