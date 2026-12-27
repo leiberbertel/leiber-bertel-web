@@ -71,7 +71,9 @@ const notBlank = Validators.pattern(/\S/);
           (ngSubmit)="submit()"
         >
           <h3 id="contact-form-title">{{ 'CONTACT.FORM.TITLE' | translate }}</h3>
-          <p class="note">{{ 'CONTACT.FORM.REQUIRED_NOTE' | translate }}</p>
+          <!-- Hidden from assistive tech: the sentence is about the visual mark; the inputs carry the required attribute. -->
+          @let note = ('CONTACT.FORM.REQUIRED_NOTE' | translate).split('*');
+          <p class="note" aria-hidden="true">{{ note[0] }}<span class="mark">*</span>{{ note[1] }}</p>
 
           <div class="fields">
             @for (field of fields; track field.name) {
@@ -203,7 +205,7 @@ const notBlank = Validators.pattern(/\S/);
       font-weight: 600;
     }
     .mark {
-      color: var(--text-muted);
+      color: var(--required);
     }
     input,
     textarea {
@@ -218,7 +220,7 @@ const notBlank = Validators.pattern(/\S/);
     textarea {
       min-height: 8rem;
     }
-    /* No error color exists in the system: an invalid field gets a heavier edge, an icon and a message. */
+    /* Errors never rely on color (--required is only for the asterisks): an invalid field gets a heavier edge, an icon and a message. */
     [aria-invalid='true'] {
       border: 2px solid var(--text);
     }
